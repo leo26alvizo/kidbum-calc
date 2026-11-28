@@ -132,3 +132,22 @@ PB164–PB175: 12 viñetas originales, cuatro series nuevas, 88 activos, 175 tot
 | PB175 | CDC E. coli 2024, misma URL, Hemolytic uremic syndrome: diagnosis and treatment. |
 
 Alcance: recomendaciones específicas localizadas en portales oficiales y extractos indexados (NICE y CDC dengue no abrieron directamente); resúmenes oficiales CFF y protocolo institucional RCH identificados como tales. Protocolo mexicano CENAPRECE dengue 10/09/2024 localizado en https://dengue.salud.gob.mx/interna/Evidencias.html, sin atribuirle recomendaciones CDC no cotejadas directamente. La viñeta es creación educativa original, no un caso copiado de la fuente. No se certifica vigencia mexicana universal, revisión independiente, dificultad psicométrica ni reauditoría bibliográfica completa de los 76 activos previos. Pendientes: revisar enlaces y localizadores históricos, reelaborar reservas, revisión por pediatras, pilotaje y calibración. Calidad por encima de cantidad.
+
+
+## Edición 1.2 · v0.13.1 · 28/11/2026
+Se añaden PB176–PB185: 2 casos integrados originales de 5 reactivos (ASTHMA-CMCP-05 y HI-CMCP-05). 98 activos, 185 totales, 87 en reserva, 54 enlaces clínicos activos. Los 175 registros anteriores se conservan. El modo Consejo permite practicar exclusivamente los dos casos completos (10 reactivos, 7 min al ritmo provisional de 42 s); los demás modos y simulacros parciales mantienen sus funciones. Se reserva espacio para cubrir áreas antes de ampliar la muestra, sin ponderación oficial. No se presentan las series como casos reales del examen. La dificultad editorial es 3–4, no calibrada, y se combina una pregunta de estratificación con decisiones de mayor integración. La presentación simultánea de las fases de un caso puede aportar contexto de evolución: se mantiene independencia de los enunciados, pero el análisis formal de pistas cruzadas y distractores por expertos sigue pendiente.
+
+| ID | Localizador de la decisión y fuente (consulta 28/11/2026) |
+|---|---|
+| PB176 | Trottier et al., CPS 2021, Assessment of respiratory distress, tabla 1 PRAM, https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation |
+| PB177 | OMS 2026, recomendaciones 2 y 5, magnesio IV como segunda línea preferida, https://www.ncbi.nlm.nih.gov/books/NBK622554/ |
+| PB178 | CPS 2021, Emergency department treatment: beta2-agonists, hiperlactatemia |
+| PB179 | CPS 2021, Disposition: admission criteria |
+| PB180 | CPS 2021, Discharge plan: ICS, inhaler technique, written action plan |
+| PB181 | De Leon et al., Horm Res Paediatr 2024;97:279–298, doi:10.1159/000531766, recomendación 1.1 y tabla 1, acción insulínica |
+| PB182 | Mismo consenso, recomendación 2.3, glucagón IV y riesgo de sobrecarga |
+| PB183 | Mismo consenso, recomendación 2.4, respuesta a diazóxido |
+| PB184 | Mismo consenso, recomendación 1.5, imagen pancreática focal |
+| PB185 | Mismo consenso, Surgical management, después de pancreatectomía, tablas 4–5, ayuno de seguridad/curación |
+
+Fuentes: texto de CPS y editorial Karger inspeccionados; recomendaciones OMS contrastadas en extractos de NCBI/OPS y página de publicación OMS (7 mayo 2026), https://www.who.int/publications/i/item/9789240122680. La GPC mexicana IMSS-442-18 localizada se refiere a hipoglucemia neonatal transitoria y no sustituye el consenso de hiperinsulinismo persistente. No se comprobó vigencia ni concordancia mexicana exhaustiva. Validación clínica independiente y psicométrica pendientes. No se modifica el umbral de certificación ni se garantiza aprobación.

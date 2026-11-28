@@ -5867,6 +5867,466 @@ window.KidBumPediatriaBoard=Object.freeze({
       },
       "difficultyEditorial": 4,
       "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB176",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Crisis asmática: gravedad objetiva",
+      "stem": "Escolar de 8 años con asma conocida, dos visitas a urgencias el último año y uso frecuente de salbutamol. Presenta disnea, SpO₂ 91% al aire ambiente, retracción supraesternal, contracción de escalenos, entrada de aire disminuida en bases y sibilancias inspiratorias y espiratorias. Está alerta.",
+      "prompt": "Con la escala PRAM de la CPS, ¿cómo se clasifica la crisis?",
+      "options": [
+        "Moderada, PRAM 6 puntos",
+        "Grave, PRAM 9 puntos",
+        "Moderada, PRAM 7 puntos",
+        "Grave, PRAM 12 puntos"
+      ],
+      "correct": 1,
+      "why": "SpO₂ 2, retracción 2, escalenos 2, entrada de aire 1 y sibilancias 2 suman 9, correspondiente a crisis grave.",
+      "others": "Seis puntos subestiman los signos de uso de músculos accesorios y la hipoxemia. Siete puntos omiten algún componente de la escala; la crisis alcanza el rango grave. La puntuación máxima exige alteraciones más intensas de entrada de aire y sibilancias que las descritas.",
+      "rationales": [
+        "Seis puntos subestiman los signos de uso de músculos accesorios y la hipoxemia.",
+        "SpO₂ 2, retracción 2, escalenos 2, entrada de aire 1 y sibilancias 2 suman 9, correspondiente a crisis grave.",
+        "Siete puntos omiten algún componente de la escala; la crisis alcanza el rango grave.",
+        "La puntuación máxima exige alteraciones más intensas de entrada de aire y sibilancias que las descritas."
+      ],
+      "source": {
+        "title": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438.",
+        "year": 2021,
+        "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+        "locator": "Assessment of respiratory distress, Table 1: PRAM",
+        "access": "Texto oficial, doi:10.1093/pch/pxab058"
+      },
+      "reference": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438. Assessment of respiratory distress, Table 1: PRAM. Texto oficial, doi:10.1093/pch/pxab058.",
+      "caseId": "ASTHMA-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar cinco parámetros clínicos y estratificar gravedad con una escala específica.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Asma",
+        "page": 7
+      },
+      "difficultyEditorial": 3,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB177",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Crisis grave con respuesta insuficiente",
+      "stem": "A los 60 minutos del episodio de salbutamol, ipratropio y corticoide sistémico, el escolar de 8 años mantiene trabajo respiratorio importante, PRAM 8 y necesidad de oxígeno. Está consciente, con presión arterial conservada. Se solicita apoyo de UCIP y existe monitorización continua.",
+      "prompt": "¿Qué fármaco adyuvante de segunda línea prefiere la OMS 2026?",
+      "options": [
+        "Sulfato de magnesio intravenoso en infusión corta monitorizada",
+        "Sulfato de magnesio nebulizado como sustituto de tratamiento IV",
+        "Aminofilina intravenosa antes de considerar magnesio",
+        "Salbutamol intravenoso como opción preferente antes de magnesio"
+      ],
+      "correct": 0,
+      "why": "En respuesta insuficiente al manejo inicial de crisis grave, el magnesio IV es la opción preferida de segunda línea, con vigilancia hemodinámica.",
+      "others": "La evidencia no respalda magnesio inhalado como sustituto de la intervención intravenosa. La aminofilina tiene un perfil de efectos adversos que no la favorece como primera escalada. La OMS contempla SABA IV en crisis grave, pero prioriza magnesio IV antes de esa opción cuando está disponible.",
+      "rationales": [
+        "En respuesta insuficiente al manejo inicial de crisis grave, el magnesio IV es la opción preferida de segunda línea, con vigilancia hemodinámica.",
+        "La evidencia no respalda magnesio inhalado como sustituto de la intervención intravenosa.",
+        "La aminofilina tiene un perfil de efectos adversos que no la favorece como primera escalada.",
+        "La OMS contempla SABA IV en crisis grave, pero prioriza magnesio IV antes de esa opción cuando está disponible."
+      ],
+      "source": {
+        "title": "WHO consolidated guidelines for the management of common childhood illness: asthma in children and adolescents and bronchiolitis in infants and young children. Geneva: WHO.",
+        "year": 2026,
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK622554/",
+        "locator": "Recomendaciones 2 y 5: IV magnesium sulfate; preferred second- and third-line therapy",
+        "access": "Capítulo de recomendaciones OMS, publicación 7 mayo 2026"
+      },
+      "reference": "WHO consolidated guidelines for the management of common childhood illness: asthma in children and adolescents and bronchiolitis in infants and young children. Geneva: WHO. Recomendaciones 2 y 5: IV magnesium sulfate; preferred second- and third-line therapy. Capítulo de recomendaciones OMS, publicación 7 mayo 2026.",
+      "caseId": "ASTHMA-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Seleccionar escalamiento basado en respuesta y jerarquía de tratamientos.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Asma",
+        "page": 7
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB178",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Taquipnea persistente y lactato durante broncodilatación",
+      "stem": "El escolar de 8 años recibe salbutamol inhalado intensivo y corticoide sistémico en urgencias. Tras continuar el tratamiento y reevaluar presenta mejor entrada de aire, menos retracciones y SpO₂ 96% con oxígeno; perfusión normal, sin fiebre ni hipotensión. Persiste taquipnea y el lactato subió de 1.7 a 5.6 mmol/L, pH 7.29 y bicarbonato 16 mmol/L.",
+      "prompt": "¿Qué interpretación debe guiar la reevaluación?",
+      "options": [
+        "Interpretar el patrón como hipoventilación por agotamiento y escalar ventilación solo por lactato",
+        "Interpretar la taquipnea como broncoespasmo refractario y aumentar salbutamol sin reevaluación",
+        "Atribuir el lactato exclusivamente a choque séptico e iniciar expansión liberal",
+        "Considerar hiperlactatemia por beta2-agonista y reevaluar obstrucción, perfusión y necesidad de dosis"
+      ],
+      "correct": 3,
+      "why": "La mejoría de obstrucción y perfusión junto a acidosis láctica sugiere efecto metabólico del beta2-agonista; la taquipnea puede ser compensatoria.",
+      "others": "El lactato elevado no demuestra hipoventilación; se requiere valoración clínica y ventilatoria. La frecuencia respiratoria aislada no distingue broncoespasmo de compensación metabólica y aumentar dosis puede agravar el lactato. Se deben valorar causas graves, pero los datos no demuestran choque ni justifican bolos indiscriminados.",
+      "rationales": [
+        "El lactato elevado no demuestra hipoventilación; se requiere valoración clínica y ventilatoria.",
+        "La frecuencia respiratoria aislada no distingue broncoespasmo de compensación metabólica y aumentar dosis puede agravar el lactato.",
+        "Se deben valorar causas graves, pero los datos no demuestran choque ni justifican bolos indiscriminados.",
+        "La mejoría de obstrucción y perfusión junto a acidosis láctica sugiere efecto metabólico del beta2-agonista; la taquipnea puede ser compensatoria."
+      ],
+      "source": {
+        "title": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438.",
+        "year": 2021,
+        "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+        "locator": "Emergency department treatment: inhaled beta2-agonists, adverse effects",
+        "access": "Texto oficial, doi:10.1093/pch/pxab058"
+      },
+      "reference": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438. Emergency department treatment: inhaled beta2-agonists, adverse effects. Texto oficial, doi:10.1093/pch/pxab058.",
+      "caseId": "ASTHMA-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Diferenciar persistencia de síntomas por obstrucción de toxicidad metabólica sin descartar causas peligrosas.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Asma",
+        "page": 7
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB179",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Decisión de ingreso tras respuesta parcial",
+      "stem": "Cuatro a seis horas después del corticoide, el escolar de 8 años ha mejorado respecto a su crisis inicial. SpO₂ 95% en aire ambiente, PRAM 4, sin alteración neurológica, pero reaparece disnea cada dos horas y precisa salbutamol con esa frecuencia. Vive cerca del hospital y la familia comprende el plan.",
+      "prompt": "¿Qué disposición corresponde según CPS?",
+      "options": [
+        "Alta con salbutamol cada dos horas durante toda la noche",
+        "Alta inmediata porque ya no requiere oxígeno",
+        "Ingreso hospitalario por necesidad persistente de broncodilatación frecuente y obstrucción residual",
+        "Ingreso a UCIP obligatorio por el PRAM inicial pese a mejoría actual"
+      ],
+      "correct": 2,
+      "why": "El requerimiento de SABA más frecuente que cada cuatro horas y PRAM residual al cabo de varias horas favorecen ingreso.",
+      "others": "Necesitar rescate cada dos horas indica control insuficiente y requiere vigilancia. La saturación normal es solo uno de los criterios; no demuestra estabilidad suficiente para egreso. El destino se ajusta al estado actual; mejoría sin signos críticos no obliga por sí sola a UCIP.",
+      "rationales": [
+        "Necesitar rescate cada dos horas indica control insuficiente y requiere vigilancia.",
+        "La saturación normal es solo uno de los criterios; no demuestra estabilidad suficiente para egreso.",
+        "El requerimiento de SABA más frecuente que cada cuatro horas y PRAM residual al cabo de varias horas favorecen ingreso.",
+        "El destino se ajusta al estado actual; mejoría sin signos críticos no obliga por sí sola a UCIP."
+      ],
+      "source": {
+        "title": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438.",
+        "year": 2021,
+        "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+        "locator": "Disposition: admission criteria",
+        "access": "Texto oficial, doi:10.1093/pch/pxab058"
+      },
+      "reference": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438. Disposition: admission criteria. Texto oficial, doi:10.1093/pch/pxab058.",
+      "caseId": "ASTHMA-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar respuesta sostenida, frecuencia de rescate y riesgo de recaída.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Asma",
+        "page": 7
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB180",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Prevención tras hospitalización por asma",
+      "stem": "El escolar de 8 años está próximo al egreso tras recuperación sostenida. Antes del ingreso despertaba por tos cuatro noches al mes, usaba salbutamol tres días por semana y no tenía tratamiento controlador. Ha recibido corticoide oral en otra exacerbación durante el último año. La familia cuenta con inhalador y espaciador.",
+      "prompt": "¿Qué componente del plan de prevención es prioritario?",
+      "options": [
+        "Indicar salbutamol como único tratamiento habitual por ausencia actual de síntomas",
+        "Iniciar tratamiento controlador que incluya corticoide inhalado y revisar técnica, adherencia y plan escrito",
+        "Mantener corticoide sistémico diariamente como controlador de primera elección",
+        "Indicar ipratropio diario como único preventivo de exacerbaciones"
+      ],
+      "correct": 1,
+      "why": "Los síntomas previos y exacerbaciones con corticoide sistémico requieren tratamiento antiinflamatorio controlador, enseñanza y seguimiento.",
+      "others": "La ausencia de síntomas al egreso no elimina la inflamación crónica ni el riesgo de recaída. Los corticoides sistémicos prolongados tienen toxicidad y no son primera elección de mantenimiento. El ipratropio es un adyuvante agudo y no sustituye un controlador antiinflamatorio.",
+      "rationales": [
+        "La ausencia de síntomas al egreso no elimina la inflamación crónica ni el riesgo de recaída.",
+        "Los síntomas previos y exacerbaciones con corticoide sistémico requieren tratamiento antiinflamatorio controlador, enseñanza y seguimiento.",
+        "Los corticoides sistémicos prolongados tienen toxicidad y no son primera elección de mantenimiento.",
+        "El ipratropio es un adyuvante agudo y no sustituye un controlador antiinflamatorio."
+      ],
+      "source": {
+        "title": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438.",
+        "year": 2021,
+        "url": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation",
+        "locator": "Discharge plan: daily ICS, inhaler technique and written asthma action plan",
+        "access": "Texto oficial, doi:10.1093/pch/pxab058"
+      },
+      "reference": "Trottier ED et al. Managing an acute asthma exacerbation in children. Canadian Paediatric Society. Paediatr Child Health. 2021;26(7):438. Discharge plan: daily ICS, inhaler technique and written asthma action plan. Texto oficial, doi:10.1093/pch/pxab058.",
+      "caseId": "ASTHMA-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Vincular antecedentes de control y riesgo futuro con prevención secundaria.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Asma",
+        "page": 7
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB181",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Hipoglucemia neonatal hipocetósica con insulina no detectable",
+      "stem": "RN de término, día 8, sin diabetes materna ni asfixia, requiere infusión de glucosa de 13 mg/kg/min. Durante glucemia plasmática de 42 mg/dL, muestra crítica revela beta-hidroxibutirato 0.2 mmol/L, ácidos grasos libres 0.3 mmol/L e insulina bajo límite de detección; el glucagón aumentó glucemia 37 mg/dL.",
+      "prompt": "¿Cuál es la interpretación más sólida de la muestra?",
+      "options": [
+        "Exceso de acción insulínica pese a insulina no detectable",
+        "Descartar hiperinsulinismo porque la insulina es indetectable",
+        "Defecto de oxidación de ácidos grasos como explicación principal del conjunto",
+        "Déficit aislado de cortisol confirmado por la ausencia de cetonas"
+      ],
+      "correct": 0,
+      "why": "La supresión conjunta de lipólisis y cetogénesis, alto requerimiento de glucosa y respuesta al glucagón indican acción insulínica excesiva.",
+      "others": "La insulina aislada tiene sensibilidad limitada y no invalida marcadores fisiológicos de su acción. En un defecto de oxidación los ácidos grasos suelen no estar suprimidos de esta manera; el patrón completo favorece hiperinsulinismo. La hipocetosis sola no establece déficit de cortisol; la muestra debe interpretarse en conjunto.",
+      "rationales": [
+        "La supresión conjunta de lipólisis y cetogénesis, alto requerimiento de glucosa y respuesta al glucagón indican acción insulínica excesiva.",
+        "La insulina aislada tiene sensibilidad limitada y no invalida marcadores fisiológicos de su acción.",
+        "En un defecto de oxidación los ácidos grasos suelen no estar suprimidos de esta manera; el patrón completo favorece hiperinsulinismo.",
+        "La hipocetosis sola no establece déficit de cortisol; la muestra debe interpretarse en conjunto."
+      ],
+      "source": {
+        "title": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298.",
+        "year": 2024,
+        "url": "https://doi.org/10.1159/000531766",
+        "locator": "Recomendación 1.1 y tabla 1: evidence of excessive insulin action",
+        "access": "Texto editorial Karger, recomendaciones numeradas y tabla 1"
+      },
+      "reference": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298. Recomendación 1.1 y tabla 1: evidence of excessive insulin action. Texto editorial Karger, recomendaciones numeradas y tabla 1.",
+      "caseId": "HI-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar marcadores de acción hormonal cuando la concentración medida resulta discordante.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Alteraciones metabólicas neonatales",
+        "page": 2
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB182",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Aporte elevado de glucosa y riesgo de sobrecarga",
+      "stem": "El mismo RN de término requiere 18 mg/kg/min de glucosa para evitar recurrencias. Ya recibe dextrosa concentrada por acceso central, con vigilancia de sodio y balance; aparecen edema y ganancia de peso excesiva. No hay sepsis ni falla cardíaca identificada y endocrinología está coordinando el tratamiento.",
+      "prompt": "¿Qué intervención adyuvante puede disminuir el aporte IV de glucosa requerido?",
+      "options": [
+        "Administrar insulina para facilitar la utilización periférica de glucosa",
+        "Aumentar volumen de dextrosa diluida sin considerar balance",
+        "Reducir la glucosa IV por debajo de necesidades pese a hipoglucemia recurrente",
+        "Infusión continua de glucagón IV bajo vigilancia especializada"
+      ],
+      "correct": 3,
+      "why": "El glucagón IV continuo puede aumentar producción hepática de glucosa y reducir requerimientos de infusión en lactantes con riesgo de sobrecarga.",
+      "others": "La insulina agravaría el problema de consumo y supresión de producción de glucosa. Mayor volumen empeora la sobrecarga; el aporte debe ajustarse con seguridad. La hipoglucemia recurrente amenaza al SNC y no debe aceptarse para corregir el balance.",
+      "rationales": [
+        "La insulina agravaría el problema de consumo y supresión de producción de glucosa.",
+        "Mayor volumen empeora la sobrecarga; el aporte debe ajustarse con seguridad.",
+        "La hipoglucemia recurrente amenaza al SNC y no debe aceptarse para corregir el balance.",
+        "El glucagón IV continuo puede aumentar producción hepática de glucosa y reducir requerimientos de infusión en lactantes con riesgo de sobrecarga."
+      ],
+      "source": {
+        "title": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298.",
+        "year": 2024,
+        "url": "https://doi.org/10.1159/000531766",
+        "locator": "Recomendación 2.3: continuous IV glucagon for fluid overload risk",
+        "access": "Texto editorial Karger, recomendaciones numeradas y tabla 1"
+      },
+      "reference": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298. Recomendación 2.3: continuous IV glucagon for fluid overload risk. Texto editorial Karger, recomendaciones numeradas y tabla 1.",
+      "caseId": "HI-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Elegir soporte puente que preserve euglucemia y limite toxicidad hídrica.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Alteraciones metabólicas neonatales",
+        "page": 2
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB183",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Respuesta al diazóxido frente a euglucemia dependiente de infusión",
+      "stem": "En el RN con hipoglucemia persistente se inició diazóxido supervisado con vigilancia cardiopulmonar y diurético concomitante. Tras cinco días a 15 mg/kg/día, la glucemia se mantiene normal únicamente con el mismo aporte IV previo; cada intento de reducirlo reproduce hipoglucemia. No existe otra causa corregible.",
+      "prompt": "¿Cómo debe interpretarse la respuesta farmacológica?",
+      "options": [
+        "Respuesta parcial que obliga a aumentar diazóxido por encima de 15 mg/kg/día",
+        "Respuesta satisfactoria porque las glucemias durante infusión IV son normales",
+        "Fracaso de diazóxido; suspenderlo bajo supervisión y avanzar evaluación etiológica y alternativas",
+        "Remisión del trastorno que permite retirar dextrosa sin vigilancia"
+      ],
+      "correct": 2,
+      "why": "La imposibilidad de disminuir dextrosa después del ensayo adecuado indica falta de respuesta y la guía recomienda discontinuar diazóxido.",
+      "others": "Dosis superiores no aportan beneficio establecido y aumentan efectos adversos. La euglucemia dependiente de infusión no demuestra reversión del defecto fisiológico. Los intentos previos demuestran recurrencia; retirar soporte sin vigilancia es inseguro.",
+      "rationales": [
+        "Dosis superiores no aportan beneficio establecido y aumentan efectos adversos.",
+        "La euglucemia dependiente de infusión no demuestra reversión del defecto fisiológico.",
+        "La imposibilidad de disminuir dextrosa después del ensayo adecuado indica falta de respuesta y la guía recomienda discontinuar diazóxido.",
+        "Los intentos previos demuestran recurrencia; retirar soporte sin vigilancia es inseguro."
+      ],
+      "source": {
+        "title": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298.",
+        "year": 2024,
+        "url": "https://doi.org/10.1159/000531766",
+        "locator": "Recomendación 2.4: diazoxide responsiveness",
+        "access": "Texto editorial Karger, recomendaciones numeradas y tabla 1"
+      },
+      "reference": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298. Recomendación 2.4: diazoxide responsiveness. Texto editorial Karger, recomendaciones numeradas y tabla 1.",
+      "caseId": "HI-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir control por soporte de verdadera respuesta farmacológica.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Alteraciones metabólicas neonatales",
+        "page": 2
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB184",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Variante paterna ABCC8 y planificación quirúrgica",
+      "stem": "El estudio genético del RN con hipoglucemia persistente identifica una única variante patogénica recesiva ABCC8 heredada del padre, sin evidencia genética de enfermedad difusa. La respuesta a diazóxido fue insuficiente y se mantiene euglucemia mediante soporte especializado. El centro tiene acceso a imagen molecular.",
+      "prompt": "¿Qué estudio ayuda a localizar una lesión potencialmente resecable?",
+      "options": [
+        "PET con 18F-DOPA combinado con TC o RM anatómica",
+        "Ultrasonido pancreático convencional como estudio definitivo de localización",
+        "RM cerebral como estudio para distinguir lesión pancreática focal de difusa",
+        "TC pancreática convencional como sustituto equivalente de imagen molecular"
+      ],
+      "correct": 0,
+      "why": "La variante paterna recesiva eleva la probabilidad de forma focal; PET con 18F-DOPA permite orientar localización para cirugía especializada.",
+      "others": "Las lesiones focales pueden ser pequeñas y no identificarse en ecografía convencional. La RM cerebral puede evaluar secuelas neurológicas, pero no localiza lesión pancreática. La imagen anatómica aislada no distingue de forma fiable lesiones focales de enfermedad difusa.",
+      "rationales": [
+        "La variante paterna recesiva eleva la probabilidad de forma focal; PET con 18F-DOPA permite orientar localización para cirugía especializada.",
+        "Las lesiones focales pueden ser pequeñas y no identificarse en ecografía convencional.",
+        "La RM cerebral puede evaluar secuelas neurológicas, pero no localiza lesión pancreática.",
+        "La imagen anatómica aislada no distingue de forma fiable lesiones focales de enfermedad difusa."
+      ],
+      "source": {
+        "title": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298.",
+        "year": 2024,
+        "url": "https://doi.org/10.1159/000531766",
+        "locator": "Recomendación 1.5: pancreatic imaging for diazoxide-unresponsive HI",
+        "access": "Texto editorial Karger, recomendaciones numeradas y tabla 1"
+      },
+      "reference": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298. Recomendación 1.5: pancreatic imaging for diazoxide-unresponsive HI. Texto editorial Karger, recomendaciones numeradas y tabla 1.",
+      "caseId": "HI-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar herencia y respuesta farmacológica para elegir prueba discriminatoria.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Alteraciones metabólicas neonatales",
+        "page": 2
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB185",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Confirmación funcional tras cirugía",
+      "stem": "Tras resección de una lesión pancreática focal en el mismo lactante, se retira gradualmente la dextrosa IV sin hipoglucemias y se toleran tomas regulares. Antes del alta, el equipo necesita documentar recuperación de adaptación metabólica al ayuno; hay unidad experta con monitorización y acceso IV.",
+      "prompt": "¿Qué evidencia funcional apoya la curación según el consenso?",
+      "options": [
+        "Ausencia de síntomas durante un día de alimentación frecuente como prueba definitiva",
+        "Glucemia normal aislada inmediatamente después de una toma",
+        "Insulina indetectable aislada en una muestra durante euglucemia",
+        "Ayuno de seguridad supervisado con aparición de cetosis adecuada antes de hipoglucemia"
+      ],
+      "correct": 3,
+      "why": "La prueba supervisada documenta recuperación de cetogénesis antes de descenso patológico de glucosa y permite evaluar persistencia de enfermedad.",
+      "others": "La alimentación frecuente puede enmascarar hipoglucemia; se requiere evaluación funcional antes de alta. Una glucemia posprandial normal no demuestra adaptación al ayuno. La insulina aislada en euglucemia no caracteriza su supresión durante ayuno.",
+      "rationales": [
+        "La alimentación frecuente puede enmascarar hipoglucemia; se requiere evaluación funcional antes de alta.",
+        "Una glucemia posprandial normal no demuestra adaptación al ayuno.",
+        "La insulina aislada en euglucemia no caracteriza su supresión durante ayuno.",
+        "La prueba supervisada documenta recuperación de cetogénesis antes de descenso patológico de glucosa y permite evaluar persistencia de enfermedad."
+      ],
+      "source": {
+        "title": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298.",
+        "year": 2024,
+        "url": "https://doi.org/10.1159/000531766",
+        "locator": "Surgical management, after pancreatectomy; tables 4–5: safety/cure fasting test",
+        "access": "Texto editorial Karger, recomendaciones numeradas y tabla 1"
+      },
+      "reference": "De Leon DD et al. International Guidelines for the Diagnosis and Management of Hyperinsulinism. Horm Res Paediatr. 2024;97(3):279–298. Surgical management, after pancreatectomy; tables 4–5: safety/cure fasting test. Texto editorial Karger, recomendaciones numeradas y tabla 1.",
+      "caseId": "HI-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Confirmar recuperación fisiológica y seguridad antes de egreso.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Alteraciones metabólicas neonatales",
+        "page": 2
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
     }
   ]
 });
