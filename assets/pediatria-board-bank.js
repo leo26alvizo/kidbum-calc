@@ -4363,6 +4363,598 @@ window.KidBumPediatriaBoard=Object.freeze({
       "standard": "r3-specialist-v1",
       "reasoning": "Anticipar necesidad hormonal y seleccionar vía y duración según estrés quirúrgico.",
       "reviewStatus": "diseñado para R3/especialista; revisión editorial y bibliográfica; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB140",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Dermatitis atópica recurrente: mantenimiento",
+      "stem": "Escolar de 8 años con dermatitis atópica de flexuras, cuatro exacerbaciones en seis meses en los mismos sitios. Tras tratamiento tópico supervisado está en remisión, sin datos de infección; la familia usa emolientes y desea reducir recaídas.",
+      "prompt": "¿Qué estrategia preventiva es más congruente con la guía JTF 2023?",
+      "options": [
+        "Mantener emoliente y tratamiento antiinflamatorio tópico intermitente en sitios de recaída",
+        "Usar solo emolientes hasta que cada nuevo brote sea extenso",
+        "Aplicar corticoide de alta potencia diariamente de forma indefinida",
+        "Administrar ciclos periódicos de prednisona oral aunque esté asintomático"
+      ],
+      "correct": 0,
+      "why": "El mantenimiento proactivo en zonas recurrentes reduce exacerbaciones; potencia, edad y sitio deben individualizarse.",
+      "others": "El tratamiento exclusivamente reactivo no aprovecha la prevención de recaídas en zonas de alto riesgo. La exposición prolongada a alta potencia aumenta efectos adversos y no es el esquema preventivo recomendado. Los corticoides sistémicos no son una estrategia de mantenimiento por sus riesgos y rebote.",
+      "rationales": [
+        "El mantenimiento proactivo en zonas recurrentes reduce exacerbaciones; potencia, edad y sitio deben individualizarse.",
+        "El tratamiento exclusivamente reactivo no aprovecha la prevención de recaídas en zonas de alto riesgo.",
+        "La exposición prolongada a alta potencia aumenta efectos adversos y no es el esquema preventivo recomendado.",
+        "Los corticoides sistémicos no son una estrategia de mantenimiento por sus riesgos y rebote."
+      ],
+      "source": {
+        "title": "AAAAI/ACAAI JTF Atopic dermatitis guidelines 2023",
+        "year": 2023,
+        "url": "https://www.sciencedirect.com/science/article/pii/S1081120623014552",
+        "locator": "Maintenance therapy: proactive topical treatment"
+      },
+      "reference": "AAAAI/ACAAI JTF Atopic dermatitis guidelines 2023 (2023), Maintenance therapy: proactive topical treatment",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir inducción de remisión y mantenimiento proactivo.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB141",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Dermatitis atópica y sensibilización alimentaria",
+      "stem": "Niña de 5 años con eccema moderado y crecimiento normal. Come huevo, trigo y leche regularmente sin síntomas inmediatos ni reproducibles. Un panel de IgE solicitado fuera de la consulta muestra sensibilización a los tres; sus padres quieren retirarlos para tratar la piel.",
+      "prompt": "¿Qué conducta es preferible según JTF 2023?",
+      "options": [
+        "Eliminar todos los alimentos con IgE detectable hasta negativizar la prueba",
+        "No indicar eliminación empírica; optimizar terapia cutánea y valorar alergia solo si la historia lo justifica",
+        "Eliminar leche y huevo de manera indefinida aunque sean tolerados",
+        "Suspender tratamiento antiinflamatorio tópico y sustituirlo por dieta de exclusión"
+      ],
+      "correct": 1,
+      "why": "La sensibilización sin reacción clínica no demuestra alergia; la guía desaconseja la eliminación rutinaria para eccema.",
+      "others": "Un resultado positivo aislado no identifica alimentos causalmente responsables de síntomas. Excluir alimentos tolerados puede perjudicar nutrición y tolerancia sin beneficio claro. La dieta no reemplaza el tratamiento dirigido a la inflamación y barrera cutánea.",
+      "rationales": [
+        "Un resultado positivo aislado no identifica alimentos causalmente responsables de síntomas.",
+        "La sensibilización sin reacción clínica no demuestra alergia; la guía desaconseja la eliminación rutinaria para eccema.",
+        "Excluir alimentos tolerados puede perjudicar nutrición y tolerancia sin beneficio claro.",
+        "La dieta no reemplaza el tratamiento dirigido a la inflamación y barrera cutánea."
+      ],
+      "source": {
+        "title": "AAAAI/ACAAI JTF Atopic dermatitis guidelines 2023",
+        "year": 2023,
+        "url": "https://www.sciencedirect.com/science/article/pii/S1081120623014552",
+        "locator": "Recommendation 13: elimination diets"
+      },
+      "reference": "AAAAI/ACAAI JTF Atopic dermatitis guidelines 2023 (2023), Recommendation 13: elimination diets",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar historia de tolerancia y valor predictivo de pruebas al decidir tratamiento.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB142",
+      "section": "Genética",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Trisomía 21 y apnea obstructiva oculta",
+      "stem": "Niño de 3 años y 7 meses con trisomía 21 confirmada, sin ronquido referido, crecimiento estable y sin cardiopatía residual. Nunca se ha efectuado estudio de sueño. Sus cuidadores preguntan si es necesario porque duerme aparentemente tranquilo.",
+      "prompt": "¿Qué estrategia recomienda la AAP 2022?",
+      "options": [
+        "Usar oximetría nocturna normal como exclusión definitiva de apnea",
+        "Solicitar estudio solo si aparecen apneas presenciadas",
+        "Solicitar polisomnografía pediátrica entre los 3 y 4 años aunque no se refieran síntomas",
+        "Indicar adenoamigdalectomía profiláctica sin evaluación del sueño"
+      ],
+      "correct": 2,
+      "why": "La historia familiar no descarta obstrucción; se recomienda polisomnografía universal en esta ventana de edad.",
+      "others": "La oximetría aislada no descarta eventos obstructivos sin desaturación marcada. El reporte de síntomas tiene correlación insuficiente con la polisomnografía en trisomía 21. La indicación de cirugía requiere evaluación clínica y del trastorno respiratorio.",
+      "rationales": [
+        "La oximetría aislada no descarta eventos obstructivos sin desaturación marcada.",
+        "El reporte de síntomas tiene correlación insuficiente con la polisomnografía en trisomía 21.",
+        "La historia familiar no descarta obstrucción; se recomienda polisomnografía universal en esta ventana de edad.",
+        "La indicación de cirugía requiere evaluación clínica y del trastorno respiratorio."
+      ],
+      "source": {
+        "title": "AAP Health Supervision for Children and Adolescents With Down Syndrome",
+        "year": 2022,
+        "url": "https://doi.org/10.1542/peds.2022-057010",
+        "locator": "Health supervision from 1 to 5 years: sleep-disordered breathing"
+      },
+      "reference": "AAP Health Supervision for Children and Adolescents With Down Syndrome (2022), Health supervision from 1 to 5 years: sleep-disordered breathing",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer límites del tamizaje por síntomas en un síndrome genético.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB143",
+      "section": "Genética",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Trisomía 21 y deterioro funcional: vigilancia tiroidea",
+      "stem": "Adolescente de 12 años con trisomía 21, tamiz neonatal normal y TSH normal hace ocho meses. Presenta estreñimiento nuevo, intolerancia al frío, enlentecimiento y caída del rendimiento escolar. No recibe medicamentos que expliquen los síntomas.",
+      "prompt": "¿Qué ajuste al seguimiento endocrino es más apropiado?",
+      "options": [
+        "Descartar hipotiroidismo adquirido por el tamiz neonatal normal",
+        "Esperar cuatro meses al control anual porque la última TSH fue normal",
+        "Iniciar levotiroxina únicamente por el fenotipo sin pruebas tiroideas",
+        "Solicitar TSH y T4 libre ahora, sin esperar al control anual"
+      ],
+      "correct": 3,
+      "why": "La vigilancia anual no sustituye estudios anticipados cuando aparecen síntomas; T4 libre ayuda a interpretar la TSH.",
+      "others": "El tamiz neonatal no predice toda la enfermedad tiroidea adquirida. Una evaluación previa normal no excluye enfermedad tiroidea de aparición posterior. El diagnóstico bioquímico orienta la necesidad y el tipo de tratamiento.",
+      "rationales": [
+        "El tamiz neonatal no predice toda la enfermedad tiroidea adquirida.",
+        "Una evaluación previa normal no excluye enfermedad tiroidea de aparición posterior.",
+        "El diagnóstico bioquímico orienta la necesidad y el tipo de tratamiento.",
+        "La vigilancia anual no sustituye estudios anticipados cuando aparecen síntomas; T4 libre ayuda a interpretar la TSH."
+      ],
+      "source": {
+        "title": "AAP Health Supervision for Children and Adolescents With Down Syndrome",
+        "year": 2022,
+        "url": "https://doi.org/10.1542/peds.2022-057010",
+        "locator": "Health supervision: annual TSH and earlier testing for symptoms"
+      },
+      "reference": "AAP Health Supervision for Children and Adolescents With Down Syndrome (2022), Health supervision: annual TSH and earlier testing for symptoms",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir vigilancia programada de estudio diagnóstico ante síntomas nuevos.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB144",
+      "section": "Inmuno-reumatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "AIJ y uveítis crónica dependiente de esteroide tópico",
+      "stem": "Niña de 6 años con artritis idiopática juvenil oligoarticular y uveítis anterior crónica. No recibe fármacos sistémicos. La inflamación reaparece en cada intento de retirar prednisolona oftálmica y requiere dos instilaciones diarias para mantenerse controlada; la artritis está inactiva.",
+      "prompt": "¿Qué estrategia favorece la guía ACR/AF 2019?",
+      "options": [
+        "Añadir tratamiento sistémico modificador con reumatología y oftalmología para reducir el esteroide tópico",
+        "Mantener exclusivamente el esteroide tópico indefinidamente por ausencia de artritis activa",
+        "Retirar de inmediato el esteroide tópico sin cobertura pese a recaídas",
+        "Usar únicamente un AINE oral para sustituir la inmunomodulación"
+      ],
+      "correct": 0,
+      "why": "La necesidad persistente de gotas justifica considerar inmunomodulación sistémica para disminuir toxicidad ocular.",
+      "others": "La actividad ocular puede persistir aun con articulaciones inactivas y determina la conducta. La retirada brusca en enfermedad dependiente puede precipitar inflamación recurrente. Un AINE aislado no constituye tratamiento sistémico apropiado para uveítis dependiente.",
+      "rationales": [
+        "La necesidad persistente de gotas justifica considerar inmunomodulación sistémica para disminuir toxicidad ocular.",
+        "La actividad ocular puede persistir aun con articulaciones inactivas y determina la conducta.",
+        "La retirada brusca en enfermedad dependiente puede precipitar inflamación recurrente.",
+        "Un AINE aislado no constituye tratamiento sistémico apropiado para uveítis dependiente."
+      ],
+      "source": {
+        "title": "ACR/Arthritis Foundation Guideline for JIA-Associated Uveitis",
+        "year": 2019,
+        "url": "https://acrjournals.onlinelibrary.wiley.com/doi/10.1002/art.40885",
+        "locator": "Systemic therapy: persistent need for 1–2 drops daily"
+      },
+      "reference": "ACR/Arthritis Foundation Guideline for JIA-Associated Uveitis (2019), Systemic therapy: persistent need for 1–2 drops daily",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer independencia de actividad articular y ocular y necesidad de ahorrar esteroides.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB145",
+      "section": "Inmuno-reumatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "AIJ y uveítis amenazante para visión",
+      "stem": "Escolar de 9 años con AIJ y uveítis anterior grave activa, sinequias extensas y deterioro de visión por complicaciones inflamatorias. El equipo considera iniciar inmunosupresión sistémica; no se ha usado metotrexato y no hay infección activa ni contraindicaciones identificadas.",
+      "prompt": "¿Qué estrategia inicial sugiere condicionalmente ACR/AF 2019 para esta gravedad?",
+      "options": [
+        "Metotrexato en monoterapia con espera prolongada obligatoria antes de combinar",
+        "Metotrexato combinado desde el inicio con un anti-TNF monoclonal",
+        "Etanercept como sustituto preferente de los anti-TNF monoclonales para uveítis",
+        "Solo antiinflamatorio no esteroideo y revisión ocular diferida"
+      ],
+      "correct": 1,
+      "why": "La amenaza visual justifica considerar combinación inicial con anti-TNF monoclonal, junto al manejo ocular especializado.",
+      "others": "La monoterapia puede ser útil en casos menos graves; aquí no se prefiere demorar el control ocular. Etanercept no es el anti-TNF preferido para uveítis asociada a AIJ. La gravedad ocular requiere inmunosupresión eficaz y vigilancia estrecha.",
+      "rationales": [
+        "La monoterapia puede ser útil en casos menos graves; aquí no se prefiere demorar el control ocular.",
+        "La amenaza visual justifica considerar combinación inicial con anti-TNF monoclonal, junto al manejo ocular especializado.",
+        "Etanercept no es el anti-TNF preferido para uveítis asociada a AIJ.",
+        "La gravedad ocular requiere inmunosupresión eficaz y vigilancia estrecha."
+      ],
+      "source": {
+        "title": "ACR/Arthritis Foundation Guideline for JIA-Associated Uveitis",
+        "year": 2019,
+        "url": "https://acrjournals.onlinelibrary.wiley.com/doi/10.1002/art.40885",
+        "locator": "Recommendation 9: severe active uveitis with sight-threatening complications"
+      },
+      "reference": "ACR/Arthritis Foundation Guideline for JIA-Associated Uveitis (2019), Recommendation 9: severe active uveitis with sight-threatening complications",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Estratificar gravedad ocular y reconocer recomendación condicional de terapia combinada.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB146",
+      "section": "Oftalmología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Ambliopía moderada residual tras corrección óptica",
+      "stem": "Niña de 5 años con ambliopía anisometrópica. Usa corrección óptica completa de forma adherente y la agudeza se estabilizó tras varias visitas en 20/60 del ojo afectado y 20/20 del contralateral. Se excluyeron opacidades y enfermedad retiniana; tolera bien las gafas.",
+      "prompt": "Si se elige oclusión inicial, ¿qué esquema apoya AAO PPP?",
+      "options": [
+        "Suspender la corrección óptica antes de comenzar oclusión",
+        "Ocluir el ojo ambliope dos horas al día y reevaluar",
+        "Ocluir el ojo de mejor visión dos horas al día y reevaluar",
+        "Iniciar oclusión permanente del ojo sano sin controles"
+      ],
+      "correct": 2,
+      "why": "La ambliopía moderada residual suele responder a dos horas diarias de oclusión del ojo dominante, conservando corrección.",
+      "others": "La corrección refractiva sigue formando parte del tratamiento. Ocluir el ojo ambliope reduce su estímulo visual y no es el objetivo terapéutico. La oclusión permanente sin seguimiento aumenta el riesgo de efectos adversos y no es el inicio habitual.",
+      "rationales": [
+        "La corrección refractiva sigue formando parte del tratamiento.",
+        "Ocluir el ojo ambliope reduce su estímulo visual y no es el objetivo terapéutico.",
+        "La ambliopía moderada residual suele responder a dos horas diarias de oclusión del ojo dominante, conservando corrección.",
+        "La oclusión permanente sin seguimiento aumenta el riesgo de efectos adversos y no es el inicio habitual."
+      ],
+      "source": {
+        "title": "AAO Amblyopia Preferred Practice Pattern (2022; actualización 2024)",
+        "year": 2024,
+        "url": "https://www.aao.org/education/preferred-practice-pattern/amblyopia-ppp-2022",
+        "locator": "Treatment: patching after optical correction"
+      },
+      "reference": "AAO Amblyopia Preferred Practice Pattern (2022; actualización 2024) (2024), Treatment: patching after optical correction",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Seleccionar intensidad inicial de oclusión según gravedad y respuesta óptica.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB147",
+      "section": "Oftalmología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Ambliopía grave y dosis de oclusión",
+      "stem": "Niño de 6 años con ambliopía unilateral grave, 20/200 frente a 20/25, pese a corrección refractiva óptima y uso documentado. No hay lesión estructural que explique el déficit. El oftalmólogo decide oclusión y la familia pregunta si debe ser durante todo el día.",
+      "prompt": "¿Qué prescripción inicial está respaldada por ensayos recogidos en AAO PPP?",
+      "options": [
+        "Suspender gafas y utilizar solo oclusión nocturna",
+        "Oclusión del ojo ambliope durante seis horas al día",
+        "Oclusión durante todo el día como única pauta con eficacia demostrada",
+        "Seis horas diarias de oclusión del ojo de mejor visión con seguimiento"
+      ],
+      "correct": 3,
+      "why": "En menores de siete años con ambliopía grave, seis horas prescritas lograron mejoría similar a oclusión casi completa.",
+      "others": "La oclusión durante el sueño no estimula el uso visual del ojo ambliope. Se pretende estimular el ojo ambliope, no privarlo de estímulo. Los ensayos no exigen oclusión de tiempo completo como única pauta eficaz.",
+      "rationales": [
+        "La oclusión durante el sueño no estimula el uso visual del ojo ambliope.",
+        "Se pretende estimular el ojo ambliope, no privarlo de estímulo.",
+        "Los ensayos no exigen oclusión de tiempo completo como única pauta eficaz.",
+        "En menores de siete años con ambliopía grave, seis horas prescritas lograron mejoría similar a oclusión casi completa."
+      ],
+      "source": {
+        "title": "AAO Amblyopia Preferred Practice Pattern (2022; actualización 2024)",
+        "year": 2024,
+        "url": "https://www.aao.org/education/preferred-practice-pattern/amblyopia-ppp-2022",
+        "locator": "Patching: severe amblyopia in children under 7 years"
+      },
+      "reference": "AAO Amblyopia Preferred Practice Pattern (2022; actualización 2024) (2024), Patching: severe amblyopia in children under 7 years",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Aplicar evidencia comparativa de intensidad evitando sobretratamiento.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB148",
+      "section": "Otorrinolaringología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Riesgo respiratorio después de amigdalectomía",
+      "stem": "Niño de 5 años con apnea obstructiva confirmada por polisomnografía, índice obstructivo de 14 eventos por hora y nadir de saturación de 83%. Se realizó amigdalectomía sin incidente y recupera saturación normal despierto en recuperación. No tiene otros criterios de ingreso.",
+      "prompt": "¿Cuál es la disposición posoperatoria según AAO-HNSF 2019?",
+      "options": [
+        "Vigilancia hospitalaria nocturna con capacidad de detectar compromiso respiratorio",
+        "Egreso inmediato porque el nadir preoperatorio fue mayor de 80%",
+        "Egreso si la saturación despierto es normal, sin considerar polisomnografía",
+        "Ingreso únicamente si presenta sangrado activo"
+      ],
+      "correct": 0,
+      "why": "El índice obstructivo por sí solo cumple criterio de apnea grave y justifica vigilancia nocturna.",
+      "others": "El criterio de gravedad usa índice elevado o nadir bajo; no requiere ambos. La saturación despierto no excluye complicaciones respiratorias durante el sueño. El riesgo respiratorio constituye una indicación independiente del sangrado.",
+      "rationales": [
+        "El índice obstructivo por sí solo cumple criterio de apnea grave y justifica vigilancia nocturna.",
+        "El criterio de gravedad usa índice elevado o nadir bajo; no requiere ambos.",
+        "La saturación despierto no excluye complicaciones respiratorias durante el sueño.",
+        "El riesgo respiratorio constituye una indicación independiente del sangrado."
+      ],
+      "source": {
+        "title": "AAO-HNSF Clinical Practice Guideline: Tonsillectomy in Children (Update)",
+        "year": 2019,
+        "url": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599818801757",
+        "locator": "KAS 12: inpatient monitoring"
+      },
+      "reference": "AAO-HNSF Clinical Practice Guideline: Tonsillectomy in Children (Update) (2019), KAS 12: inpatient monitoring",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar criterios alternativos de gravedad para decidir vigilancia posoperatoria.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB149",
+      "section": "Otorrinolaringología",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Polisomnografía antes de cirugía en niño de alto riesgo",
+      "stem": "Niña de 7 años con obesidad, hipertrofia amigdalina, ronquido habitual, pausas respiratorias referidas y somnolencia diurna. Se plantea amigdalectomía por sospecha de trastorno respiratorio obstructivo del sueño; no se ha realizado polisomnografía y se encuentra estable.",
+      "prompt": "¿Qué evaluación recomienda AAO-HNSF antes de la intervención?",
+      "options": [
+        "Radiografía lateral de cuello como sustituto de polisomnografía",
+        "Polisomnografía para caracterizar el trastorno y estratificar riesgo",
+        "Oximetría puntual despierta como prueba definitiva de gravedad",
+        "Proceder sin estudio por la hipertrofia amigdalina evidente"
+      ],
+      "correct": 1,
+      "why": "La obesidad es un criterio de derivación a polisomnografía antes de amigdalectomía por trastorno obstructivo.",
+      "others": "La anatomía estática no cuantifica eventos respiratorios durante el sueño. Una medición despierta no caracteriza la gravedad nocturna. La hipertrofia no elimina la necesidad de evaluación en grupos de riesgo.",
+      "rationales": [
+        "La anatomía estática no cuantifica eventos respiratorios durante el sueño.",
+        "La obesidad es un criterio de derivación a polisomnografía antes de amigdalectomía por trastorno obstructivo.",
+        "Una medición despierta no caracteriza la gravedad nocturna.",
+        "La hipertrofia no elimina la necesidad de evaluación en grupos de riesgo."
+      ],
+      "source": {
+        "title": "AAO-HNSF Clinical Practice Guideline: Tonsillectomy in Children (Update)",
+        "year": 2019,
+        "url": "https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599818801757",
+        "locator": "KAS 5: indications for polysomnography"
+      },
+      "reference": "AAO-HNSF Clinical Practice Guideline: Tonsillectomy in Children (Update) (2019), KAS 5: indications for polysomnography",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar comorbilidad y evaluación objetiva preoperatoria.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB150",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Drepanocitosis y evento cerebrovascular agudo",
+      "stem": "Escolar de 10 años con HbSS, hemoglobina de 9.5 g/dL, presenta hemiparesia y disartria desde hace 45 minutos. Glucosa normal, sin convulsión activa. Se activa código de ictus, neuroimagen y hematología; el centro cuenta con recambio eritrocitario inmediato.",
+      "prompt": "¿Qué intervención hematológica se favorece según ASH 2020?",
+      "options": [
+        "Realizar únicamente hidratación y reevaluar en 24 horas",
+        "Esperar confirmación de infarto en resonancia antes de solicitar transfusión",
+        "Recambio eritrocitario urgente en paralelo a la evaluación del ictus",
+        "Transfundir repetidamente concentrados simples hasta hemoglobina de 15 g/dL"
+      ],
+      "correct": 2,
+      "why": "El déficit agudo requiere transfusión pronta y, si disponible, recambio; con Hb relativamente alta se evita hiperviscosidad por transfusión simple excesiva.",
+      "others": "La hidratación aislada no aborda el riesgo de isquemia cerebral falciforme. No debe retrasarse la intervención hematológica urgente por confirmación radiológica definitiva. Elevar excesivamente la hemoglobina mediante transfusión simple puede incrementar viscosidad.",
+      "rationales": [
+        "La hidratación aislada no aborda el riesgo de isquemia cerebral falciforme.",
+        "No debe retrasarse la intervención hematológica urgente por confirmación radiológica definitiva.",
+        "El déficit agudo requiere transfusión pronta y, si disponible, recambio; con Hb relativamente alta se evita hiperviscosidad por transfusión simple excesiva.",
+        "Elevar excesivamente la hemoglobina mediante transfusión simple puede incrementar viscosidad."
+      ],
+      "source": {
+        "title": "ASH 2020 guidelines for sickle cell disease: cerebrovascular disease",
+        "year": 2020,
+        "url": "https://ashpublications.org/bloodadvances/article/4/8/1554/454384/",
+        "locator": "Acute neurological deficits including TIA: prompt transfusion and exchange"
+      },
+      "reference": "ASH 2020 guidelines for sickle cell disease: cerebrovascular disease (2020), Acute neurological deficits including TIA: prompt transfusion and exchange",
+      "caseId": null,
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar urgencia neurológica y riesgo de hiperviscosidad al elegir modalidad transfusional.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB151",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Drepanocitosis y prevención secundaria de ictus",
+      "stem": "Adolescente con HbSS y antecedente de ictus isquémico, sin déficit agudo actual. Está en programa transfusional crónico de prevención secundaria; antes de la siguiente sesión tiene Hb 9.3 g/dL y HbS 42%. La familia pregunta si la hemoglobina aceptable basta para mantener el mismo esquema.",
+      "prompt": "¿Qué objetivo debe guiar el ajuste con hematología según ASH 2020?",
+      "options": [
+        "Suspender transfusiones al recuperar la exploración neurológica",
+        "Mantener solo Hb superior a 9 g/dL sin medir HbS",
+        "Permitir HbS de 60% mientras no existan síntomas neurológicos",
+        "Mantener Hb superior a 9 g/dL y HbS inferior a 30% hasta la siguiente transfusión"
+      ],
+      "correct": 3,
+      "why": "La prevención secundaria requiere controlar tanto capacidad de transporte de oxígeno como fracción de HbS entre transfusiones.",
+      "others": "La recuperación clínica no elimina el riesgo de recurrencia cerebrovascular. La Hb total no informa por sí sola el grado de exposición a eritrocitos falciformes. Una fracción elevada de HbS queda fuera del objetivo recomendado de prevención secundaria.",
+      "rationales": [
+        "La recuperación clínica no elimina el riesgo de recurrencia cerebrovascular.",
+        "La Hb total no informa por sí sola el grado de exposición a eritrocitos falciformes.",
+        "Una fracción elevada de HbS queda fuera del objetivo recomendado de prevención secundaria.",
+        "La prevención secundaria requiere controlar tanto capacidad de transporte de oxígeno como fracción de HbS entre transfusiones."
+      ],
+      "source": {
+        "title": "ASH 2020 guidelines for sickle cell disease: cerebrovascular disease",
+        "year": 2020,
+        "url": "https://ashpublications.org/bloodadvances/article/4/8/1554/454384/",
+        "locator": "Secondary stroke prevention: Hb and HbS goals"
+      },
+      "reference": "ASH 2020 guidelines for sickle cell disease: cerebrovascular disease (2020), Secondary stroke prevention: Hb and HbS goals",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar simultáneamente hemoglobina y HbS para prevención secundaria.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB152",
+      "section": "Infectología y vacunología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Sarampión: profilaxis posexposición tardía",
+      "stem": "Lactante de 8 meses sin inmunidad documentada, contacto domiciliario de sarampión confirmado hace cuatro días. Está asintomático y no ha recibido vacuna temprana. Epidemiología confirma exposición única hace 96 horas y existe inmunoglobulina disponible.",
+      "prompt": "¿Qué profilaxis corresponde a la ventana temporal según CDC marzo 2026?",
+      "options": [
+        "Inmunoglobulina posexposición dentro de los seis días, coordinada con epidemiología",
+        "Vacuna SRP ahora como sustituto equivalente de inmunoglobulina para esa exposición",
+        "Administrar vacuna SRP e inmunoglobulina simultáneamente",
+        "Esperar a que aparezca exantema para iniciar profilaxis"
+      ],
+      "correct": 0,
+      "why": "Pasaron más de 72 horas, pero permanece dentro de la ventana de inmunoglobulina; coordinar aislamiento y seguimiento local.",
+      "others": "La ventana de vacuna como profilaxis de esta exposición es de hasta 72 horas. La inmunoglobulina interfiere con la respuesta a la vacuna viva administrada simultáneamente. La profilaxis busca prevenir o modificar la infección antes de síntomas.",
+      "rationales": [
+        "Pasaron más de 72 horas, pero permanece dentro de la ventana de inmunoglobulina; coordinar aislamiento y seguimiento local.",
+        "La ventana de vacuna como profilaxis de esta exposición es de hasta 72 horas.",
+        "La inmunoglobulina interfiere con la respuesta a la vacuna viva administrada simultáneamente.",
+        "La profilaxis busca prevenir o modificar la infección antes de síntomas."
+      ],
+      "source": {
+        "title": "CDC Measles Vaccine Recommendations (3 marzo 2026)",
+        "year": 2026,
+        "url": "https://www.cdc.gov/measles/hcp/vaccine-considerations/",
+        "locator": "Post-exposure prophylaxis for measles"
+      },
+      "reference": "CDC Measles Vaccine Recommendations (3 marzo 2026) (2026), Post-exposure prophylaxis for measles",
+      "caseId": null,
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Aplicar ventanas temporales de profilaxis y distinguir vacunación de inmunización pasiva.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB153",
+      "section": "Gastroenterología y nutrición",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Esofagitis eosinofílica: biopsias con endoscopia poco llamativa",
+      "stem": "Adolescente de 13 años con atopia, disfagia intermitente para sólidos, adaptación al comer e impactación alimentaria resuelta. Se programa endoscopia por sospecha de esofagitis eosinofílica; la mucosa luce casi normal y no hay estenosis evidente.",
+      "prompt": "¿Qué estrategia de muestreo recomienda ESPGHAN 2024?",
+      "options": [
+        "No obtener biopsias si la mucosa tiene aspecto normal",
+        "Obtener al menos seis biopsias de distintos niveles esofágicos, incluyendo zonas anormales si existen",
+        "Obtener solo una biopsia del esófago distal",
+        "Sustituir biopsias por pH-impedancia para confirmar esofagitis eosinofílica"
+      ],
+      "correct": 1,
+      "why": "La enfermedad puede ser parcheada y la apariencia endoscópica normal no excluye alteración histológica.",
+      "others": "La endoscopia macroscópica aislada tiene sensibilidad insuficiente. Una muestra única puede omitir infiltración focal o proximal. La pH-impedancia puede estudiar reflujo asociado, pero no confirma histología eosinofílica.",
+      "rationales": [
+        "La endoscopia macroscópica aislada tiene sensibilidad insuficiente.",
+        "La enfermedad puede ser parcheada y la apariencia endoscópica normal no excluye alteración histológica.",
+        "Una muestra única puede omitir infiltración focal o proximal.",
+        "La pH-impedancia puede estudiar reflujo asociado, pero no confirma histología eosinofílica."
+      ],
+      "source": {
+        "title": "ESPGHAN Diagnosis and management of eosinophilic esophagitis in children",
+        "year": 2024,
+        "url": "https://doi.org/10.1002/jpn3.12188",
+        "locator": "Q5: endoscopy and biopsy recommendations"
+      },
+      "reference": "ESPGHAN Diagnosis and management of eosinophilic esophagitis in children (2024), Q5: endoscopy and biopsy recommendations",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer limitaciones macroscópicas y necesidad de muestreo histológico suficiente.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB154",
+      "section": "Cirugía pediátrica",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Apendicitis: ultrasonido indeterminado con sospecha persistente",
+      "stem": "Escolar de 11 años con dolor migratorio a fosa ilíaca derecha, fiebre, defensa localizada y elevación de marcadores inflamatorios. El ultrasonido no identifica el apéndice y es indeterminado. Persiste sospecha clínica tras reevaluación; está estable, sin peritonitis generalizada, y hay RM inmediata.",
+      "prompt": "Según IDSA/PIDS 2024, ¿qué estudio subsecuente se favorece en este escenario?",
+      "options": [
+        "Dar de alta porque no se visualizó el apéndice",
+        "Repetir ultrasonido obligatoriamente hasta visualizar el apéndice",
+        "RM abdominal, o TC si RM no es viable, en coordinación con cirugía",
+        "Realizar radiografía simple para excluir apendicitis con certeza"
+      ],
+      "correct": 2,
+      "why": "La guía sugiere condicionalmente RM o TC si persiste sospecha tras ultrasonido equívoco; RM evita radiación cuando está disponible.",
+      "others": "La falta de visualización no equivale a un resultado negativo definitivo. Repetir ultrasonido puede ser razonable en contextos seleccionados, pero no es la estrategia favorecida por esta recomendación. La radiografía simple no descarta apendicitis con suficiente precisión.",
+      "rationales": [
+        "La falta de visualización no equivale a un resultado negativo definitivo.",
+        "Repetir ultrasonido puede ser razonable en contextos seleccionados, pero no es la estrategia favorecida por esta recomendación.",
+        "La guía sugiere condicionalmente RM o TC si persiste sospecha tras ultrasonido equívoco; RM evita radiación cuando está disponible.",
+        "La radiografía simple no descarta apendicitis con suficiente precisión."
+      ],
+      "source": {
+        "title": "IDSA/PIDS 2024 Guideline Update: Diagnostic Imaging of Suspected Acute Appendicitis",
+        "year": 2024,
+        "url": "https://www.idsociety.org/practice-guideline/intra-abdominal-infections/",
+        "locator": "Diagnostic imaging of suspected appendicitis: subsequent imaging in children"
+      },
+      "reference": "IDSA/PIDS 2024 Guideline Update: Diagnostic Imaging of Suspected Acute Appendicitis (2024), Diagnostic imaging of suspected appendicitis: subsequent imaging in children",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Seleccionar imagen de segunda línea con riesgo persistente y considerar certeza limitada.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB155",
+      "section": "Urgencias y terapia intensiva",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Choque séptico resistente a líquidos con sobrecarga",
+      "stem": "Escolar con infección probable, hipotensión persistente, alteración de conciencia y relleno capilar prolongado pese a bolos de cristaloide titulados con reevaluación. Aparecen estertores y hepatomegalia que sugieren sobrecarga; ya se activó manejo de sepsis y cuidados intensivos.",
+      "prompt": "¿Qué estrategia hemodinámica inicial es razonable según AHA/AAP 2025?",
+      "options": [
+        "Usar diurético como único manejo inicial de la hipotensión",
+        "Continuar bolos rápidos sin reevaluación hasta normalizar lactato",
+        "Diferir vasoactivos hasta disponer de acceso central definitivo aunque persista choque",
+        "Iniciar infusión de epinefrina o norepinefrina según perfil y protocolo, evitando bolos indiscriminados"
+      ],
+      "correct": 3,
+      "why": "En choque refractario a líquidos se favorece soporte vasoactivo; la reevaluación y los signos de sobrecarga limitan fluidos adicionales.",
+      "others": "La congestión no sustituye la necesidad inmediata de restaurar perfusión y presión. El exceso de líquidos puede empeorar función pulmonar y circulatoria; cada intervención requiere reevaluación. No debe demorarse soporte vital por acceso definitivo; usar vía segura disponible según protocolo.",
+      "rationales": [
+        "La congestión no sustituye la necesidad inmediata de restaurar perfusión y presión.",
+        "El exceso de líquidos puede empeorar función pulmonar y circulatoria; cada intervención requiere reevaluación.",
+        "No debe demorarse soporte vital por acceso definitivo; usar vía segura disponible según protocolo.",
+        "En choque refractario a líquidos se favorece soporte vasoactivo; la reevaluación y los signos de sobrecarga limitan fluidos adicionales."
+      ],
+      "source": {
+        "title": "AHA/AAP 2025 Pediatric Advanced Life Support",
+        "year": 2025,
+        "url": "https://doi.org/10.1542/peds.2025-074351",
+        "locator": "Sepsis and septic shock: fluid-refractory shock and vasoactive support"
+      },
+      "reference": "AHA/AAP 2025 Pediatric Advanced Life Support (2025), Sepsis and septic shock: fluid-refractory shock and vasoactive support",
+      "caseId": null,
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar respuesta a líquidos y toxicidad para escalar soporte hemodinámico.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
     }
   ]
 });

@@ -77,3 +77,26 @@ Material educativo original independiente, sin afiliación ni aval del CMCP.
 - Opciones visibles: Seguro, Indeciso y No sé. Se exige una opción de respuesta además de la confianza; No sé no altera la calificación de aciertos.
 - Clasificación del último intento por reactivo activo y de respuestas de la sesión: fortaleza observada (acierto seguro), acierto inseguro, brecha (No sé en cualquier resultado o error indeciso), error con alta confianza. Los registros históricos con código azar se conservan sin reinterpretarlos; se muestran como confianza anterior no comparable. El código dudoso se mantiene para compatibilidad.
 - No sé programa repaso inmediato incluso al acertar; errores de alta confianza y brechas disponibles se priorizan en repaso espaciado. No se infiere dominio ni se modifica la puntuación; las omisiones no se clasifican.
+
+
+## Edición académica 0.8 · v0.12.7 · 28 de noviembre de 2026
+
+- 155 reactivos totales: 68 activos de estándar editorial R3/especialista y 87 en reserva. Se añaden PB140–PB155; los 139 reactivos anteriores, claves e identificadores se conservan exactamente. Las cuatro áreas menos representadas (alergia/dermatología, genética, inmuno-reumatología y oftalmología) pasan de 2 a 4 reactivos activos cada una.
+- Los 16 casos originales incluyen cuatro alternativas y justificación individual, una mejor respuesta, referencia específica con localizador, fecha de contraste bibliográfico y competencia de integración. Cuatro claves en cada posición antes de aleatorización. No se añaden imágenes ni dosis individualizadas. Se amplía el banco a 38 enlaces clínicos activos distintos; las sesiones conservan las extensiones 5/10/25/50 y el motor de aprendizaje e historial intactos.
+- Trazabilidad de la revisión bibliográfica (fuentes localizadas el 28 de noviembre de 2026; no equivale a certificación de vigencia universal ni revisión independiente):
+
+| IDs | Fuente y recomendación contrastada |
+| --- | --- |
+| PB140–141 | [AAAAI/ACAAI JTF 2023](https://www.sciencedirect.com/science/article/pii/S1081120623014552): mantenimiento proactivo y recomendación 13 contra eliminación dietética rutinaria. [Resumen clínico 2024](https://www.aafp.org/afp/2024/1000/practice-guidelines-atopic-dermatitis). |
+| PB142–143 | [AAP 2022, trisomía 21](https://doi.org/10.1542/peds.2022-057010): polisomnografía 3–4 años y TSH anual o anticipada ante síntomas. |
+| PB144–145 | [ACR/AF 2019, uveítis por AIJ](https://acrjournals.onlinelibrary.wiley.com/doi/10.1002/art.40885): dependencia de gotas y combinación inicial condicional en amenaza visual. |
+| PB146–147 | [AAO PPP ambliopía, actualización 2024](https://www.aao.org/education/preferred-practice-pattern/amblyopia-ppp-2022): oclusión inicial tras corrección óptica, moderada y grave. |
+| PB148–149 | [AAO-HNSF 2019](https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599818801757): KAS 12 y 5, vigilancia nocturna y polisomnografía preoperatoria. |
+| PB150–151 | [ASH 2020](https://ashpublications.org/bloodadvances/article/4/8/1554/454384/): transfusión urgente/recambio en déficit agudo y objetivos de prevención secundaria. |
+| PB152 | [CDC marzo 2026](https://www.cdc.gov/measles/hcp/vaccine-considerations/): SRP hasta 72 horas, inmunoglobulina hasta seis días; [lineamientos institucionales mexicanos INP 2024](https://pediatria.gob.mx/archivos/burbuja/LINEAMIENTOS_PREC_TRANSMISION_2024.pdf) localizados con ventanas concordantes; no se afirma que constituyan el protocolo nacional vigente. |
+| PB153 | [ESPGHAN 2024](https://doi.org/10.1002/jpn3.12188): biopsias de distintos niveles, al menos seis. |
+| PB154 | [IDSA/PIDS 2024](https://www.idsociety.org/practice-guideline/intra-abdominal-infections/): RM o TC tras US equívoco con sospecha persistente, recomendación condicional y certeza muy baja. |
+| PB155 | [AHA/AAP PALS 2025](https://doi.org/10.1542/peds.2025-074351): reevaluación de líquidos y epinefrina/norepinefrina en choque refractario. |
+
+### Límites de validación
+La revisión de contenido de esta entrega se circunscribe a los 16 reactivos nuevos y a la recomendación identificada de cada fuente, con acceso parcial a texto completo de algunos artículos; no se realizó revisión sistemática, comprobación integral de los 52 reactivos activos anteriores ni contraste exhaustivo con PRONAM/GPC mexicanas. La revisión automatizada comprueba estructura, unicidad, claves, racionales, fuentes, selección, historial y caché, no corrección clínica independiente. Se requiere revisión ciega por pediatras, registro de discrepancias, pilotaje, análisis de dificultad/discriminación y distractores antes de afirmar validez psicométrica o equivalencia con CMCP. Material educativo no oficial.
