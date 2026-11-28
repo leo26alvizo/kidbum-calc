@@ -1,0 +1,85 @@
+# Pediatría BOARD · Matriz curricular CMCP y estándar editorial R3/especialista
+
+Documento de trabajo interno de LEO MED Academy. Fecha de incorporación: 2026-11-28.
+Fuente curricular aportada por el usuario: `guia_estudios.pdf`, **Guía de estudio para presentar el examen escrito**, Consejo Mexicano de Certificación en Pediatría, 11 páginas, SHA-256 `63c06231bfb2b3463a0786ad352ca2f5eca76872e2c5c25983fff77174952695`.
+No se publica el PDF aportado. Enlace curricular ya registrado en el módulo: https://www.cmcpmx.org/front/pdf/guia_estudios.pdf (no se verificó identidad byte a byte con el PDF en línea ni vigencia oficial de esta edición). El documento no contiene ponderaciones, reactivos reales ni parámetros psicométricos. Las prioridades que siguen son editoriales, no oficiales.
+
+## Jerarquía de evidencia
+1. Temario y bibliografía de la guía: alcance y fundamentos; preservar sus 16 secciones.
+2. GPC, PRONAM y normas mexicanas pertinentes, verificadas por versión, fecha y alcance; esquema nacional de vacunación vigente para preguntas locales. No sustituir una recomendación mexicana por una extranjera sin declararlo.
+3. Guías de sociedades científicas actuales y evidencia primaria pertinente; especificar fuerza, población y contexto cuando cambien la respuesta.
+4. Textos de pediatría y especialidades para fisiopatología y semiología. La guía cita principalmente ediciones de 1994 a 2015 (p. ej., Avery, Cloherty, Jasso, Rogers, Kleinman, Feigin/Cherry, Park, Arenas, Williams, Gordillo, Fejerman, Fenichel, Escajadillo). No afirmar lectura de libros no disponibles; citar edición y capítulo/página solo si se inspeccionaron. Aprovechar ediciones disponibles en el proyecto cuando correspondan. No usar bibliografía histórica como autoridad única para dosis o algoritmos actuales.
+5. Una discrepancia clínicamente relevante se documenta y el caso se contextualiza o se mantiene en reserva. No inventar citas.
+
+## Matriz inicial de cobertura
+Corte: banco activo v0.12.7, PB088–PB155 (68 reactivos; 87 en reserva). Revisión de temas y etiquetas; cobertura aproximada, no una revisión clínica completa. Cada fila conserva alcance de la guía en forma resumida. Los huecos son ejemplos prioritarios, no una lista exhaustiva ni ponderación oficial. Un caso puede tocar un tema de otra sección; no confundir una asignación de sección con cobertura efectiva.
+
+| Sección CMCP (página PDF) | Alcance curricular | Temas ya abordados por reactivos activos (ejemplos) | Huecos prioritarios / casos a construir |
+|---|---|---|---|
+| 1 Neonatología (2) | Edad gestacional, patología respiratoria, asfixia, ictericia, enterocolitis, sepsis, reanimación, escalas neonatales, alteraciones metabólicas y hemorragia intracraneal | Hemólisis neonatal PB088–089; hipotermia PB136 | Ventilación ineficaz en reanimación, surfactante/DBP, NEC evolutiva, sepsis, hipoglucemia persistente, hemorragia intraventricular |
+| 2 Urgencias/UCIP (3) | TCE, crisis convulsivas, CAD, choque, insuficiencia respiratoria, intoxicaciones, agua/electrólitos, quemaduras, muerte súbita, coma, CID, maltrato | CAD PB090–091; SDRA PB126–127; choque PB155; TCE PB132–133 en neurología | Estatus refractario, asma grave, cáusticos, organofosforados, hiponatremia sintomática, quemaduras, CID, protección infantil |
+| 3 Gastro-nutrición (4) | ERGE, estreñimiento, enfermedad acidopéptica, APLV, colestasis, hemorragia, gastroenteritis, metabolismo, desnutrición, obesidad, dolor abdominal, lactancia | Celiaquía PB100–101; colitis PB123–125; EoE PB153 (ampliaciones útiles) | Colestasis neonatal/atresia biliar, realimentación, APLV, hemorragia, deshidratación, lactancia complicada |
+| 4 Hemato-oncología (4–5) | Leucemias, linfomas, tumores SNC, PTI, anemias ferropénica/aplásica/falciforme, hemofilia | Neutropenia febril PB093–094; PTI PB128–129; HbSS PB150–151 | Lisis tumoral, masa mediastínica, insuficiencia medular, hemofilia con inhibidor |
+| 5 Infectología-vacunología (5–6) | SNC, TORCH, sepsis, onfalitis, VIH, exantemas, arbovirosis, TB, hígado, infecciones respiratorias/cutáneas, vacunas nacionales, ITU/vulvovaginitis | Lactante febril PB102–103; CMV PB134–135; sarampión PB152; neumonía PB120–122 en otras secciones | Meningitis, dengue con signos de alarma, TB, VIH perinatal, vacunación mexicana de rescate |
+| 6 Cardio-pulmonar (6) | Cardiopatías congénitas, arritmias, HTA, insuficiencia cardíaca, bronquiectasias, hipertensión pulmonar, sueño | Apnea PB104–105; empiema PB120–121 | Cardiopatía ductus-dependiente, taquicardia de QRS ancho, HTA secundaria, falla cardíaca, hipertensión pulmonar |
+| 7 Cirugía pediátrica (6–7) | Atresias esofágica/intestinal/biliar, onfalocele, gastrosquisis, apendicitis, invaginación, píloro, dolor abdominal, torsión, hernia, criptorquidia, hidrocele | Invaginación PB106–107; apendicitis PB154; empiema PB122 (ampliación) | Torsión con Doppler engañoso, vólvulo, atresia biliar, corrección metabólica prepilórica, gastrosquisis |
+| 8 Alergia-derma (7–8) | Marcha atópica, dermatitis, APLV, hiperreactividad, rinitis, alergia alimentaria, asma, farmacodermias, hemangiomas, linfangiomas | Anafilaxia PB108–109; dermatitis PB140–141 | Hemangioma segmentario/PHACE, DRESS, SJS/TEN, asma difícil, provocación alimentaria |
+| 9 Endocrinología (8) | Maduración sexual, amenorrea, pubertad precoz, talla baja, diabetes, tiroides, Cushing, HSC, diabetes insípida | CAD/EHH PB092; insuficiencia suprarrenal PB138–139; tiroides PB143 en genética | Pubertad precoz central/periférica, talla baja con velocidad anormal, HSC, diabetes insípida |
+| 10 Nefro-urología (8–9) | Nefrótico/nefrítico, hidronefrosis, acidosis tubular, lesión renal aguda/crónica, enuresis | Nefrótico PB095–097 | Glomerulonefritis con hipocomplementemia, SHU, acidosis tubular, AKI, hidronefrosis |
+| 11 Genética (9) | Down, Duchenne, fibrosis quística, Noonan, asociación VACTERL (escrita Vacterel en la guía), distrofias | Down PB110,142–143; secuenciación PB111 | Duchenne con vigilancia cardiopulmonar, FQ con resultados discordantes, Noonan, VACTERL |
+| 12 Ortopedia (9–10) | Marcha, tibia vara, genu valgo, pie plano/equinovaro, artritis séptica, osteogénesis imperfecta, ortesis/prótesis, displasia de cadera, Perthes, fracturas | Artritis PB098–099; osteomielitis PB130–131 | Displasia de cadera según edad, Perthes, osteogénesis imperfecta, deformidades angulares |
+| 13 Neurología (10) | Cefalea, epilepsia, TDAH, autismo, defectos del tubo neural | Espasmos PB112–113; TCE PB132–133; MOGAD PB137 | Epilepsia farmacorresistente, cefalea secundaria, TDAH con comorbilidad, regresión del desarrollo, mielomeningocele |
+| 14 Inmuno-reumatología (10–11) | Inmunodeficiencia primaria/secundaria, AIJ, dermatomiositis, LES, esclerodermia, Kawasaki | Kawasaki PB114; MIS-C PB115; AIJ/uveítis PB144–145 | Inmunodeficiencia combinada, enfermedad granulomatosa crónica, nefritis lúpica, dermatomiositis |
+| 15 Oftalmología (11) | Catarata, dacriocistitis, estrabismo, retinoblastoma, blefaroconjuntivitis | ROP PB116–117 y ambliopía PB146–147 (ampliaciones útiles) | Leucocoria, retinoblastoma, catarata congénita, estrabismo de inicio agudo |
+| 16 ORL (11) | Adenoamigdalitis, otitis, rinofaringitis, sinusitis, estridor | Otitis PB118–119; CMV/hipoacusia PB135; amigdalectomía PB148–149 | Estridor bifásico, complicaciones orbitarias de sinusitis, mastoiditis, absceso retrofaríngeo |
+
+## Filtro de calidad antes de activar un reactivo
+- Viñeta original y datos discriminatorios suficientes; sin información identificable. Una decisión clínica específica: prueba que modifica conducta, interpretación, siguiente paso, contraindicación, fracaso de tratamiento, complicación o pronóstico.
+- Nivel editorial R3/especialista: al menos dos operaciones clínicas necesarias (p. ej., interpretar patrón + estratificar + elegir conducta); no confundir extensión de la viñeta, rareza, memorización de cifras o trampas con dificultad. Casos seriados con evolución nueva, sin revelar respuestas previas; cada pregunta debe ser autosuficiente cuando se mezcla en simulador.
+- Una mejor respuesta defendible, tres distractores plausibles del mismo nivel de decisión, explicación individual de por qué falla cada opción en ESTE contexto. Evitar absolutos, pistas gramaticales, opción correcta sistemáticamente más larga, datos irrelevantes, respuestas combinadas y distractores absurdos.
+- Por cada pregunta registrar sección, subtema CMCP y página, competencia, nivel editorial, fuente con versión/año/URL/localizador, fecha de consulta, contexto y fuerza de recomendación, y estado de revisión. Mantener ID y clave histórica; si hay error clínico material, retirar temporalmente el reactivo y registrar corrección/versionado sin reinterpretar silenciosamente el historial.
+- Si no se puede verificar la recomendación específica, mantener en reserva. Si hay dosis, comprobar unidad, edad/peso, presentación, máximos y ajuste pertinente; evitar prescripción individualizada.
+- Validación editorial y bibliográfica no equivale a validación clínica independiente. Proponer revisión ciega por dos pediatras (adjudicación de discrepancias), pilotaje, análisis de dificultad, discriminación y funcionamiento de distractores; no afirmar nivel psicométrico hasta tener datos. No imponer una cuota de reactivos por encima de calidad.
+- Pruebas antes de publicación: esquema, IDs, claves, racionales, compatibilidad de historial y selección, UI, bibliografía, integridad offline. Fusiones de cambios de aplicación solo con controles satisfactorios. Los casos candidatos no se cuentan como activos.
+
+## Primer lote de candidatos guiados por huecos (no activos)
+Fecha de contraste: 2026-11-28. Son ejemplos originales de revisión editorial inicial, no reactivos oficiales. Validación clínica independiente, contraste mexicano y pilotaje pendientes. Se conservan fuera del archivo del banco hasta su revisión de incorporación.
+
+### Candidato CMCP-01 — Neonatología (p. 2): reanimación en sala de partos
+RN de 39 semanas tras desprendimiento placentario, apneico. FC inicial 75/min. Tras 30 s de ventilación con mascarilla, FC 52/min; hay fuga importante, tórax inmóvil y entrada de aire no audible. El equipo tiene vía aérea alternativa preparada. ¿Cuál es la prioridad inmediata?
+- A. Iniciar compresiones sincronizadas sin corregir la ventilación. Incorrecta: el criterio de compresiones presupone ventilación que insufla pulmones.
+- B. Corregir la ventilación y establecer vía aérea alternativa si persiste ineficacia; reevaluar FC tras ventilación efectiva. Correcta: la bradicardia no responde si no hay inflación pulmonar; si permanece por debajo de 60/min tras 30 s de ventilación efectiva, se escalan compresiones según algoritmo.
+- C. Administrar adrenalina IV antes de corregir ventilación. Incorrecta: no se ha completado ventilación efectiva ni fase de compresiones.
+- D. Sustituir ventilación por CPAP. Incorrecta: CPAP no reemplaza ventilación asistida del recién nacido apneico.
+Competencia: priorización por respuesta fisiológica, distinguir tiempo transcurrido de tiempo de intervención eficaz.
+Fuente: AHA/AAP 2025 Neonatal Resuscitation, apartados Ventilation y Chest Compressions, https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation/ (recomendación específica; no equivale al protocolo institucional mexicano).
+
+### Candidato CMCP-02 — Cardio-pulmonar (p. 6): taquicardia de complejo ancho
+Escolar de 10 años con palpitaciones de inicio súbito, FC 210/min, QRS 120 ms, intervalos RR constantes y morfología QRS uniforme. PA 105/67, alerta, relleno capilar 2 s, sin insuficiencia cardíaca; ECG previo sin diagnóstico, monitor/desfibrilador y cardiólogo pediatra disponibles. No se distingue TSV aberrante de TV. ¿Qué intervención farmacológica puede considerarse con consulta experta para ayudar a discriminarlas?
+- A. Verapamilo IV empírico. Incorrecta: no se ha establecido origen supraventricular; puede deteriorar una arritmia ventricular.
+- B. Infusión simultánea de amiodarona y procainamida. Incorrecta: combinación empírica aumenta riesgo proarrítmico sin necesidad demostrada.
+- C. Adenosina bajo monitorización con registro continuo del ritmo y consulta experta. Correcta: puede terminar TSV aberrante o revelar disociación AV en TV; únicamente si regular y monomórfica, sin compromiso cardiopulmonar.
+- D. Adenosina también si el ritmo se torna irregular, sin reevaluación. Incorrecta: irregularidad puede indicar fibrilación auricular preexcitada; riesgo de fibrilación ventricular.
+Competencia: integrar ECG y estabilidad, reconocer límite de recomendación condicional. Si se deteriora hemodinámicamente, la conducta cambia a cardioversión sincronizada urgente.
+Fuente: AHA/AAP 2025 PALS, Treatment of Wide-Complex Tachycardia With a Pulse, recomendación y texto de apoyo 2, https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support
+
+### Candidato CMCP-03 — Cirugía pediátrica (p. 7): torsión con flujo arterial persistente
+Adolescente de 14 años con dolor testicular unilateral abrupto hace 3 h, vómito, testículo elevado y horizontal, reflejo cremastérico ausente. Doppler muestra señal arterial intratesticular aún presente, asimetría respecto al lado sano y cordón espermático sospechoso de giro; no hay piuria. ¿Qué conducta es más apropiada?
+- A. Antibiótico y reevaluación en 24 h por probable epididimitis. Incorrecta: clínica de isquemia y hallazgo del cordón no se explican por infección.
+- B. Repetir Doppler en seis horas hasta demostrar ausencia de flujo. Incorrecta: la espera pone en riesgo viabilidad y no se necesita abolición completa de flujo.
+- C. RM escrotal antes de llamar a urología. Incorrecta: añade retraso sin cambiar la indicación urgente ante sospecha alta.
+- D. Valoración urológica quirúrgica inmediata para exploración sin retraso por estudios adicionales. Correcta: flujo arterial persistente no excluye torsión temprana/parcial/intermitente.
+Competencia: razonamiento probabilístico ante prueba falsamente tranquilizadora.
+Fuente: EAU Paediatric Urology, Acute Scrotum, apartados diagnóstico y recomendaciones (versión web consultada 2026-11-28; año de edición no atribuido sin comprobación adicional), https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum
+
+### Candidato CMCP-04 — Alergia-derma (p. 7): hemangioma segmentario de alto riesgo
+Lactante de 7 semanas con hemangioma infantil segmentario frontotemporal de 7 cm, crecimiento rápido desde segunda semana. Sin úlcera, perfusión estable, alimentación adecuada, sin soplo evidente. Se considera tratamiento sistémico por riesgo de secuela facial. ¿Qué evaluación adicional debe coordinar el equipo especializado antes de seleccionar estrategia sistémica?
+- A. RM y angio-RM de cabeza y cuello incluyendo arco aórtico/orígenes braquiocefálicos, más ecocardiograma por riesgo PHACE. Correcta: patrón segmentario extenso facial obliga a investigar anomalías estructurales y vasculares; la sospecha de PHACE requiere evaluación especializada para propranolol.
+- B. Ultrasonido hepático como única evaluación. Incorrecta: no caracteriza anomalías neurovasculares y cardíacas de PHACE; el tamiz hepático se indica particularmente con múltiples hemangiomas cutáneos.
+- C. Doppler de lesión como único estudio. Incorrecta: caracteriza la lesión pero no descarta anomalías asociadas.
+- D. No realizar imagen porque el diagnóstico cutáneo es clínico. Incorrecta: la indicación aquí no es confirmar el hemangioma, sino buscar anomalías por fenotipo de alto riesgo.
+Competencia: distinguir diagnóstico clínico de evaluación sindrómica previa a tratamiento.
+Fuente: AAP 2019 Clinical Practice Guideline for Management of Infantile Hemangiomas, KAS 2C y cautelas KAS 3A, https://publications.aap.org/pediatrics/article/143/1/e20183475/37268/Clinical-Practice-Guideline-for-the-Management-of (guía histórica específica; vigencia local pendiente).
+
+## Política de expansión
+Priorizar subtemas sin reactivos activos antes de repetir variantes del mismo diagnóstico. Planificar lotes pequeños y trazables; el objetivo de cantidad no autoriza bajar el nivel. Diferenciar explícitamente cobertura por sección de cobertura por subtema. No presentar el material como avalado por el CMCP.
