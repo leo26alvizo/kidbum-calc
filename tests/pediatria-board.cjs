@@ -106,3 +106,21 @@ new vm.Script(fs.readFileSync('assets/pediatria-board-ui.js','utf8'));assert.mat
  const integrated=C.cmcpBlocks(B.questions,108,()=>.5,true);assert.equal(integrated.length,4);assert.ok(integrated.every(g=>g.length===5));assert.equal(new Set(integrated.flat().map(q=>q.id)).size,20);assert.equal(C.cmcpSeconds(20),840);
  console.log('PASS: four integrated cases, 108 active, 56 clinical references');
 }
+
+{
+ const q=active.slice(0,2),started=1000,session={id:'exam-test-1',cmcp:false,q,i:1,orders:Object.fromEntries(q.map(x=>[x.id,[2,0,3,1]])),answers:{[q[0].id]:{choice:2,confidence:'dudoso'}},started,deadline:started+q.length*90000};
+ const raw=JSON.parse(JSON.stringify(C.snapshot(session))),restored=C.restoreExam(raw,B.questions,2000);
+ assert.equal(restored.i,1);assert.equal(restored.deadline,session.deadline);assert.equal(restored.answers[q[0].id].choice,2);assert.equal(restored.orders[q[0].id].join(','),'2,0,3,1');
+ assert.ok(C.restoreExam(raw,B.questions,session.deadline+1),'expired exam recoverable for finalization');
+ assert.equal(C.restoreExam({...raw,ids:[q[0].id,q[0].id]},B.questions,2000),null);
+ assert.equal(C.restoreExam({...raw,deadline:raw.deadline+1},B.questions,2000),null);
+ assert.equal(C.restoreExam({...raw,orders:{...raw.orders,[q[0].id]:[0,0,2,3]}},B.questions,2000),null);
+ assert.equal(C.restoreExam(raw,B.questions.map(x=>x.id===q[0].id?{...x,prompt:'Changed'}:x),2000),null);
+ const blocks=C.cmcpBlocks(B.questions,20,()=>.5,true),qs=blocks.flat(),cm={...session,cmcp:true,q:qs,blocks,block:2,i:0,deadline:started+qs.length*42000,orders:Object.fromEntries(qs.map(x=>[x.id,[0,1,2,3]])),answers:{[qs[0].id]:{choice:1,confidence:'dudoso'}}};
+ const saved=JSON.parse(JSON.stringify(C.snapshot(cm))),re=C.restoreExam(saved,B.questions,2000);assert.equal(re.block,2);assert.equal(re.blocks.length,4);assert.equal(re.answers[qs[0].id].confidence,'dudoso');assert.equal(C.restoreExam({...saved,block:10},B.questions,2000),null);
+ const m=C.learningSignals(B.questions,{},1000);assert.equal(m.accuracy,null);assert.equal(m.seen,0);assert.equal(m.errors.length,0);
+ const hist={[q[0].id]:C.update(null,false,'seguro',1000),[q[1].id]:C.update(null,true,'dudoso',1000)};const m2=C.learningSignals(B.questions,hist,1000);assert.equal(m2.accuracy,50);assert.equal(m2.errors[0].id,q[0].id);assert.equal(m2.due,1);
+ const audit=C.auditBank(B.questions);assert.equal(audit.active,108);assert.equal(audit.urls,56);assert.equal(audit.missingCurriculum,68);assert.equal(audit.missingDate,68);assert.equal(audit.duplicateStems,0);assert.equal(audit.missingSource,48);
+ const txt=C.bibliographyText(B.questions);assert.ok(txt.includes('PB195')&&txt.includes('Localizador:')&&!txt.includes('PB001 ·'));assert.equal(txt.split('\n\n').length,108);
+ console.log('PASS: exam snapshots, validation, real learning signals and bibliography');
+}
