@@ -94,3 +94,24 @@ PB156–PB163: ocho nuevos casos originales, 76 activos / 163 totales / 87 reser
 - PB162: colestasis a 2–4 semanas con directa ≥1 mg/dL, AAP 2025 clinical report, doi:10.1542/peds.2024-070077; contrastado con resumen AAP y Guideline Central. Acceso al texto completo limitado.
 - PB163: contraindicación de rotavirus en inmunodeficiencia combinada grave, CDC Altered Immunocompetence (2024); no se atribuye a un esquema mexicano.
 Las cuatro propuestas iniciales CMCP-01 a 04 se incorporan reelaboradas como PB156, PB158, PB160 y PB161. La bibliografía clínica sustenta la clave, no implica revisión clínica independiente, vigencia mexicana universal ni equivalencia psicométrica CMCP. Pendientes: revisión ciega, pilotaje, análisis de distractores y auditoría de reactivos previos; no se afirma que todos los subtemas estén cubiertos.
+
+
+## Edición académica 1.0 · v0.12.9 · 2026-11-28
+PB164–PB175: 12 viñetas originales, cuatro series nuevas, 88 activos, 175 totales, 87 en reserva; 51 URL clínicas distintas activas. Se conservan intactos los 163 registros anteriores. Referencia clínica obligatoria en selección de todos los modos: título, año, URL HTTPS, localizador y referencia textual; la comprobación estructural no demuestra validez de la fuente. La revisión muestra localizador, documento consultado, fecha de consulta y página curricular cuando constan, sin revelar referencias durante el simulador. No se publican ni se inventan fuentes de casos históricos. De los 87 en reserva, 48 (PB001–PB048) tienen referencia temática pero no URL clínica específica; quedan excluidos. Los otros 39 también siguen en reserva por el estándar editorial vigente.
+
+| ID | Fuente de la decisión clínica (consulta 28/11/2026) |
+|---|---|
+| PB164 | CDC Clinical Care of Dengue (2026), Group B2 y warning signs; https://www.cdc.gov/dengue/hcp/clinical-care/ |
+| PB165 | CDC Clinical Care of Dengue (2026), Group C: descenso de hematocrito pese a líquidos adecuados; misma URL. |
+| PB166 | NICE NG240 (2024), 1.4.7–1.4.9, https://www.nice.org.uk/guidance/ng240/chapter/recommendations |
+| PB167 | NICE NG240 (2024), 1.8.3, misma URL. |
+| PB168 | CFF, Farrell et al. 2017, Diagnosis of Cystic Fibrosis, consensos 10, 13, 14; https://www.cff.org/medical-professionals/cf-diagnosis-clinical-care-guidelines |
+| PB169 | CFF, Green et al. 2024, CRMS/CFSPID, recomendación 7 (grado B), doi:10.1542/peds.2023-064657; https://www.cff.org/medical-professionals/cystic-fibrosis-foundation-evidence-based-guidelines-management-crms-cfspid |
+| PB170 | Endocrine Society, Speiser et al. 2018, HSC por 21-hidroxilasa, 4.5, 4.6, 4.13; https://www.endocrine.org/clinical-practice-guidelines/congenital-adrenal-hyperplasia-guideline-resources |
+| PB171 | Endocrine Society 2018, misma guía, 5.1–5.2 (recomendación condicional en enfermedad no clásica sintomática). |
+| PB172 | RCH Melbourne, Diabetes insipidus, mayo 2022, Investigations y Treatment: Central DI, respuesta trifásica; https://www.rch.org.au/clinicalguide/guideline_index/Diabetes_insipidus/ |
+| PB173 | RCH Melbourne 2022, misma guía, Central DI: ongoing desmopressin use, administration practice points. |
+| PB174 | CDC Information for Clinicians: E. coli infection, 14/05/2024, Treatment: Hydration, Antibiotics, Antimotility agents; https://www.cdc.gov/ecoli/hcp/guidance/index.html |
+| PB175 | CDC E. coli 2024, misma URL, Hemolytic uremic syndrome: diagnosis and treatment. |
+
+Alcance: recomendaciones específicas localizadas en portales oficiales y extractos indexados (NICE y CDC dengue no abrieron directamente); resúmenes oficiales CFF y protocolo institucional RCH identificados como tales. Protocolo mexicano CENAPRECE dengue 10/09/2024 localizado en https://dengue.salud.gob.mx/interna/Evidencias.html, sin atribuirle recomendaciones CDC no cotejadas directamente. La viñeta es creación educativa original, no un caso copiado de la fuente. No se certifica vigencia mexicana universal, revisión independiente, dificultad psicométrica ni reauditoría bibliográfica completa de los 76 activos previos. Pendientes: revisar enlaces y localizadores históricos, reelaborar reservas, revisión por pediatras, pilotaje y calibración. Calidad por encima de cantidad.
