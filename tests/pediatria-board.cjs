@@ -70,3 +70,19 @@ new vm.Script(fs.readFileSync('assets/pediatria-board-ui.js','utf8'));assert.mat
  assert.match(ui,/Localizador exacto/);assert.match(ui,/Referencia bibliográfica clínica/);
  console.log('PASS Edición 1.0: 12 casos, 88 activos con fuente, 48 históricos sin fuente específica excluidos');
 }
+
+ // Modo Consejo independiente: no se inventan casos ni ponderaciones oficiales.
+{
+ for(const n of [25,50,88])for(let k=0;k<20;k++){
+  const blocks=C.cmcpBlocks(B.questions,n),qs=blocks.flat();
+  assert.equal(qs.length,n);assert.equal(new Set(qs.map(q=>q.id)).size,n);assert.ok(qs.every(C.isSpecialist));
+  for(const g of blocks){assert.ok(g.length===1||g.every(q=>q.caseId&&q.caseId===g[0].caseId));if(g[0].caseId)assert.equal(g.length,active.filter(q=>q.caseId===g[0].caseId).length);}
+  assert.equal(new Set(qs.map(q=>q.section)).size,16);
+ }
+ const g=C.cmcpBlocks(B.questions,88).find(x=>x.length===2),answers={};
+ assert.equal(C.cmcpStatus(g,answers),'pending');answers[g[0].id]={choice:0,confidence:'dudoso'};assert.equal(C.cmcpStatus(g,answers),'pending');answers[g[1].id]={choice:1,confidence:'sin_declarar'};assert.equal(C.cmcpStatus(g,answers),'doubt');answers[g[0].id].confidence='sin_declarar';assert.equal(C.cmcpStatus(g,answers),'answered');
+ assert.equal(C.cmcpSeconds(25),1050);assert.equal(C.cmcpSeconds(300),12600);
+ const h=C.update(null,true,'sin_declarar',1000);assert.equal(Object.keys(C.validHistory({[active[0].id]:h},B.questions)).length,1);assert.equal(C.confidenceClass(true,'sin_declarar'),'legacy');
+ assert.match(ui,/Modo Consejo/);assert.match(ui,/Enviar respuestas/);
+ console.log('PASS Consejo mock: authentic case grouping, no repeats, 16 sections, provisional pace, optional doubt');
+}
