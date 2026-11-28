@@ -145,3 +145,19 @@ Se añaden PB176–PB185: 2 casos integrados originales de 5 reactivos (ASTHMA-C
 | PB185 | Mismo consenso, Surgical management, después de pancreatectomía, tablas 4–5, ayuno de seguridad/curación |
 
 Fuentes: texto de CPS y editorial Karger inspeccionados; recomendaciones OMS contrastadas en extractos de NCBI/OPS y página de publicación OMS (7 mayo 2026), https://www.who.int/publications/i/item/9789240122680. La GPC mexicana IMSS-442-18 localizada se refiere a hipoglucemia neonatal transitoria y no sustituye el consenso de hiperinsulinismo persistente. No se comprobó vigencia ni concordancia mexicana exhaustiva. Validación clínica independiente y psicométrica pendientes. No se modifica el umbral de certificación ni se garantiza aprobación.
+
+
+## Edición 1.3 · v0.13.2 · 28/11/2026
+PB186–PB195: dos casos originales completos de cinco reactivos, NS-CMCP-05 (síndrome nefrótico complicado) y TLS-CMCP-05 (leucemia aguda/lisis tumoral). 108 activos, 195 totales, 87 reserva, 56 enlaces activos. Cuatro bloques completos, 20 reactivos (14 min al ritmo provisional de 42 s). Los 185 registros previos no se modifican. Todos los nuevos reactivos contienen fuente, apartado o página específica, referencia textual, fecha de contraste, localizador curricular y racionales individuales.
+- PB186: IPNA, Management of volume status, edema, and blood pressure: In case of hypovolemia or AKI; figura 4.
+- PB187: IPNA, Management of severe edema; figura 4.
+- PB188: IPNA, Prevention and treatment of viral and bacterial infections: Antibiotics, recomendación de cobertura IV contra neumococo (A, fuerte).
+- PB189: IPNA, Prevention of thrombosis; recomendación de considerar profilaxis individual en recaídas con riesgo aumentado (C, débil).
+- PB190: IPNA, Vaccinations; evitar vacunas vivas con inmunosupresión alta (X, fuerte).
+- PB191: MD Anderson V4, pp. 1–2: alto riesgo y apéndice A.
+- PB192: MD Anderson V4, p. 1, nota 7: manejo preanalítico de urato.
+- PB193: MD Anderson V4, p. 4, apéndice B: hipocalcemia asintomática e hiperfosfatemia.
+- PB194: MD Anderson V4, pp. 3–4, apéndice B: hiperpotasemia y excepción a restricción de calcio.
+- PB195: MD Anderson V4, pp. 3–4, apéndice B: lesión renal, alteraciones refractarias y diálisis.
+
+Referencias inspeccionadas el 28/11/2026: Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol 2023;38:877–919 (publicación electrónica 21/10/2022), https://doi.org/10.1007/s00467-022-05739-3; texto completo editorial consultado. University of Texas MD Anderson Cancer Center, Tumor Lysis Syndrome (TLS) in Pediatric Patients, Department of Clinical Effectiveness V4, aprobado el 18/11/2025, https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf, pp. 1–4. Este último es un protocolo institucional, no norma mexicana ni guía universal. Contraste mexicano exhaustivo y reauditoría previa pendientes. No se atribuyen las viñetas al CMCP. Validación clínica independiente, psicométrica y análisis formal de pistas cruzadas pendientes. La dificultad editorial 4 no es una estimación empírica.

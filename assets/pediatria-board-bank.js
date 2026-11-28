@@ -6327,6 +6327,466 @@ window.KidBumPediatriaBoard=Object.freeze({
       },
       "difficultyEditorial": 4,
       "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB186",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Anasarca con contracción intravascular",
+      "stem": "Escolar de 7 años con síndrome nefrótico previamente sensible a esteroides, en recaída. Recibe enalapril de forma ambulatoria. Presenta anasarca, ascitis, FC 132/min, PA 103/67, relleno capilar 4 s, diuresis 0.3 mL/kg/h, creatinina 0.9 mg/dL (basal 0.4), Na 137 mmol/L y albúmina 1.5 g/dL. No hay estertores ni fiebre.",
+      "prompt": "¿Qué estrategia inicial se ajusta mejor a su estado circulatorio?",
+      "options": [
+        "Restringir líquidos de forma intensiva e iniciar diurético de asa sin evaluar respuesta circulatoria",
+        "Mantener enalapril y administrar furosemida IV por la anasarca y la oliguria",
+        "Suspender enalapril y diuréticos; administrar albúmina concentrada lentamente con vigilancia de perfusión y balance",
+        "Administrar albúmina y furosemida de manera simultánea desde el inicio, sin esperar recuperación de volemia"
+      ],
+      "correct": 2,
+      "why": "Los signos de hipoperfusión con PA conservada indican contracción intravascular; se debe restaurar volumen efectivo antes de considerar diuréticos.",
+      "others": "El volumen intersticial aumentado no equivale a expansión circulatoria; restringir indiscriminadamente puede agravar lesión renal. El bloqueo del sistema renina-angiotensina y la diuresis forzada pueden empeorar la perfusión renal en hipovolemia. La furosemida puede añadirse después de recuperar volemia si la diuresis sigue insuficiente, no durante contracción marcada.",
+      "rationales": [
+        "El volumen intersticial aumentado no equivale a expansión circulatoria; restringir indiscriminadamente puede agravar lesión renal.",
+        "El bloqueo del sistema renina-angiotensina y la diuresis forzada pueden empeorar la perfusión renal en hipovolemia.",
+        "Los signos de hipoperfusión con PA conservada indican contracción intravascular; se debe restaurar volumen efectivo antes de considerar diuréticos.",
+        "La furosemida puede añadirse después de recuperar volemia si la diuresis sigue insuficiente, no durante contracción marcada."
+      ],
+      "source": {
+        "title": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919.",
+        "year": 2023,
+        "url": "https://link.springer.com/article/10.1007/s00467-022-05739-3",
+        "locator": "Management of volume status, edema, and blood pressure: In case of hypovolemia or AKI; figura 4",
+        "access": "Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3"
+      },
+      "reference": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919. Management of volume status, edema, and blood pressure: In case of hypovolemia or AKI; figura 4. Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3.",
+      "caseId": "NS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar exploración, diuresis y función renal para diferenciar edema de volumen efectivo.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Síndrome nefrótico",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB187",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Cambio de volemia durante tratamiento del edema",
+      "stem": "Durante el ingreso del escolar con síndrome nefrótico, tras intervención inicial la perfusión se normaliza y creatinina desciende. Sin embargo, en la siguiente evaluación presenta PA 145/92 mmHg, ortopnea, estertores bilaterales y congestión pulmonar en radiografía. Persiste anasarca; el balance es positivo. No hay datos de infección pulmonar.",
+      "prompt": "¿Qué ajuste del manejo del edema es más apropiado?",
+      "options": [
+        "Interrumpir aporte de albúmina si continúa, tratar congestión con diurético y restricción hídrica/sódica bajo vigilancia",
+        "Repetir albúmina concentrada porque la persistencia de edema demuestra hipovolemia",
+        "Administrar otro expansor de volumen y mantener sin cambios el manejo previo",
+        "Reiniciar enalapril como única intervención aguda para resolver edema pulmonar"
+      ],
+      "correct": 0,
+      "why": "El fenotipo actual indica sobrecarga circulatoria; se requiere reevaluación y tratamiento urgente de congestión, no más expansión.",
+      "others": "La hipertensión y congestión pulmonar contradicen el supuesto de contracción intravascular persistente. La expansión adicional puede agravar el compromiso respiratorio y cardiovascular. El bloqueo renina-angiotensina no sustituye el tratamiento de congestión aguda y puede ser inadecuado en recaída.",
+      "rationales": [
+        "El fenotipo actual indica sobrecarga circulatoria; se requiere reevaluación y tratamiento urgente de congestión, no más expansión.",
+        "La hipertensión y congestión pulmonar contradicen el supuesto de contracción intravascular persistente.",
+        "La expansión adicional puede agravar el compromiso respiratorio y cardiovascular.",
+        "El bloqueo renina-angiotensina no sustituye el tratamiento de congestión aguda y puede ser inadecuado en recaída."
+      ],
+      "source": {
+        "title": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919.",
+        "year": 2023,
+        "url": "https://link.springer.com/article/10.1007/s00467-022-05739-3",
+        "locator": "Management of severe edema; figura 4",
+        "access": "Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3"
+      },
+      "reference": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919. Management of severe edema; figura 4. Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3.",
+      "caseId": "NS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reclasificar volumen efectivo con datos evolutivos y prevenir iatrogenia.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Síndrome nefrótico",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB188",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Dolor abdominal febril durante recaída nefrótica",
+      "stem": "Escolar de 7 años ingresado por recaída nefrótica; presenta fiebre 39 °C, dolor abdominal difuso, ascitis y defensa leve. La evaluación urgente no encuentra foco quirúrgico ni perforación; líquido ascítico obtenido sin retrasar tratamiento muestra predominio neutrofílico, cultivos pendientes. Está hemodinámicamente estable.",
+      "prompt": "¿Qué cobertura antimicrobiana inicial debe contemplarse?",
+      "options": [
+        "Diferir antimicrobianos hasta identificar microorganismo y sensibilidad en el cultivo",
+        "Penicilina oral profiláctica mientras se espera cultivo porque no hay hipotensión",
+        "Antibiótico dirigido solo a anaerobios por el origen abdominal supuesto",
+        "Antibiótico IV con cobertura de neumococo y otros patógenos pertinentes según epidemiología local"
+      ],
+      "correct": 3,
+      "why": "La sospecha de peritonitis bacteriana en síndrome nefrótico exige terapia IV pronta que cubra neumococo y se adapte a otros riesgos locales.",
+      "others": "El cultivo orienta el ajuste posterior; esperar aumenta el riesgo de progresión a sepsis. Un esquema oral profiláctico no es tratamiento suficiente de una infección invasiva sospechada. La pérdida de factores inmunitarios favorece microorganismos encapsulados; cubrir exclusivamente anaerobios omite patógenos relevantes.",
+      "rationales": [
+        "El cultivo orienta el ajuste posterior; esperar aumenta el riesgo de progresión a sepsis.",
+        "Un esquema oral profiláctico no es tratamiento suficiente de una infección invasiva sospechada.",
+        "La pérdida de factores inmunitarios favorece microorganismos encapsulados; cubrir exclusivamente anaerobios omite patógenos relevantes.",
+        "La sospecha de peritonitis bacteriana en síndrome nefrótico exige terapia IV pronta que cubra neumococo y se adapte a otros riesgos locales."
+      ],
+      "source": {
+        "title": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919.",
+        "year": 2023,
+        "url": "https://link.springer.com/article/10.1007/s00467-022-05739-3",
+        "locator": "Prevention and treatment of viral and bacterial infections: Antibiotics; recomendación grado A",
+        "access": "Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3"
+      },
+      "reference": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919. Prevention and treatment of viral and bacterial infections: Antibiotics; recomendación grado A. Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3.",
+      "caseId": "NS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer una complicación infecciosa y seleccionar cobertura empírica por contexto.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Síndrome nefrótico",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB189",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Prevención trombótica individualizada en recaída complicada",
+      "stem": "El escolar de 7 años sigue con proteinuria nefrótica, ingreso prolongado, movilidad reducida y catéter venoso central imprescindible. El equipo corrigió hipovolemia; no hay hemorragia activa ni trombosis demostrada. La familia pregunta si todos los niños con recaída deben recibir anticoagulante.",
+      "prompt": "¿Qué estrategia se ajusta a IPNA?",
+      "options": [
+        "Iniciar anticoagulación a dosis terapéutica durante toda recaída aunque no exista trombosis",
+        "Valorar profilaxis individual con nefrología/hematología por acumulación de factores de riesgo y evitar factores modificables",
+        "Indicar aspirina a todos los niños con síndrome nefrótico por su hipoalbuminemia",
+        "Descartar profilaxis en cualquier recaída sin trombosis documentada, independientemente del riesgo"
+      ],
+      "correct": 1,
+      "why": "La profilaxis no es universal, pero los factores concurrentes justifican valoración individual de beneficio y sangrado.",
+      "others": "La anticoagulación terapéutica no está justificada automáticamente sin una indicación clínica. La evidencia pediátrica no permite recomendar aspirina de rutina para este propósito. La ausencia de trombosis no excluye una indicación preventiva en pacientes seleccionados de mayor riesgo.",
+      "rationales": [
+        "La anticoagulación terapéutica no está justificada automáticamente sin una indicación clínica.",
+        "La profilaxis no es universal, pero los factores concurrentes justifican valoración individual de beneficio y sangrado.",
+        "La evidencia pediátrica no permite recomendar aspirina de rutina para este propósito.",
+        "La ausencia de trombosis no excluye una indicación preventiva en pacientes seleccionados de mayor riesgo."
+      ],
+      "source": {
+        "title": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919.",
+        "year": 2023,
+        "url": "https://link.springer.com/article/10.1007/s00467-022-05739-3",
+        "locator": "Prevention of thrombosis; recomendaciones sobre anticoagulación preventiva (grado C, débil)",
+        "access": "Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3"
+      },
+      "reference": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919. Prevention of thrombosis; recomendaciones sobre anticoagulación preventiva (grado C, débil). Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3.",
+      "caseId": "NS-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir prevención individual de anticoagulación terapéutica y reconocer certeza limitada.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Síndrome nefrótico",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB190",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Vacunación tras complicaciones del síndrome nefrótico",
+      "stem": "En seguimiento, el escolar de 7 años está en remisión pero recibe inmunosupresión sistémica a dosis altas por recaídas frecuentes. No tiene inmunidad documentada frente a varicela, no ha tenido exposición reciente y se identifican vacunas inactivadas pendientes. Se coordina revisión del esquema con infectología.",
+      "prompt": "¿Qué plan es el más apropiado en este momento?",
+      "options": [
+        "Diferir vacuna viva de varicela hasta que sea segura y revisar vacunas inactivadas según recomendaciones nacionales",
+        "Aplicar ahora vacuna viva de varicela porque la proteinuria ya desapareció",
+        "Diferir todas las vacunas inactivadas hasta terminar completamente cualquier inmunosupresión",
+        "Aplicar la vacuna viva durante el tratamiento si se reduce la dosis solo el día de vacunación"
+      ],
+      "correct": 0,
+      "why": "La remisión renal no equivale a recuperación inmunitaria; las vacunas vivas se evitan con inmunosupresión alta, mientras se revisan las inactivadas.",
+      "others": "La ausencia de proteinuria no elimina el riesgo de infección asociada a vacuna viva. Las vacunas inactivadas tienen consideraciones distintas; no procede una suspensión universal. Una reducción aislada no revierte de inmediato la inmunosupresión ni establece seguridad.",
+      "rationales": [
+        "La remisión renal no equivale a recuperación inmunitaria; las vacunas vivas se evitan con inmunosupresión alta, mientras se revisan las inactivadas.",
+        "La ausencia de proteinuria no elimina el riesgo de infección asociada a vacuna viva.",
+        "Las vacunas inactivadas tienen consideraciones distintas; no procede una suspensión universal.",
+        "Una reducción aislada no revierte de inmediato la inmunosupresión ni establece seguridad."
+      ],
+      "source": {
+        "title": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919.",
+        "year": 2023,
+        "url": "https://link.springer.com/article/10.1007/s00467-022-05739-3",
+        "locator": "Vaccinations; live attenuated vaccines during high-dose immunosuppression (grado X, fuerte)",
+        "access": "Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3"
+      },
+      "reference": "Trautmann A, Boyer O, Hodson E, et al. IPNA clinical practice recommendations for the diagnosis and management of children with steroid-sensitive nephrotic syndrome. Pediatr Nephrol. 2023;38:877–919. Vaccinations; live attenuated vaccines during high-dose immunosuppression (grado X, fuerte). Texto completo editorial; publicación electrónica 21/10/2022; DOI 10.1007/s00467-022-05739-3.",
+      "caseId": "NS-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar estado inmunitario y tipo de vacuna, diferenciándolo de actividad renal.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Síndrome nefrótico",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB191",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Leucemia y riesgo de lisis previo al tratamiento",
+      "stem": "Niña de 10 años con leucemia linfoblástica aguda confirmada, 128 × 10⁹ leucocitos/L, LDH muy elevada, ácido úrico 8.4 mg/dL y creatinina 1.1 mg/dL (basal 0.5). Potasio y fósforo aún dentro de referencia. Ingresada antes de iniciar quimioterapia, sin congestión, con actividad G6PD normal documentada.",
+      "prompt": "Según el algoritmo pediátrico MD Anderson V4, ¿qué clasificación y estrategia inicial corresponden?",
+      "options": [
+        "Alto riesgo; alcalinizar orina de rutina y diferir urato-reductor hasta iniciar quimioterapia",
+        "Riesgo intermedio; alopurinol como única medida hasta que aparezcan dos alteraciones metabólicas",
+        "Bajo riesgo porque aún no se ha iniciado quimioterapia; vigilancia diaria sin urato-reductor",
+        "Alto riesgo; hidratación IV individualizada, rasburicasa y vigilancia metabólica estrecha"
+      ],
+      "correct": 3,
+      "why": "La hiperleucocitosis, hiperuricemia y lesión renal aumentan riesgo aunque todavía no haya lisis clínica; el protocolo prioriza rasburicasa y vigilancia.",
+      "others": "La alcalinización urinaria rutinaria no se recomienda y no sustituye el control temprano del urato. Esperar alteraciones adicionales confunde riesgo con síndrome establecido y retrasa prevención. La lisis puede aparecer incluso antes de la quimioterapia; los datos basales excluyen bajo riesgo.",
+      "rationales": [
+        "La alcalinización urinaria rutinaria no se recomienda y no sustituye el control temprano del urato.",
+        "Esperar alteraciones adicionales confunde riesgo con síndrome establecido y retrasa prevención.",
+        "La lisis puede aparecer incluso antes de la quimioterapia; los datos basales excluyen bajo riesgo.",
+        "La hiperleucocitosis, hiperuricemia y lesión renal aumentan riesgo aunque todavía no haya lisis clínica; el protocolo prioriza rasburicasa y vigilancia."
+      ],
+      "source": {
+        "title": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4.",
+        "year": 2025,
+        "url": "https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf",
+        "locator": "Página 2, apéndice A: Patient Stratification by Risk; página 1, High Risk",
+        "access": "Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana."
+      },
+      "reference": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4. Página 2, apéndice A: Patient Stratification by Risk; página 1, High Risk. Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana..",
+      "caseId": "TLS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar carga tumoral y función renal para elegir prevención antes de la citólisis.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 4,
+        "subtopic": "Leucemias: complicaciones metabólicas del tratamiento",
+        "page": 4
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB192",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Interpretación",
+      "topic": "Ácido úrico falsamente bajo durante tratamiento",
+      "stem": "La niña con leucemia de alto riesgo recibió rasburicasa. Una muestra tomada seis horas después permaneció a temperatura ambiente durante el traslado y reporta urato indetectable. Mientras tanto fósforo y creatinina siguen ascendiendo. Se necesita decidir si el control de urato es real y continuar vigilancia.",
+      "prompt": "¿Qué acción de laboratorio permite interpretar correctamente el resultado?",
+      "options": [
+        "Aceptar el valor como definitivo y suspender vigilancia de urato aunque empeore función renal",
+        "Repetir urato con procesamiento inmediato y conservación en frío según protocolo del laboratorio",
+        "Repetir urato tras mantener la muestra a temperatura ambiente durante más tiempo",
+        "Sustituir todas las determinaciones de urato por LDH, porque es una medida directa de urato circulante"
+      ],
+      "correct": 1,
+      "why": "La rasburicasa puede seguir degradando urato fuera del organismo; una muestra mal manejada puede dar un valor falsamente bajo.",
+      "others": "El resultado no es confiable en esas condiciones y no justifica retirar vigilancia. Prolongar la exposición a temperatura ambiente puede aumentar el error analítico. La LDH refleja recambio tisular, no reemplaza la medición específica de urato.",
+      "rationales": [
+        "El resultado no es confiable en esas condiciones y no justifica retirar vigilancia.",
+        "La rasburicasa puede seguir degradando urato fuera del organismo; una muestra mal manejada puede dar un valor falsamente bajo.",
+        "Prolongar la exposición a temperatura ambiente puede aumentar el error analítico.",
+        "La LDH refleja recambio tisular, no reemplaza la medición específica de urato."
+      ],
+      "source": {
+        "title": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4.",
+        "year": 2025,
+        "url": "https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf",
+        "locator": "Página 1, nota 7: manipulación de muestras de ácido úrico tras rasburicasa",
+        "access": "Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana."
+      },
+      "reference": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4. Página 1, nota 7: manipulación de muestras de ácido úrico tras rasburicasa. Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana..",
+      "caseId": "TLS-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Detectar interferencia preanalítica que cambia interpretación de eficacia terapéutica.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 4,
+        "subtopic": "Leucemias: complicaciones metabólicas del tratamiento",
+        "page": 4
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB193",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Hipocalcemia asintomática con hiperfosfatemia",
+      "stem": "En las primeras horas de inducción, la niña con leucemia tiene fósforo 8.2 mg/dL, calcio total 6.6 mg/dL, ionizado 0.86 mmol/L, potasio 4.4 mmol/L y diuresis conservada. No presenta parestesias, tetania ni convulsiones; ECG sin QTc prolongado. Se dispone de monitorización continua y nefrología.",
+      "prompt": "¿Qué manejo del calcio es preferible en este momento según el protocolo?",
+      "options": [
+        "Administrar calcio oral como primera medida para normalizar el valor sin atender fósforo",
+        "Normalizar calcio total rápidamente con infusión IV aunque esté asintomática",
+        "No corregir calcio de rutina; tratar hiperfosfatemia y vigilar síntomas, ECG y electrolitos",
+        "Alcalinizar la orina para aumentar el calcio ionizado antes de tratar hiperfosfatemia"
+      ],
+      "correct": 2,
+      "why": "Con hiperfosfatemia, administrar calcio sin indicación puede favorecer depósitos de fosfato cálcico; se vigila y trata fósforo.",
+      "others": "La intervención debe considerar la carga de fosfato y el riesgo de precipitación, no solo el calcio sérico. El objetivo no es normalizar de inmediato una cifra aislada si no hay indicación urgente. La alcalinización rutinaria se desaconseja y puede empeorar la fracción ionizada.",
+      "rationales": [
+        "La intervención debe considerar la carga de fosfato y el riesgo de precipitación, no solo el calcio sérico.",
+        "El objetivo no es normalizar de inmediato una cifra aislada si no hay indicación urgente.",
+        "Con hiperfosfatemia, administrar calcio sin indicación puede favorecer depósitos de fosfato cálcico; se vigila y trata fósforo.",
+        "La alcalinización rutinaria se desaconseja y puede empeorar la fracción ionizada."
+      ],
+      "source": {
+        "title": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4.",
+        "year": 2025,
+        "url": "https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf",
+        "locator": "Página 4, apéndice B: Hypocalcemia; Hyperphosphatemia",
+        "access": "Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana."
+      },
+      "reference": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4. Página 4, apéndice B: Hypocalcemia; Hyperphosphatemia. Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana..",
+      "caseId": "TLS-CMCP-05",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar síntomas, ECG y riesgo de precipitación para evitar corrección refleja de laboratorio.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 4,
+        "subtopic": "Leucemias: complicaciones metabólicas del tratamiento",
+        "page": 4
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB194",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Hiperpotasemia con alteración electrocardiográfica",
+      "stem": "Horas más tarde, la niña desarrolla K 6.9 mmol/L confirmado en muestra no hemolizada, fósforo 9.3 mg/dL, calcio ionizado 0.84 mmol/L y QRS ensanchado con ondas T picudas. Está monitorizada en UCIP, con pulso y acceso IV funcional; el equipo inicia manejo de hiperpotasemia y consulta nefrología.",
+      "prompt": "¿Qué intervención debe priorizarse para reducir riesgo arrítmico inmediato?",
+      "options": [
+        "Calcio IV para estabilizar membrana miocárdica, seguido de medidas para desplazar y eliminar potasio",
+        "Omitir calcio por hiperfosfatemia e iniciar solo quelante intestinal de potasio",
+        "Administrar insulina con glucosa como única intervención y esperar normalización del ECG antes de considerar calcio",
+        "Esperar diálisis sin estabilización de membrana porque el fósforo está elevado"
+      ],
+      "correct": 0,
+      "why": "La alteración electrocardiográfica por hiperpotasemia constituye una indicación urgente de calcio pese al riesgo de precipitación; no reduce el potasio, por lo que requiere otras medidas.",
+      "others": "Los quelantes no ofrecen protección miocárdica inmediata y no sustituyen estabilización. Insulina y glucosa desplazan potasio, pero no sustituyen la estabilización de membrana cuando hay toxicidad eléctrica. La terapia de reemplazo renal puede ser necesaria, pero esperar sin protección inmediata es peligroso.",
+      "rationales": [
+        "La alteración electrocardiográfica por hiperpotasemia constituye una indicación urgente de calcio pese al riesgo de precipitación; no reduce el potasio, por lo que requiere otras medidas.",
+        "Los quelantes no ofrecen protección miocárdica inmediata y no sustituyen estabilización.",
+        "Insulina y glucosa desplazan potasio, pero no sustituyen la estabilización de membrana cuando hay toxicidad eléctrica.",
+        "La terapia de reemplazo renal puede ser necesaria, pero esperar sin protección inmediata es peligroso."
+      ],
+      "source": {
+        "title": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4.",
+        "year": 2025,
+        "url": "https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf",
+        "locator": "Página 3, apéndice B: Hyperkalemia; página 4, Hypocalcemia (excepción por hiperpotasemia)",
+        "access": "Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana."
+      },
+      "reference": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4. Página 3, apéndice B: Hyperkalemia; página 4, Hypocalcemia (excepción por hiperpotasemia). Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana..",
+      "caseId": "TLS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer una excepción vital a la restricción de calcio en lisis tumoral.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 4,
+        "subtopic": "Leucemias: complicaciones metabólicas del tratamiento",
+        "page": 4
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB195",
+      "section": "Hemato-oncología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Lisis tumoral con indicaciones de reemplazo renal",
+      "stem": "La niña con leucemia permanece en UCIP. Pese a medidas médicas, K vuelve a 6.4 mmol/L, fósforo asciende a 11.7 mg/dL y diuresis es 0.1 mL/kg/h; creatinina 2.6 mg/dL y presenta edema pulmonar con necesidad creciente de oxígeno. Se ha optimizado perfusión y no hay hipovolemia.",
+      "prompt": "¿Qué escalamiento debe coordinarse de forma urgente?",
+      "options": [
+        "Mantener manejo conservador hasta que creatinina supere un umbral fijo independientemente de electrolitos y respiración",
+        "Aumentar hidratación IV hasta alcanzar diuresis objetivo aunque exista edema pulmonar",
+        "Repetir únicamente rasburicasa porque corregir urato resolverá de inmediato todas las alteraciones",
+        "Terapia de reemplazo renal con nefrología/UCIP, continuando estabilización metabólica mientras se prepara"
+      ],
+      "correct": 3,
+      "why": "La hiperpotasemia recurrente, hiperfosfatemia grave, oliguria y sobrecarga pulmonar sustentan escalamiento renal urgente.",
+      "others": "La decisión depende de complicaciones y respuesta, no de una cifra aislada de creatinina. Los líquidos adicionales pueden empeorar edema pulmonar y no garantizan recuperación renal. Rasburicasa actúa sobre urato; no elimina las demás indicaciones de reemplazo renal.",
+      "rationales": [
+        "La decisión depende de complicaciones y respuesta, no de una cifra aislada de creatinina.",
+        "Los líquidos adicionales pueden empeorar edema pulmonar y no garantizan recuperación renal.",
+        "Rasburicasa actúa sobre urato; no elimina las demás indicaciones de reemplazo renal.",
+        "La hiperpotasemia recurrente, hiperfosfatemia grave, oliguria y sobrecarga pulmonar sustentan escalamiento renal urgente."
+      ],
+      "source": {
+        "title": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4.",
+        "year": 2025,
+        "url": "https://www.mdanderson.org/content/dam/mdanderson/documents/for-physicians/algorithms/clinical-management/clin-management-tumor-lysis-pedi-web-algorithm.pdf",
+        "locator": "Páginas 3–4, apéndice B: AKI, refractory hyperkalemia, refractory hyperphosphatemia",
+        "access": "Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana."
+      },
+      "reference": "University of Texas MD Anderson Cancer Center. Tumor Lysis Syndrome (TLS) in Pediatric Patients. Department of Clinical Effectiveness, V4. Páginas 3–4, apéndice B: AKI, refractory hyperkalemia, refractory hyperphosphatemia. Algoritmo institucional pediátrico V4, aprobado el 18/11/2025; PDF original consultado. No es una norma mexicana..",
+      "caseId": "TLS-CMCP-05",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar fracaso de medidas médicas, función renal y sobrecarga para escalar soporte.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 4,
+        "subtopic": "Leucemias: complicaciones metabólicas del tratamiento",
+        "page": 4
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
     }
   ]
 });
