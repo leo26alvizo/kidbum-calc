@@ -4955,6 +4955,366 @@ window.KidBumPediatriaBoard=Object.freeze({
       "standard": "r3-specialist-v1",
       "reasoning": "Integrar respuesta a líquidos y toxicidad para escalar soporte hemodinámico.",
       "reviewStatus": "Revisión editorial y contraste bibliográfico de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes"
+    },
+    {
+      "id": "PB156",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Reanimación neonatal: bradicardia sin expansión torácica",
+      "stem": "RN de 39 semanas tras desprendimiento placentario, apneico. FC inicial 75/min. Tras 30 s de ventilación con mascarilla, FC 52/min; se detecta fuga importante, tórax inmóvil y ausencia de entrada de aire. El equipo tiene vía aérea alternativa preparada.",
+      "prompt": "¿Cuál es el siguiente paso prioritario?",
+      "options": [
+        "Corregir ventilación y establecer vía aérea alternativa si persiste ineficacia",
+        "Comenzar compresiones 3:1 manteniendo la ventilación actual",
+        "Iniciar compresiones y canalizar acceso umbilical para adrenalina",
+        "Administrar expansión de volumen antes de corregir la ventilación"
+      ],
+      "correct": 0,
+      "why": "La bradicardia exige optimizar la insuflación pulmonar; el tiempo de ventilación ineficaz no cumple el requisito previo a compresiones.",
+      "others": "Las compresiones corresponden si FC sigue menor de 60/min tras 30 s de ventilación que mueve el tórax. La adrenalina se indica si persiste bradicardia grave después de optimizar ventilación y compresiones, no en este punto. La pérdida sanguínea es posible por el antecedente, pero no sustituye la corrección de la ventilación ineficaz.",
+      "rationales": [
+        "La bradicardia exige optimizar la insuflación pulmonar; el tiempo de ventilación ineficaz no cumple el requisito previo a compresiones.",
+        "Las compresiones corresponden si FC sigue menor de 60/min tras 30 s de ventilación que mueve el tórax.",
+        "La adrenalina se indica si persiste bradicardia grave después de optimizar ventilación y compresiones, no en este punto.",
+        "La pérdida sanguínea es posible por el antecedente, pero no sustituye la corrección de la ventilación ineficaz."
+      ],
+      "source": {
+        "title": "AHA/AAP 2025 Neonatal Resuscitation",
+        "year": 2025,
+        "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation",
+        "locator": "Ventilation; Chest Compressions"
+      },
+      "reference": "AHA/AAP 2025 Neonatal Resuscitation (2025), Ventilation; Chest Compressions",
+      "caseId": "NRP-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar respuesta de FC y evidencia de insuflación para ordenar intervenciones.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Reanimación del recién nacido en la sala de parto",
+        "page": 2
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB157",
+      "section": "Neonatología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Reanimación neonatal: bradicardia tras ventilación efectiva",
+      "stem": "RN de 39 semanas tras desprendimiento placentario. Se corrigió la fuga mediante intubación; desde hace 30 s existe expansión torácica adecuada con ventilación asistida y la posición del tubo está confirmada. El monitor ECG muestra FC persistente de 48/min; todavía no se han iniciado compresiones.",
+      "prompt": "¿Qué intervención corresponde ahora?",
+      "options": [
+        "Continuar solo ventilación durante otros 60 s antes de comprimir",
+        "Iniciar compresiones coordinadas 3:1 con ventilación a través del tubo",
+        "Administrar adrenalina intravascular antes de comenzar compresiones",
+        "Administrar volumen como sustituto de compresiones hasta normalizar FC"
+      ],
+      "correct": 1,
+      "why": "La FC menor de 60/min pese a 30 s de ventilación efectiva indica iniciar compresiones coordinadas según algoritmo neonatal.",
+      "others": "Ya se cumplió el requisito de ventilación efectiva; diferir compresiones prolonga hipoperfusión. La adrenalina corresponde si la FC continúa baja pese a ventilación y compresiones optimizadas. El volumen puede ser necesario si hay pérdida sanguínea, pero no sustituye compresiones indicadas.",
+      "rationales": [
+        "Ya se cumplió el requisito de ventilación efectiva; diferir compresiones prolonga hipoperfusión.",
+        "La FC menor de 60/min pese a 30 s de ventilación efectiva indica iniciar compresiones coordinadas según algoritmo neonatal.",
+        "La adrenalina corresponde si la FC continúa baja pese a ventilación y compresiones optimizadas.",
+        "El volumen puede ser necesario si hay pérdida sanguínea, pero no sustituye compresiones indicadas."
+      ],
+      "source": {
+        "title": "AHA/AAP 2025 Neonatal Resuscitation",
+        "year": 2025,
+        "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/neonatal-resuscitation",
+        "locator": "Chest Compressions"
+      },
+      "reference": "AHA/AAP 2025 Neonatal Resuscitation (2025), Chest Compressions",
+      "caseId": "NRP-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer el cambio de fase tras corregir una intervención inicialmente ineficaz.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 1,
+        "subtopic": "Reanimación del recién nacido en la sala de parto",
+        "page": 2
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB158",
+      "section": "Cardio-pulmonar",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Taquicardia regular de QRS ancho sin compromiso",
+      "stem": "Escolar de 10 años con palpitaciones súbitas, FC 210/min, QRS 120 ms, RR constantes y morfología uniforme. PA 105/67 mmHg, alerta, relleno capilar 2 s, sin insuficiencia cardíaca. No se distingue TSV aberrante de TV. Monitor, desfibrilador y cardiólogo pediatra disponibles.",
+      "prompt": "¿Qué intervención farmacológica permite intentar discriminar ambos mecanismos con consulta experta?",
+      "options": [
+        "Procainamida antes de intentar caracterizar el mecanismo",
+        "Amiodarona antes de intentar caracterizar el mecanismo",
+        "Adenosina con registro continuo del ritmo y monitorización",
+        "Verapamilo empírico para demostrar origen supraventricular"
+      ],
+      "correct": 2,
+      "why": "En taquicardia regular monomórfica de QRS ancho sin compromiso, adenosina puede ayudar a discriminar TSV aberrante de TV; requiere consulta experta.",
+      "others": "Puede emplearse en determinadas arritmias, pero no es el recurso diagnóstico preferido en esta situación. Puede considerarse antiarrítmico en casos seleccionados con experto, pero no es la maniobra diagnóstica específica planteada. No se ha establecido origen supraventricular; el bloqueo cálcico empírico puede causar deterioro si es ventricular.",
+      "rationales": [
+        "Puede emplearse en determinadas arritmias, pero no es el recurso diagnóstico preferido en esta situación.",
+        "Puede considerarse antiarrítmico en casos seleccionados con experto, pero no es la maniobra diagnóstica específica planteada.",
+        "En taquicardia regular monomórfica de QRS ancho sin compromiso, adenosina puede ayudar a discriminar TSV aberrante de TV; requiere consulta experta.",
+        "No se ha establecido origen supraventricular; el bloqueo cálcico empírico puede causar deterioro si es ventricular."
+      ],
+      "source": {
+        "title": "AHA/AAP 2025 Pediatric Advanced Life Support",
+        "year": 2025,
+        "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support",
+        "locator": "Treatment of Wide-Complex Tachycardia With a Pulse"
+      },
+      "reference": "AHA/AAP 2025 Pediatric Advanced Life Support (2025), Treatment of Wide-Complex Tachycardia With a Pulse",
+      "caseId": "WCT-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar regularidad, morfología y perfusión para delimitar una recomendación condicional.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 6,
+        "subtopic": "Trastornos del ritmo",
+        "page": 6
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB159",
+      "section": "Cardio-pulmonar",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Taquicardia de QRS ancho con deterioro hemodinámico",
+      "stem": "Escolar de 10 años con taquicardia regular monomórfica de QRS ancho (FC 210/min, QRS 120 ms). Durante evaluación inicial aparece confusión, PA 65/39 mmHg, relleno capilar 5 s y pulso central palpable. Dispone de desfibrilador con sincronización y equipo de reanimación.",
+      "prompt": "¿Qué estrategia debe priorizarse sin retraso?",
+      "options": [
+        "Desfibrilación no sincronizada como primera opción pese a ritmo organizado con pulso",
+        "Adenosina como prueba diagnóstica antes de considerar cardioversión",
+        "Infusión de procainamida y reevaluación al terminar la carga",
+        "Cardioversión eléctrica sincronizada, con sedación si es factible sin demorarla"
+      ],
+      "correct": 3,
+      "why": "El compromiso cardiopulmonar por taquicardia de QRS ancho con pulso obliga a priorizar cardioversión sincronizada.",
+      "others": "La descarga no sincronizada se reserva para escenarios diferentes, como TV sin pulso o imposibilidad de sincronizar en circunstancias críticas. La opción diagnóstica con adenosina pertenece al escenario estable y no debe retrasar cardioversión. Una infusión antiarrítmica no es la prioridad ante hipotensión y alteración del estado mental.",
+      "rationales": [
+        "La descarga no sincronizada se reserva para escenarios diferentes, como TV sin pulso o imposibilidad de sincronizar en circunstancias críticas.",
+        "La opción diagnóstica con adenosina pertenece al escenario estable y no debe retrasar cardioversión.",
+        "Una infusión antiarrítmica no es la prioridad ante hipotensión y alteración del estado mental.",
+        "El compromiso cardiopulmonar por taquicardia de QRS ancho con pulso obliga a priorizar cardioversión sincronizada."
+      ],
+      "source": {
+        "title": "AHA/AAP 2025 Pediatric Advanced Life Support",
+        "year": 2025,
+        "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-advanced-life-support",
+        "locator": "Treatment of Wide-Complex Tachycardia With a Pulse: cardiopulmonary compromise"
+      },
+      "reference": "AHA/AAP 2025 Pediatric Advanced Life Support (2025), Treatment of Wide-Complex Tachycardia With a Pulse: cardiopulmonary compromise",
+      "caseId": "WCT-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reclasificar una arritmia ante deterioro y elegir intervención eléctrica apropiada.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 6,
+        "subtopic": "Trastornos del ritmo",
+        "page": 6
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB160",
+      "section": "Cirugía pediátrica",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Torsión testicular con flujo arterial persistente",
+      "stem": "Adolescente de 14 años con dolor testicular unilateral súbito hace 3 h, vómito, testículo elevado y horizontal y reflejo cremastérico ausente. Doppler con señal arterial intratesticular persistente pero asimétrica y cordón sospechoso de giro. No hay piuria; cirugía urológica disponible.",
+      "prompt": "¿Qué conducta es más apropiada?",
+      "options": [
+        "Valoración urológica quirúrgica inmediata para exploración",
+        "Repetir Doppler tras analgesia y observación hasta que desaparezca el flujo",
+        "Solicitar RM escrotal para confirmar antes de interconsultar",
+        "Tratar como epididimitis y reevaluar tras obtener urocultivo"
+      ],
+      "correct": 0,
+      "why": "El flujo arterial persistente no excluye torsión parcial, intermitente o temprana; la sospecha alta exige exploración urgente sin demoras.",
+      "others": "La evolución a ausencia de flujo puede reflejar pérdida de viabilidad; esperar no es necesario para indicar exploración. La RM añade demora ante un cuadro clínico y ecográfico de alta sospecha. El patrón abrupto, la posición testicular y los hallazgos del cordón favorecen torsión sobre epididimitis.",
+      "rationales": [
+        "El flujo arterial persistente no excluye torsión parcial, intermitente o temprana; la sospecha alta exige exploración urgente sin demoras.",
+        "La evolución a ausencia de flujo puede reflejar pérdida de viabilidad; esperar no es necesario para indicar exploración.",
+        "La RM añade demora ante un cuadro clínico y ecográfico de alta sospecha.",
+        "El patrón abrupto, la posición testicular y los hallazgos del cordón favorecen torsión sobre epididimitis."
+      ],
+      "source": {
+        "title": "EAU Guidelines on Paediatric Urology, Acute Scrotum (versión web consultada en 2026)",
+        "year": 2026,
+        "url": "https://uroweb.org/guidelines/paediatric-urology/chapter/acute-scrotum",
+        "locator": "Acute Scrotum: diagnostic evaluation; recommendations"
+      },
+      "reference": "EAU Guidelines on Paediatric Urology, Acute Scrotum (versión web consultada en 2026) (2026), Acute Scrotum: diagnostic evaluation; recommendations",
+      "caseId": null,
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar probabilidad preprueba y limitaciones del Doppler; evitar falsa tranquilidad.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 7,
+        "subtopic": "Patología del canal inguinal: torsión testicular",
+        "page": 7
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB161",
+      "section": "Alergia y dermatología",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Hemangioma facial segmentario y riesgo PHACE",
+      "stem": "Lactante de 7 semanas con hemangioma infantil segmentario frontotemporal de 7 cm, crecimiento rápido desde segunda semana. Sin úlcera, perfusión estable y alimentación adecuada. Se considera tratamiento sistémico por riesgo de secuela facial; el examen cardíaco no revela soplo.",
+      "prompt": "¿Qué evaluación adicional debe coordinar el equipo antes de seleccionar la estrategia sistémica?",
+      "options": [
+        "Ecocardiograma y ultrasonido hepático como evaluación sindrómica completa",
+        "RM/angio-RM de cabeza y cuello, incluyendo arco aórtico y orígenes braquiocefálicos, más ecocardiograma",
+        "RM cerebral aislada sin estudiar vasos ni arco aórtico",
+        "Doppler de la lesión y ultrasonido transfontanelar como estudio definitivo"
+      ],
+      "correct": 1,
+      "why": "El hemangioma facial segmentario extenso sugiere riesgo PHACE; deben investigarse anomalías cerebrovasculares, estructurales y cardíacas antes de planear tratamiento.",
+      "others": "El ecocardiograma es pertinente, pero el ultrasonido hepático no sustituye la evaluación neurovascular de PHACE. Una RM aislada puede omitir arteriopatías y anomalías aórticas relevantes para estratificar riesgo. El Doppler local y ultrasonido cerebral no caracterizan adecuadamente toda la anatomía vascular de riesgo.",
+      "rationales": [
+        "El ecocardiograma es pertinente, pero el ultrasonido hepático no sustituye la evaluación neurovascular de PHACE.",
+        "El hemangioma facial segmentario extenso sugiere riesgo PHACE; deben investigarse anomalías cerebrovasculares, estructurales y cardíacas antes de planear tratamiento.",
+        "Una RM aislada puede omitir arteriopatías y anomalías aórticas relevantes para estratificar riesgo.",
+        "El Doppler local y ultrasonido cerebral no caracterizan adecuadamente toda la anatomía vascular de riesgo."
+      ],
+      "source": {
+        "title": "AAP Clinical Practice Guideline for the Management of Infantile Hemangiomas",
+        "year": 2019,
+        "url": "https://publications.aap.org/pediatrics/article/143/1/e20183475/37268/Clinical-Practice-Guideline-for-the-Management-of",
+        "locator": "KAS 2C; evaluation for associated structural abnormalities"
+      },
+      "reference": "AAP Clinical Practice Guideline for the Management of Infantile Hemangiomas (2019), KAS 2C; evaluation for associated structural abnormalities",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir confirmación diagnóstica cutánea de estudio sindrómico que condiciona tratamiento.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 8,
+        "subtopic": "Tumores vasculares: hemangiomas",
+        "page": 7
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB162",
+      "section": "Gastroenterología y nutrición",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Colestasis neonatal con fracción directa baja en proporción",
+      "stem": "Lactante de 24 días, alimentado al seno, con ganancia ponderal adecuada y persistencia de ictericia. Madre refiere heces más claras intermitentemente. Bilirrubina total 10.8 mg/dL, directa 1.4 mg/dL; un control a los 5 días había mostrado directa 0.7 mg/dL. No hay fiebre ni compromiso general.",
+      "prompt": "¿Qué conducta es preferible según el informe AAP 2025?",
+      "options": [
+        "Atribuir la ictericia a leche materna y programar control de rutina",
+        "Repetir bilirrubinas a las seis semanas porque la fracción directa es inferior a 20%",
+        "Coordinar consulta urgente con gastroenterología pediátrica para descartar atresia biliar",
+        "Solicitar ultrasonido ambulatorio y referir únicamente si muestra dilatación biliar"
+      ],
+      "correct": 2,
+      "why": "A las 2–4 semanas una bilirrubina directa de al menos 1 mg/dL requiere consulta urgente; la tendencia ascendente y heces claras refuerzan sospecha.",
+      "others": "La ictericia por leche materna no explica adecuadamente la elevación directa progresiva. Una proporción inferior a 20% no descarta colestasis; esperar puede retrasar diagnóstico y manejo de atresia. Un ultrasonido no excluye atresia biliar y no debe condicionar ni retrasar la referencia urgente.",
+      "rationales": [
+        "La ictericia por leche materna no explica adecuadamente la elevación directa progresiva.",
+        "Una proporción inferior a 20% no descarta colestasis; esperar puede retrasar diagnóstico y manejo de atresia.",
+        "A las 2–4 semanas una bilirrubina directa de al menos 1 mg/dL requiere consulta urgente; la tendencia ascendente y heces claras refuerzan sospecha.",
+        "Un ultrasonido no excluye atresia biliar y no debe condicionar ni retrasar la referencia urgente."
+      ],
+      "source": {
+        "title": "AAP Guidance for the Primary Care Provider in Identifying Infants With Biliary Atresia by 2–4 Weeks of Life",
+        "year": 2025,
+        "url": "https://publications.aap.org/pediatrics/article/155/3/e2024070077/201020/",
+        "locator": "2–4 week visit: direct or conjugated bilirubin ≥1 mg/dL"
+      },
+      "reference": "AAP Guidance for the Primary Care Provider in Identifying Infants With Biliary Atresia by 2–4 Weeks of Life (2025), 2–4 week visit: direct or conjugated bilirubin ≥1 mg/dL",
+      "caseId": null,
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar valor absoluto y tendencia sin depender de una proporción engañosa.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 3,
+        "subtopic": "Síndrome colestásico",
+        "page": 4
+      },
+      "difficultyEditorial": 5,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB163",
+      "section": "Inmuno-reumatología",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "Inmunodeficiencia combinada grave y vacunación viva",
+      "stem": "Lactante de 9 semanas con candidiasis oral recurrente, diarrea persistente y linfopenia profunda. Inmunología confirma inmunodeficiencia combinada grave mediante fenotipo linfocitario; recibe atención especializada y se planea tratamiento definitivo. Tiene pendiente la primera dosis de vacuna oral de rotavirus.",
+      "prompt": "¿Qué decisión corresponde respecto a esta vacuna en el contexto actual?",
+      "options": [
+        "Diferirla solo hasta que la candidiasis responda y luego aplicar el esquema habitual",
+        "Administrarla al desaparecer diarrea porque la edad aún permite iniciarla",
+        "Administrarla con inmunoglobulina concomitante para neutralizar el riesgo",
+        "No administrarla por contraindicación y coordinar el plan de inmunización con inmunología"
+      ],
+      "correct": 3,
+      "why": "La inmunodeficiencia combinada grave contraindica la vacuna viva de rotavirus por riesgo de infección asociada a la cepa vacunal.",
+      "others": "La mejoría de una infección oportunista no implica recuperación inmunológica suficiente para vacunar. La resolución de diarrea no corrige la alteración inmunitaria que constituye la contraindicación. La inmunoglobulina no convierte una vacuna viva contraindicada en segura en este contexto.",
+      "rationales": [
+        "La mejoría de una infección oportunista no implica recuperación inmunológica suficiente para vacunar.",
+        "La resolución de diarrea no corrige la alteración inmunitaria que constituye la contraindicación.",
+        "La inmunoglobulina no convierte una vacuna viva contraindicada en segura en este contexto.",
+        "La inmunodeficiencia combinada grave contraindica la vacuna viva de rotavirus por riesgo de infección asociada a la cepa vacunal."
+      ],
+      "source": {
+        "title": "CDC General Best Practice Guidelines for Immunization: Altered Immunocompetence",
+        "year": 2024,
+        "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
+        "locator": "Live vaccines in severe cell-mediated immunodeficiency; rotavirus contraindication"
+      },
+      "reference": "CDC General Best Practice Guidelines for Immunization: Altered Immunocompetence (2024), Live vaccines in severe cell-mediated immunodeficiency; rotavirus contraindication",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar defecto inmunitario confirmado y seguridad de una vacuna viva; no confundir edad elegible con indicación.",
+      "reviewStatus": "Revisión editorial y contraste bibliográfico 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 14,
+        "subtopic": "Inmunodeficiencias primarias",
+        "page": 10
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
     }
   ]
 });
