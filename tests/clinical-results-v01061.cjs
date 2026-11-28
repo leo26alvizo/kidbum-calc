@@ -224,8 +224,9 @@ async function main(){
     assert.equal(await page.locator('.en-feedback').count(),0,'No solution before answer');
     const answer=await page.evaluate(()=>{
      const title=document.querySelector('#en-question-title').textContent.trim();
-     const all=window.KidBumENARMBank.cases.flatMap(c=>c.questions);
-     const q=all.find(x=>x.prompt===title);
+     const stem=document.querySelector('.en-case-copy p').textContent.trim();
+     const matches=window.KidBumENARMBank.cases.filter(c=>c.stem===stem).flatMap(c=>c.questions).filter(x=>x.prompt===title);
+     if(matches.length!==1)throw Error('Question identity ambiguous');const q=matches[0];
      if(!q)throw Error('Question not in bank');return q.correct;
     });
     await page.locator('input[name="en-answer"][value="'+((answer+1)%4)+'"]').check();
@@ -246,7 +247,9 @@ async function main(){
     assert.match(await page.locator('#enarm-app').innerText(),/repaso de hoy/i);
     const correct=await page.evaluate(()=>{
      const prompt=document.querySelector('#en-question-title').textContent.trim();
-     return window.KidBumENARMBank.cases.flatMap(c=>c.questions).find(q=>q.prompt===prompt).correct;
+     const stem=document.querySelector('.en-case-copy p').textContent.trim();
+     const matches=window.KidBumENARMBank.cases.filter(c=>c.stem===stem).flatMap(c=>c.questions).filter(q=>q.prompt===prompt);
+     if(matches.length!==1)throw Error('Question identity ambiguous');return matches[0].correct;
     });
     await page.locator('input[name="en-answer"][value="'+correct+'"]').check();
     await page.locator('#en-check').click();
