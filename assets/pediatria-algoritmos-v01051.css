@@ -117,3 +117,12 @@ html.dark .alg-peds .alg-search input{background:#232d36}
 .alg-peds .alg-tool-link:hover{text-decoration:underline}
 html.dark .alg-peds .alg-tool-link{border-color:#457c82}
 @media(max-width:520px){.alg-peds .alg-tool-link{width:100%;justify-content:center}.alg-peds .alg-tile-tag{font-size:10px}}
+
+/* Pediatría BOARD: portada 4:3 íntegra, sin máscara ni recorte. */
+.ped-alg-tile.board-cover-tile{grid-template-columns:minmax(0,1fr) minmax(0,48%);border-color:#b99554;background:#10283c;min-height:0}
+.ped-alg-tile.board-cover-tile .ped-alg-tile-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;mask-image:none;-webkit-mask-image:none;opacity:1;align-self:center;background:#10283c}
+.ped-alg-tile.board-cover-tile .ped-alg-tile-content b{color:#e4c68d}
+.ped-alg-tile.board-cover-tile .ped-alg-tile-content p{color:#f6eddb}
+.ped-alg-tile.board-cover-tile .ped-alg-tile-content strong{background:#f6eddb;color:#10283c}
+.board-cover-disclaimer{display:block;color:#f6eddb;font-size:11px;line-height:1.4;margin:0 0 12px}
+@media(max-width:600px){.ped-alg-tile.board-cover-tile{grid-template-columns:minmax(0,1fr)}.ped-alg-tile.board-cover-tile .ped-alg-tile-photo{grid-row:1}.ped-alg-tile.board-cover-tile .ped-alg-tile-content{padding:16px}}
