@@ -126,3 +126,22 @@ Fuentes primarias:
 Fuente secundaria, no confirmada con convocatoria de septiembre original: https://open-exam-prep.com/practice/mx-conacem-pediatria?q=mx-conacem-pediatria-030 reporta 300 reactivos, 60 casos, 210 min, 180 aciertos. No se presenta como parámetro oficial. Ritmo provisional 42 s por reactivo (210 min/300); no se implementa umbral oficial ni probabilidad de aprobar.
 Implementación: modo parcial independiente de 25, 50 o todo el banco activo; selección sin repetición con rotación por secciones (distribución propia), conservación íntegra de series existentes, sin agrupar viñetas no relacionadas. En pantalla se muestran todos los reactivos de cada bloque con su contexto autosuficiente, mapa por bloque con estados y dudas opcionales, envío explícito, descarte confirmado de borradores al navegar, entrega con confirmación y vencimiento con solo respuestas enviadas. Resultados por área, omisiones, dudas y referencia clínica individual. Se mantiene el modo anterior de entrenamiento. No se infiere confianza alta de ausencia de duda. El historial final se conserva localmente; no hay recuperación del examen activo tras recargar o cerrar la página.
 Límite actual: 88 reactivos, 7 series de 2 y 74 reactivos independientes; aún no existe un simulacro auténtico de 60 casos x 5. No se recicla una pregunta para completar cupos. La meta de contenido editorial es crear al menos 60 casos auténticos de cinco reactivos, con diagnóstico, interpretación, manejo y seguimiento pertinentes, referencias específicas por reactivo, sin pistas cruzadas, balance de pediatría general y urgencias, revisión por expertos y calibración psicométrica. Los 88 reactivos previos no se modifican. Evitar entrenar solo enfermedades raras. Meta posterior: formas independientes con banco mayor de 300, análisis de exposición a reactivos y métricas por subtema. No avalado por CMCP; no garantiza aprobación.
+
+
+## Edición 1.2 · v0.13.1 · 28/11/2026
+Se añaden PB176–PB185: 2 casos integrados originales de 5 reactivos (ASTHMA-CMCP-05 y HI-CMCP-05). 98 activos, 185 totales, 87 en reserva, 54 enlaces clínicos activos. Los 175 registros anteriores se conservan. El modo Consejo permite practicar exclusivamente los dos casos completos (10 reactivos, 7 min al ritmo provisional de 42 s); los demás modos y simulacros parciales mantienen sus funciones. Se reserva espacio para cubrir áreas antes de ampliar la muestra, sin ponderación oficial. No se presentan las series como casos reales del examen. La dificultad editorial es 3–4, no calibrada, y se combina una pregunta de estratificación con decisiones de mayor integración. La presentación simultánea de las fases de un caso puede aportar contexto de evolución: se mantiene independencia de los enunciados, pero el análisis formal de pistas cruzadas y distractores por expertos sigue pendiente.
+
+| ID | Localizador de la decisión y fuente (consulta 28/11/2026) |
+|---|---|
+| PB176 | Trottier et al., CPS 2021, Assessment of respiratory distress, tabla 1 PRAM, https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation |
+| PB177 | OMS 2026, recomendaciones 2 y 5, magnesio IV como segunda línea preferida, https://www.ncbi.nlm.nih.gov/books/NBK622554/ |
+| PB178 | CPS 2021, Emergency department treatment: beta2-agonists, hiperlactatemia |
+| PB179 | CPS 2021, Disposition: admission criteria |
+| PB180 | CPS 2021, Discharge plan: ICS, inhaler technique, written action plan |
+| PB181 | De Leon et al., Horm Res Paediatr 2024;97:279–298, doi:10.1159/000531766, recomendación 1.1 y tabla 1, acción insulínica |
+| PB182 | Mismo consenso, recomendación 2.3, glucagón IV y riesgo de sobrecarga |
+| PB183 | Mismo consenso, recomendación 2.4, respuesta a diazóxido |
+| PB184 | Mismo consenso, recomendación 1.5, imagen pancreática focal |
+| PB185 | Mismo consenso, Surgical management, después de pancreatectomía, tablas 4–5, ayuno de seguridad/curación |
+
+Fuentes: texto de CPS y editorial Karger inspeccionados; recomendaciones OMS contrastadas en extractos de NCBI/OPS y página de publicación OMS (7 mayo 2026), https://www.who.int/publications/i/item/9789240122680. La GPC mexicana IMSS-442-18 localizada se refiere a hipoglucemia neonatal transitoria y no sustituye el consenso de hiperinsulinismo persistente. No se comprobó vigencia ni concordancia mexicana exhaustiva. Validación clínica independiente y psicométrica pendientes. No se modifica el umbral de certificación ni se garantiza aprobación.
