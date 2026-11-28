@@ -100,3 +100,14 @@ Material educativo original independiente, sin afiliación ni aval del CMCP.
 
 ### Límites de validación
 La revisión de contenido de esta entrega se circunscribe a los 16 reactivos nuevos y a la recomendación identificada de cada fuente, con acceso parcial a texto completo de algunos artículos; no se realizó revisión sistemática, comprobación integral de los 52 reactivos activos anteriores ni contraste exhaustivo con PRONAM/GPC mexicanas. La revisión automatizada comprueba estructura, unicidad, claves, racionales, fuentes, selección, historial y caché, no corrección clínica independiente. Se requiere revisión ciega por pediatras, registro de discrepancias, pilotaje, análisis de dificultad/discriminación y distractores antes de afirmar validez psicométrica o equivalencia con CMCP. Material educativo no oficial.
+
+
+## Edición 0.9 · v0.12.8 · 2026-11-28
+PB156–PB163: ocho nuevos casos originales, 76 activos / 163 totales / 87 reserva; 44 enlaces clínicos activos. Se incorporan campos curriculares (sección, subtema y página del PDF CMCP), dificultad editorial 4–5 (no calibrada) y fecha de contraste. Se preservan los 155 registros previos. 
+- PB156–157: serie NRP-CMCP-01, ventilación ineficaz frente a bradicardia pese a ventilación eficaz, AHA/AAP 2025 Neonatal Resuscitation, Ventilation / Chest Compressions.
+- PB158–159: serie WCT-CMCP-01, taquicardia monomórfica de QRS ancho estable frente a deterioro con pulso, AHA/AAP 2025 PALS, Wide-Complex Tachycardia With a Pulse. Cada pregunta de ambas series incluye datos suficientes para responderla independientemente.
+- PB160: torsión con flujo arterial persistente, EAU Paediatric Urology 2026, Acute Scrotum; concordancia identificada en GPC IMSS 229GRR, https://imss.gob.mx/sites/all/statics/guiasclinicas/229GRR.pdf (vigencia no confirmada).
+- PB161: fenotipo PHACE, AAP 2019 Infantile Hemangiomas KAS 2C; guía histórica específica, no evaluación universal antes de propranolol.
+- PB162: colestasis a 2–4 semanas con directa ≥1 mg/dL, AAP 2025 clinical report, doi:10.1542/peds.2024-070077; contrastado con resumen AAP y Guideline Central. Acceso al texto completo limitado.
+- PB163: contraindicación de rotavirus en inmunodeficiencia combinada grave, CDC Altered Immunocompetence (2024); no se atribuye a un esquema mexicano.
+Las cuatro propuestas iniciales CMCP-01 a 04 se incorporan reelaboradas como PB156, PB158, PB160 y PB161. La bibliografía clínica sustenta la clave, no implica revisión clínica independiente, vigencia mexicana universal ni equivalencia psicométrica CMCP. Pendientes: revisión ciega, pilotaje, análisis de distractores y auditoría de reactivos previos; no se afirma que todos los subtemas estén cubiertos.
