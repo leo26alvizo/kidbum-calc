@@ -101,3 +101,11 @@ html[data-theme=light][data-board-view=home] body{background-color:#f3eee5}html[
 .confidence-area li{margin:5px 0}.topic-kind{font-weight:700;color:var(--muted)}.topic-kind[data-kind=strength]{color:var(--accent)}.topic-kind[data-kind=overconfidence]{color:var(--danger)}
 .confidence-feedback{border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--panel);font-size:.88rem}
 @media(max-width:340px){.confidence-stats{grid-template-columns:1fr}}
+
+/* Modo Consejo: interfaz propia, inspirada en el flujo público SIAEX. */
+.cmcp-entry{border:1px solid var(--border);border-left:4px solid #b58637;border-radius:12px;padding:16px;margin:16px 0;background:var(--panel)}
+.cmcp-entry h3{margin:6px 0}.cmcp-entry p{line-height:1.45}.cmcp-entry label{display:block;margin:12px 0}.cmcp-entry select{display:block;width:100%;margin-top:6px}
+.cmcp-top{position:sticky;top:0;z-index:2;padding:10px 14px}.cmcp-top .line{flex-wrap:wrap}.cmcp-top p{margin:8px 0 0;font-size:.85rem}
+.cmcp-block{padding:clamp(12px,3vw,24px)}.cmcp-question{min-width:0;border:1px solid var(--border);border-radius:12px;padding:14px;margin:16px 0;overflow-wrap:anywhere}.cmcp-question legend{font-weight:700;padding:0 6px}.cmcp-question h3{font-size:1rem;line-height:1.45}
+.cmcp-choices{display:grid;gap:8px}.cmcp-choices label,.cmcp-doubt{display:flex;gap:9px;align-items:flex-start;min-height:44px;padding:10px;border:1px solid var(--border);border-radius:9px;cursor:pointer}.cmcp-choices input,.cmcp-doubt input{flex:none;width:18px;height:18px;accent-color:var(--accent)}.cmcp-doubt{margin:12px 0}.cmcp-choices label:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.cmcp-exam .question-map{grid-template-columns:repeat(auto-fit,minmax(48px,1fr))}.cmcp-exam .map-item small{display:block;font-size:.68rem}.map-item.cmcp-answered{background:#166534;color:white;border-color:#166534}.map-item.cmcp-answered::after{content:' ✓'}.map-item.cmcp-doubt{background:#f6d56a;color:#30220a;border-color:#b58637}.map-item.cmcp-doubt::after{content:' ?'}.cmcp-report{margin:20px 0;padding:12px;border:1px solid var(--border);border-radius:10px}
