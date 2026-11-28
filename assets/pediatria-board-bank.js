@@ -5315,6 +5315,558 @@ window.KidBumPediatriaBoard=Object.freeze({
       },
       "difficultyEditorial": 4,
       "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB164",
+      "section": "Infectología y vacunología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Dengue en defervescencia con fuga plasmática",
+      "stem": "Escolar de 9 años con dengue confirmado por NS1, quinto día de enfermedad. La fiebre cede; presenta dolor abdominal continuo, vómitos repetidos y ascitis leve. PA 108/73, relleno capilar 2 s, hematocrito 35% a 43% en seis horas y plaquetas 72 000/µL. No hay disfunción orgánica ni hemorragia importante.",
+      "prompt": "¿Qué nivel de atención corresponde según la guía CDC?",
+      "options": [
+        "Ingreso con cristaloides titulados según respuesta, balance y hematocrito seriado",
+        "Observación ambulatoria con hidratación oral porque ya cedió la fiebre",
+        "Ingreso para transfusión profiláctica de plaquetas como intervención prioritaria",
+        "Ingreso por dengue grave con transfusión inmediata de concentrados eritrocitarios"
+      ],
+      "correct": 0,
+      "why": "Los signos de alarma y el aumento de hematocrito indican riesgo durante la fase crítica; corresponde manejo hospitalario y reevaluación de líquidos.",
+      "others": "La defervescencia no garantiza recuperación cuando aparecen datos de fuga plasmática. El recuento plaquetario sin hemorragia importante no indica transfusión profiláctica. No se describen choque, hemorragia grave ni daño orgánico; no hay indicación demostrada de transfusión eritrocitaria.",
+      "rationales": [
+        "Los signos de alarma y el aumento de hematocrito indican riesgo durante la fase crítica; corresponde manejo hospitalario y reevaluación de líquidos.",
+        "La defervescencia no garantiza recuperación cuando aparecen datos de fuga plasmática.",
+        "El recuento plaquetario sin hemorragia importante no indica transfusión profiláctica.",
+        "No se describen choque, hemorragia grave ni daño orgánico; no hay indicación demostrada de transfusión eritrocitaria."
+      ],
+      "source": {
+        "title": "CDC. Clinical Care of Dengue",
+        "year": 2026,
+        "url": "https://www.cdc.gov/dengue/hcp/clinical-care/",
+        "locator": "Dengue with warning signs (Group B2); warning signs",
+        "access": "Recomendaciones web de atención clínica, consultadas 28/11/2026"
+      },
+      "reference": "CDC. Clinical Care of Dengue (2026), Dengue with warning signs (Group B2); warning signs. Recomendaciones web de atención clínica, consultadas 28/11/2026.",
+      "caseId": "DENGUE-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar fase clínica, tendencia hematológica y signos de alarma sin confundirlos con gravedad establecida.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 5,
+        "subtopic": "Enfermedades emergentes: dengue",
+        "page": 5
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB165",
+      "section": "Infectología y vacunología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Dengue grave: hematocrito descendente con choque persistente",
+      "stem": "Niño de 9 años, sexto día de dengue confirmado, en UCIP por choque. Tras reposición con cristaloide titulada según protocolo persisten PA 70/45, taquicardia y relleno capilar de 5 s. Hematocrito cae de 46% a 30% pese a volumen adecuado; no hay sangrado externo visible y las plaquetas son 38 000/µL.",
+      "prompt": "¿Qué complicación debe sospecharse y qué estrategia priorizar?",
+      "options": [
+        "Reabsorción normal de líquido; reducir vigilancia y pasar a hidratación oral",
+        "Hemorragia oculta importante; activar evaluación y transfusión sanguínea según protocolo",
+        "Fuga plasmática aislada; repetir bolos de cristaloide sin reconsiderar el diagnóstico",
+        "Trombocitopenia aislada; transfundir únicamente plaquetas hasta superar 100 000/µL"
+      ],
+      "correct": 1,
+      "why": "La caída del hematocrito junto a inestabilidad persistente tras reposición adecuada sugiere sangrado oculto y justifica transfusión sanguínea urgente.",
+      "others": "La recuperación por reabsorción debe acompañarse de mejoría hemodinámica, no choque persistente. El descenso marcado del hematocrito cambia la hipótesis y obliga a evaluar hemorragia antes de administrar más volumen indiscriminadamente. Las plaquetas no restauran por sí solas la pérdida de masa eritrocitaria ni corrigen una hemorragia oculta.",
+      "rationales": [
+        "La recuperación por reabsorción debe acompañarse de mejoría hemodinámica, no choque persistente.",
+        "La caída del hematocrito junto a inestabilidad persistente tras reposición adecuada sugiere sangrado oculto y justifica transfusión sanguínea urgente.",
+        "El descenso marcado del hematocrito cambia la hipótesis y obliga a evaluar hemorragia antes de administrar más volumen indiscriminadamente.",
+        "Las plaquetas no restauran por sí solas la pérdida de masa eritrocitaria ni corrigen una hemorragia oculta."
+      ],
+      "source": {
+        "title": "CDC. Clinical Care of Dengue",
+        "year": 2026,
+        "url": "https://www.cdc.gov/dengue/hcp/clinical-care/",
+        "locator": "Severe dengue (Group C); blood transfusions for falling hematocrit despite adequate fluids",
+        "access": "Recomendaciones web de atención clínica, consultadas 28/11/2026"
+      },
+      "reference": "CDC. Clinical Care of Dengue (2026), Severe dengue (Group C); blood transfusions for falling hematocrit despite adequate fluids. Recomendaciones web de atención clínica, consultadas 28/11/2026.",
+      "caseId": "DENGUE-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Interpretar el hematocrito según respuesta hemodinámica y distinguir fuga de hemorragia.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 5,
+        "subtopic": "Enfermedades emergentes: dengue",
+        "page": 5
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB166",
+      "section": "Infectología y vacunología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Meningitis sospechada con focalización y deterioro de conciencia",
+      "stem": "Niña de 7 años con fiebre, rigidez nucal y deterioro progresivo de conciencia hasta Glasgow 8; aparece hemiparesia izquierda. Se sospecha meningitis bacteriana y se prepara soporte avanzado de vía aérea. Hay acceso venoso y neuroimagen inmediata disponible.",
+      "prompt": "¿Qué secuencia debe priorizar el equipo según NICE NG240?",
+      "options": [
+        "Completar neuroimagen y punción lumbar antes de iniciar antibióticos",
+        "Realizar punción lumbar antes de antibióticos y después neuroimagen",
+        "Estabilizar, tomar hemocultivos si no demoran e iniciar antibióticos; neuroimagen antes de punción lumbar",
+        "Tomar hemocultivos y esperar sus resultados para decidir tratamiento y neuroimagen"
+      ],
+      "correct": 2,
+      "why": "La focalización y Glasgow bajo obligan a diferir la punción y valorar imagen; estabilización y antimicrobianos no deben esperar por la imagen.",
+      "others": "La imagen previa a punción no justifica retrasar tratamiento antimicrobiano urgente. La punción inmediata no es segura ante estos signos de posible hipertensión intracraneal. El cultivo orienta ajuste posterior; esperar su resultado retrasa el manejo de una infección potencialmente letal.",
+      "rationales": [
+        "La imagen previa a punción no justifica retrasar tratamiento antimicrobiano urgente.",
+        "La punción inmediata no es segura ante estos signos de posible hipertensión intracraneal.",
+        "La focalización y Glasgow bajo obligan a diferir la punción y valorar imagen; estabilización y antimicrobianos no deben esperar por la imagen.",
+        "El cultivo orienta ajuste posterior; esperar su resultado retrasa el manejo de una infección potencialmente letal."
+      ],
+      "source": {
+        "title": "NICE. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240)",
+        "year": 2024,
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "locator": "Recomendaciones 1.4.7–1.4.9: neuroimagen y antibióticos antes de imagen",
+        "access": "Guía NG240, publicada 19/03/2024; recomendaciones indexadas, acceso directo 403"
+      },
+      "reference": "NICE. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240) (2024), Recomendaciones 1.4.7–1.4.9: neuroimagen y antibióticos antes de imagen. Guía NG240, publicada 19/03/2024; recomendaciones indexadas, acceso directo 403.",
+      "caseId": "MEN-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Ordenar diagnóstico microbiológico, tratamiento y seguridad neurológica en una presentación de alto riesgo.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 5,
+        "subtopic": "Infecciones de SNC",
+        "page": 5
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB167",
+      "section": "Infectología y vacunología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Meningitis meningocócica: ajuste de corticoide adyuvante",
+      "stem": "Escolar de 7 años hospitalizado por meningitis bacteriana. Recibió dexametasona junto con los primeros antibióticos empíricos; ahora el cultivo de LCR confirma Neisseria meningitidis sensible al tratamiento. Evoluciona estable, sin choque ni otra indicación independiente de corticoides.",
+      "prompt": "¿Qué ajuste al tratamiento adyuvante indica NICE NG240?",
+      "options": [
+        "Suspender antibiótico y completar exclusivamente el corticoide",
+        "Continuar dexametasona durante cuatro días por cualquier etiología bacteriana",
+        "Cambiar dexametasona por hidrocortisona como prevención sistemática de secuelas",
+        "Suspender dexametasona y continuar el antibiótico dirigido"
+      ],
+      "correct": 3,
+      "why": "NICE reserva la continuación del adyuvante para neumococo o H. influenzae tipo b; con meningococo se retira si no hay otra indicación.",
+      "others": "El control inflamatorio no erradica la infección y el antibiótico sigue indicado. El beneficio no es uniforme entre microorganismos; la identificación modifica el plan. En ausencia de choque refractario u otra indicación no se justifica sustituir el adyuvante por otro corticoide.",
+      "rationales": [
+        "El control inflamatorio no erradica la infección y el antibiótico sigue indicado.",
+        "El beneficio no es uniforme entre microorganismos; la identificación modifica el plan.",
+        "En ausencia de choque refractario u otra indicación no se justifica sustituir el adyuvante por otro corticoide.",
+        "NICE reserva la continuación del adyuvante para neumococo o H. influenzae tipo b; con meningococo se retira si no hay otra indicación."
+      ],
+      "source": {
+        "title": "NICE. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240)",
+        "year": 2024,
+        "url": "https://www.nice.org.uk/guidance/ng240/chapter/recommendations",
+        "locator": "Recomendación 1.8.3: ajuste de dexametasona según microorganismo",
+        "access": "Guía NG240, publicada 19/03/2024; recomendaciones indexadas, acceso directo 403"
+      },
+      "reference": "NICE. Meningitis (bacterial) and meningococcal disease: recognition, diagnosis and management (NG240) (2024), Recomendación 1.8.3: ajuste de dexametasona según microorganismo. Guía NG240, publicada 19/03/2024; recomendaciones indexadas, acceso directo 403.",
+      "caseId": "MEN-CMCP-01",
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reevaluar una intervención empírica al identificar el agente causal.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 5,
+        "subtopic": "Infecciones de SNC",
+        "page": 5
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB168",
+      "section": "Genética",
+      "type": "caso",
+      "skill": "Diagnóstico",
+      "topic": "Fibrosis quística con prueba de sudor intermedia y panel limitado",
+      "stem": "Niño de 6 años con tos productiva crónica, bronquiectasias y mala ganancia ponderal. Cloro en sudor 43 y 48 mmol/L en dos pruebas técnicamente válidas. Panel de variantes frecuentes identifica una variante patogénica CFTR; no hay diagnóstico alternativo convincente.",
+      "prompt": "¿Qué estrategia diagnóstica está mejor sustentada por el consenso CFF?",
+      "options": [
+        "Análisis ampliado de CFTR y, según resultados, estudio funcional en centro especializado",
+        "Descartar fibrosis quística por dos resultados menores de 60 mmol/L",
+        "Confirmar fibrosis quística exclusivamente por una variante patogénica detectada",
+        "Clasificar como CRMS/CFSPID y limitar seguimiento a controles anuales de tamiz"
+      ],
+      "correct": 0,
+      "why": "Dos valores intermedios con fenotipo compatible requieren profundizar genética y/o función CFTR; el panel limitado no excluye la enfermedad.",
+      "others": "El rango intermedio no es negativo y cobra importancia con manifestaciones compatibles. Una variante aislada no establece por sí misma disfunción bialélica ni confirma el diagnóstico. CRMS/CFSPID se reserva para tamiz positivo sin fenotipo clínico compatible; aquí hay enfermedad manifiesta.",
+      "rationales": [
+        "Dos valores intermedios con fenotipo compatible requieren profundizar genética y/o función CFTR; el panel limitado no excluye la enfermedad.",
+        "El rango intermedio no es negativo y cobra importancia con manifestaciones compatibles.",
+        "Una variante aislada no establece por sí misma disfunción bialélica ni confirma el diagnóstico.",
+        "CRMS/CFSPID se reserva para tamiz positivo sin fenotipo clínico compatible; aquí hay enfermedad manifiesta."
+      ],
+      "source": {
+        "title": "Farrell PM et al. Diagnosis of Cystic Fibrosis: Consensus Guidelines from the Cystic Fibrosis Foundation",
+        "year": 2017,
+        "url": "https://www.cff.org/medical-professionals/cf-diagnosis-clinical-care-guidelines",
+        "locator": "Consensos 10, 13 y 14: cloro intermedio y análisis CFTR extendido/funcional",
+        "access": "Tabla de recomendaciones de consenso del portal CFF"
+      },
+      "reference": "Farrell PM et al. Diagnosis of Cystic Fibrosis: Consensus Guidelines from the Cystic Fibrosis Foundation (2017), Consensos 10, 13 y 14: cloro intermedio y análisis CFTR extendido/funcional. Tabla de recomendaciones de consenso del portal CFF.",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar probabilidad clínica, resultado intermedio repetido y límites de un panel genético.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 11,
+        "subtopic": "Enfermedades genéticas: fibrosis quística",
+        "page": 9
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB169",
+      "section": "Genética",
+      "type": "caso",
+      "skill": "Prevención",
+      "topic": "CRMS/CFSPID: vigilancia sin sobrediagnóstico",
+      "stem": "Lactante de 2 meses con tamiz positivo para fibrosis quística, cloro en sudor de 37 y 40 mmol/L, una variante CFTR causante de enfermedad y estudio ampliado sin segunda variante causal. Crece bien, no tiene síntomas respiratorios ni digestivos. El centro lo clasifica como CRMS/CFSPID.",
+      "prompt": "¿Qué vigilancia específica recomienda la CFF 2024?",
+      "options": [
+        "Repetir cloro solo cuando aparezca insuficiencia pancreática o bronquiectasias",
+        "Repetir cloro en sudor a los 6 meses y luego anualmente al menos hasta los 8 años",
+        "Confirmar fibrosis quística e iniciar vigilancia de enfermedad establecida sin reevaluar el diagnóstico",
+        "Dar alta del centro especializado tras dos valores inferiores a 60 mmol/L"
+      ],
+      "correct": 1,
+      "why": "El seguimiento funcional periódico permite detectar reclasificación sin etiquetar prematuramente al lactante como enfermo.",
+      "others": "Esperar síntomas puede omitir una modificación del diagnóstico detectable mediante seguimiento. La categoría inconclusa no equivale a fibrosis quística confirmada. Dos valores intermedios y tamiz positivo requieren seguimiento especializado, no alta definitiva.",
+      "rationales": [
+        "Esperar síntomas puede omitir una modificación del diagnóstico detectable mediante seguimiento.",
+        "El seguimiento funcional periódico permite detectar reclasificación sin etiquetar prematuramente al lactante como enfermo.",
+        "La categoría inconclusa no equivale a fibrosis quística confirmada.",
+        "Dos valores intermedios y tamiz positivo requieren seguimiento especializado, no alta definitiva."
+      ],
+      "source": {
+        "title": "Green DM, Lahiri T, Raraigh KS et al. Cystic Fibrosis Foundation Evidence-Based Guidelines for the Management of CRMS/CFSPID. Pediatrics 153(5):e2023064657",
+        "year": 2024,
+        "url": "https://www.cff.org/medical-professionals/cystic-fibrosis-foundation-evidence-based-guidelines-management-crms-cfspid",
+        "locator": "Recomendación 7 (grado B): repetición de cloro en sudor a los 6 meses y anual hasta al menos 8 años",
+        "access": "DOI 10.1542/peds.2023-064657; resumen oficial con recomendaciones numeradas"
+      },
+      "reference": "Green DM, Lahiri T, Raraigh KS et al. Cystic Fibrosis Foundation Evidence-Based Guidelines for the Management of CRMS/CFSPID. Pediatrics 153(5):e2023064657 (2024), Recomendación 7 (grado B): repetición de cloro en sudor a los 6 meses y anual hasta al menos 8 años. DOI 10.1542/peds.2023-064657; resumen oficial con recomendaciones numeradas.",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Diferenciar diagnóstico inconcluso asintomático de enfermedad confirmada y elegir vigilancia.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 11,
+        "subtopic": "Enfermedades genéticas: fibrosis quística",
+        "page": 9
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB170",
+      "section": "Endocrinología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "HSC clásica: control bioquímico frente a toxicidad clínica",
+      "stem": "Niña de 8 años con HSC clásica por déficit de 21-hidroxilasa, en hidrocortisona y fludrocortisona. En seis meses velocidad de crecimiento disminuyó y el IMC aumentó; presenta facies cushingoide. Andrógenos y 17-OHP están muy suprimidos en mediciones adecuadamente temporizadas; PA y renina normales.",
+      "prompt": "¿Qué interpretación debe orientar el ajuste con endocrinología?",
+      "options": [
+        "Reducir solo fludrocortisona porque cualquier aumento ponderal demuestra exceso mineralocorticoide",
+        "Aumentar hidrocortisona para conseguir supresión aún mayor de precursores",
+        "Sospechar exceso glucocorticoide y revisar la dosis de mantenimiento",
+        "Mantener el esquema porque la supresión de andrógenos demuestra control óptimo"
+      ],
+      "correct": 2,
+      "why": "El enlentecimiento del crecimiento, aumento ponderal y rasgos cushingoides con supresión bioquímica indican posible sobretratamiento.",
+      "others": "La evaluación de mineralocorticoide incluye presión arterial y renina; los datos apuntan principalmente a glucocorticoide. Intensificar glucocorticoide puede empeorar crecimiento y toxicidad sin beneficio demostrado. La adecuación del tratamiento exige integrar crecimiento, exploración y laboratorios, no maximizar supresión.",
+      "rationales": [
+        "La evaluación de mineralocorticoide incluye presión arterial y renina; los datos apuntan principalmente a glucocorticoide.",
+        "Intensificar glucocorticoide puede empeorar crecimiento y toxicidad sin beneficio demostrado.",
+        "El enlentecimiento del crecimiento, aumento ponderal y rasgos cushingoides con supresión bioquímica indican posible sobretratamiento.",
+        "La adecuación del tratamiento exige integrar crecimiento, exploración y laboratorios, no maximizar supresión."
+      ],
+      "source": {
+        "title": "Speiser PW et al. Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline",
+        "year": 2018,
+        "url": "https://www.endocrine.org/clinical-practice-guidelines/congenital-adrenal-hyperplasia-guideline-resources",
+        "locator": "Recomendaciones 4.5, 4.6 y 4.13: vigilancia de exceso glucocorticoide/mineralocorticoide",
+        "access": "Recomendaciones numeradas en el portal oficial"
+      },
+      "reference": "Speiser PW et al. Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline (2018), Recomendaciones 4.5, 4.6 y 4.13: vigilancia de exceso glucocorticoide/mineralocorticoide. Recomendaciones numeradas en el portal oficial.",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer toxicidad clínica pese a aparente éxito de laboratorio.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 9,
+        "subtopic": "Hiperplasia adrenal congénita",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB171",
+      "section": "Endocrinología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "HSC no clásica: progresión de pubarquia y edad ósea",
+      "stem": "Niña de 7 años con diagnóstico confirmado de HSC no clásica por 21-hidroxilasa. Durante los últimos seis meses progresa rápidamente pubarquia, acelera crecimiento y edad ósea se adelanta 2.5 años, con deterioro de talla adulta predicha. No hay signos de pubertad central. Se discuten riesgos y beneficios con la familia.",
+      "prompt": "¿Qué estrategia sugiere la Endocrine Society 2018?",
+      "options": [
+        "Usar análogo de GnRH como primera línea sin evidencia de activación central",
+        "Evitar glucocorticoide en todos los pacientes no clásicos independientemente de progresión",
+        "Iniciar fludrocortisona como tratamiento específico de la pubarquia",
+        "Considerar glucocorticoide bajo endocrinología por progresión clínica y edad ósea"
+      ],
+      "correct": 3,
+      "why": "La progresión temprana rápida y el avance de edad ósea permiten considerar glucocorticoides de forma individualizada.",
+      "others": "Sin evidencia de pubertad central, un análogo de GnRH no aborda la fuente suprarrenal de andrógenos. La recomendación de no tratar se aplica a individuos asintomáticos, no a este fenotipo progresivo. El exceso androgénico no se controla con reemplazo mineralocorticoide aislado.",
+      "rationales": [
+        "Sin evidencia de pubertad central, un análogo de GnRH no aborda la fuente suprarrenal de andrógenos.",
+        "La recomendación de no tratar se aplica a individuos asintomáticos, no a este fenotipo progresivo.",
+        "El exceso androgénico no se controla con reemplazo mineralocorticoide aislado.",
+        "La progresión temprana rápida y el avance de edad ósea permiten considerar glucocorticoides de forma individualizada."
+      ],
+      "source": {
+        "title": "Speiser PW et al. Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline",
+        "year": 2018,
+        "url": "https://www.endocrine.org/clinical-practice-guidelines/congenital-adrenal-hyperplasia-guideline-resources",
+        "locator": "Recomendaciones 5.1–5.2: HSC no clásica sintomática frente a asintomática",
+        "access": "Recomendaciones numeradas en el portal oficial"
+      },
+      "reference": "Speiser PW et al. Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline (2018), Recomendaciones 5.1–5.2: HSC no clásica sintomática frente a asintomática. Recomendaciones numeradas en el portal oficial.",
+      "caseId": null,
+      "critical": false,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir indicación condicional de tratamiento en HSC no clásica de observación del caso asintomático.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 9,
+        "subtopic": "Hiperplasia adrenal congénita",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB172",
+      "section": "Endocrinología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Diabetes insípida tras cirugía hipofisaria: pauta inicial",
+      "stem": "Adolescente de 12 años, 18 horas después de resección de craneofaringioma, con diuresis de 7 mL/kg/h durante tres horas, Na 153 mmol/L, osmolalidad plasmática 313 mOsm/kg y urinaria 96 mOsm/kg. Glucemia normal. Está alerta, con acceso al agua y equipo de endocrinología disponible.",
+      "prompt": "¿Qué estrategia inicial de desmopresina es preferible durante este periodo según RCH?",
+      "options": [
+        "Administración según necesidad con balance y sodio estrechamente vigilados y reposición individualizada",
+        "Prescripción fija cada 12 horas desde ahora sin considerar diuresis ni sodio",
+        "Restringir agua para confirmar diabetes insípida antes de intervenir",
+        "Tratar como diuresis osmótica por hiperglucemia con insulina"
+      ],
+      "correct": 0,
+      "why": "El patrón indica DI posoperatoria y la respuesta trifásica puede pasar a SIADH; usar desmopresina según necesidad reduce riesgo de hiponatremia brusca.",
+      "others": "Una pauta rígida antes de que pase el riesgo de SIADH puede provocar retención de agua. La privación de agua en un niño hipernatrémico con orina diluida puede agravar el déficit hídrico. La glucemia normal y la orina muy diluida favorecen diuresis acuosa, no hiperglucemia.",
+      "rationales": [
+        "El patrón indica DI posoperatoria y la respuesta trifásica puede pasar a SIADH; usar desmopresina según necesidad reduce riesgo de hiponatremia brusca.",
+        "Una pauta rígida antes de que pase el riesgo de SIADH puede provocar retención de agua.",
+        "La privación de agua en un niño hipernatrémico con orina diluida puede agravar el déficit hídrico.",
+        "La glucemia normal y la orina muy diluida favorecen diuresis acuosa, no hiperglucemia."
+      ],
+      "source": {
+        "title": "Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Diabetes insipidus",
+        "year": 2022,
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetes_insipidus/",
+        "locator": "Investigations; Treatment: Central DI, respuesta trifásica posneurocirugía",
+        "access": "Actualización mayo 2022; protocolo institucional australiano"
+      },
+      "reference": "Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Diabetes insipidus (2022), Investigations; Treatment: Central DI, respuesta trifásica posneurocirugía. Actualización mayo 2022; protocolo institucional australiano.",
+      "caseId": "DI-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Integrar osmolalidades y riesgo evolutivo posquirúrgico en el tratamiento.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 9,
+        "subtopic": "Diabetes insípida",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB173",
+      "section": "Endocrinología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Diabetes insípida posoperatoria: aparición de antidiuresis",
+      "stem": "Adolescente de 12 años, quinto día tras cirugía supraselar, recibió desmopresina según necesidad por DI inicial. Ahora Na 131 mmol/L (antes 143), sin diuresis en 12 horas, balance positivo y orina previamente concentrada. Está vigilado en unidad hospitalaria, sin convulsiones. Se aproxima otra dosis prevista.",
+      "prompt": "¿Qué conducta es más segura según RCH?",
+      "options": [
+        "Repetir dosis habitual porque el diagnóstico inicial de DI permanece",
+        "No administrar la siguiente dosis sin reevaluación urgente con endocrinología y ajuste hídrico",
+        "Aumentar desmopresina para corregir el descenso de sodio",
+        "Administrar desmopresina y agua libre adicional hasta recuperar diuresis"
+      ],
+      "correct": 1,
+      "why": "Hiponatremia y ausencia de diuresis sugieren antidiuresis excesiva o fase SIADH; debe reevaluarse antes de redosificar.",
+      "others": "La DI previa no excluye cambios transitorios posquirúrgicos; la dosis puede agravar hiponatremia. Desmopresina aumenta retención de agua y puede empeorar hiponatremia. Añadir agua libre en antidiuresis aumenta riesgo de hiponatremia sintomática.",
+      "rationales": [
+        "La DI previa no excluye cambios transitorios posquirúrgicos; la dosis puede agravar hiponatremia.",
+        "Hiponatremia y ausencia de diuresis sugieren antidiuresis excesiva o fase SIADH; debe reevaluarse antes de redosificar.",
+        "Desmopresina aumenta retención de agua y puede empeorar hiponatremia.",
+        "Añadir agua libre en antidiuresis aumenta riesgo de hiponatremia sintomática."
+      ],
+      "source": {
+        "title": "Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Diabetes insipidus",
+        "year": 2022,
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetes_insipidus/",
+        "locator": "Central DI: ongoing desmopressin use; administration practice points",
+        "access": "Actualización mayo 2022; protocolo institucional australiano"
+      },
+      "reference": "Royal Children's Hospital Melbourne. Clinical Practice Guidelines: Diabetes insipidus (2022), Central DI: ongoing desmopressin use; administration practice points. Actualización mayo 2022; protocolo institucional australiano.",
+      "caseId": "DI-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Reconocer cambio de fase y prevenir iatrogenia por antidiurético.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 9,
+        "subtopic": "Diabetes insípida",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB174",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "Infección STEC con riesgo de síndrome urémico hemolítico",
+      "stem": "Niño de 4 años con tres días de diarrea sanguinolenta, cólico intenso y vómitos. Afebril, deshidratación moderada, creatinina y plaquetas inicialmente normales. Prueba fecal detecta toxina Shiga; no hay bacteriemia, sepsis ni otra indicación antimicrobiana. Tolera mal la vía oral.",
+      "prompt": "¿Qué manejo inicial reduce riesgos según CDC?",
+      "options": [
+        "Antimotilidad para reducir pérdidas intestinales mientras se espera evolución renal",
+        "Ciprofloxacino para reducir el riesgo de lesión renal más hidratación oral",
+        "Rehidratación apropiada con vigilancia de función renal y hemograma, sin antibiótico ni antimotilidad rutinarios",
+        "Esperar a que aumente creatinina antes de corregir la deshidratación"
+      ],
+      "correct": 2,
+      "why": "La hidratación temprana puede disminuir riesgo renal; antimicrobianos y antimotilidad en STEC pueden aumentar complicaciones.",
+      "others": "La antimotilidad en diarrea sanguinolenta/STEC se evita por riesgo de complicaciones. Los antibióticos en este síndrome pueden elevar el riesgo de SUH y no se indican de rutina. La corrección de deshidratación debe ocurrir antes de que aparezca daño renal, con reevaluación estrecha.",
+      "rationales": [
+        "La antimotilidad en diarrea sanguinolenta/STEC se evita por riesgo de complicaciones.",
+        "Los antibióticos en este síndrome pueden elevar el riesgo de SUH y no se indican de rutina.",
+        "La hidratación temprana puede disminuir riesgo renal; antimicrobianos y antimotilidad en STEC pueden aumentar complicaciones.",
+        "La corrección de deshidratación debe ocurrir antes de que aparezca daño renal, con reevaluación estrecha."
+      ],
+      "source": {
+        "title": "CDC. Information for Clinicians: E. coli infection",
+        "year": 2024,
+        "url": "https://www.cdc.gov/ecoli/hcp/guidance/index.html",
+        "locator": "Treatment: Hydration, Antibiotics and Antimotility agents",
+        "access": "Actualización 14/05/2024; apartados de diagnóstico y tratamiento"
+      },
+      "reference": "CDC. Information for Clinicians: E. coli infection (2024), Treatment: Hydration, Antibiotics and Antimotility agents. Actualización 14/05/2024; apartados de diagnóstico y tratamiento.",
+      "caseId": "STEC-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir tratamiento preventivo de una intervención potencialmente perjudicial ante etiología confirmada.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Insuficiencia renal aguda; gastroenteritis (correlación)",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
+    },
+    {
+      "id": "PB175",
+      "section": "Nefro-urología",
+      "type": "caso",
+      "skill": "Tratamiento",
+      "topic": "SUH establecido: lesión renal y microangiopatía",
+      "stem": "Niño de 4 años en día siete tras diarrea por STEC. Ahora presenta oliguria, palidez, edema, Hb 7.8 g/dL, plaquetas 48 000/µL, creatinina ascendente y esquistocitos; no hay shock. Se confirma microangiopatía trombótica con lesión renal y se solicita nefrología.",
+      "prompt": "¿Qué estrategia inicial corresponde al SUH asociado a STEC establecido?",
+      "options": [
+        "Administrar antibiótico dirigido contra STEC como tratamiento específico de la microangiopatía",
+        "Repetir expansión liberal de volumen propia de la fase diarreica aunque haya oliguria y edema",
+        "Tratar como PTI aislada con inmunoglobulina para corregir exclusivamente plaquetas",
+        "Manejo de soporte individualizado de líquidos y electrólitos, valoración de diálisis y transfusión según indicación"
+      ],
+      "correct": 3,
+      "why": "El SUH establecido exige balance individualizado y soporte renal, incluida diálisis cuando esté indicada; no equivale al manejo de deshidratación inicial.",
+      "others": "No hay evidencia de que el antibiótico revierta la microangiopatía STEC establecida. La oliguria y edema exigen cautela con fluidos; una expansión liberal puede producir sobrecarga. La anemia microangiopática y lesión renal no se explican por PTI aislada.",
+      "rationales": [
+        "No hay evidencia de que el antibiótico revierta la microangiopatía STEC establecida.",
+        "La oliguria y edema exigen cautela con fluidos; una expansión liberal puede producir sobrecarga.",
+        "La anemia microangiopática y lesión renal no se explican por PTI aislada.",
+        "El SUH establecido exige balance individualizado y soporte renal, incluida diálisis cuando esté indicada; no equivale al manejo de deshidratación inicial."
+      ],
+      "source": {
+        "title": "CDC. Information for Clinicians: E. coli infection",
+        "year": 2024,
+        "url": "https://www.cdc.gov/ecoli/hcp/guidance/index.html",
+        "locator": "Hemolytic uremic syndrome: diagnosis and treatment",
+        "access": "Actualización 14/05/2024; apartados de diagnóstico y tratamiento"
+      },
+      "reference": "CDC. Information for Clinicians: E. coli infection (2024), Hemolytic uremic syndrome: diagnosis and treatment. Actualización 14/05/2024; apartados de diagnóstico y tratamiento.",
+      "caseId": "STEC-CMCP-01",
+      "critical": true,
+      "level": "board",
+      "standard": "r3-specialist-v1",
+      "reasoning": "Distinguir fase de prevención renal de SUH establecido y adaptar soporte a oliguria y edema.",
+      "reviewStatus": "Revisión editorial y contraste de recomendación específica 2026-11-28; validación clínica independiente y psicométrica pendientes",
+      "curriculum": {
+        "framework": "CMCP guía aportada",
+        "section": 10,
+        "subtopic": "Insuficiencia renal aguda",
+        "page": 8
+      },
+      "difficultyEditorial": 4,
+      "sourceChecked": "2026-11-28"
     }
   ]
 });
