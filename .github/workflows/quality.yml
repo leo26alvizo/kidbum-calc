@@ -252,6 +252,9 @@ jobs:
       - name: Cardiopulmonary score regression tests
         if: ${{ !cancelled() }}
         run: node tests/cardioembolia-scores.cjs
+      - name: Gorelick pediatric dehydration — scoring, age gate and offline hashes
+        if: ${{ !cancelled() }}
+        run: node tests/gorelick.cjs
       - name: Dynamic calculator catalog counts
         if: ${{ !cancelled() }}
         run: node tests/catalog-counts.cjs

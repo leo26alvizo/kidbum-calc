@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#10243b" />
-  <meta name="kidbum-app-version" content="0.13.3" />
+  <meta name="kidbum-app-version" content="0.13.4" />
   <!-- Safari en iOS/iPadOS: launch from Home Screen as a standalone web app. -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2026,6 +2026,7 @@ const diabetesTools=[
    in sync with actual cards; the browser catalog test guards future omissions. */
 const integratedCalculators=[
  {id:'pas',category:'Pediatría'},
+ {id:'gorelick',category:'Pediatría'},
  {id:'gasometria',category:'Urgencias y Terapia Intensiva'}
 ];
 const countedCalculatorRegistry=[...defs,...externalCalculators,...diabetesTools,...integratedCalculators];
@@ -2097,7 +2098,8 @@ function renderHome(full){
  {id:'tep',title:'Triángulo de Evaluación Pediátrica',short:'Apariencia, respiración y perfusión · triángulo interactivo',image:'pediatria-portada.webp',icon:'△'},
  {id:'wood',title:'Wood-Downes-Ferrés · bronquiolitis',short:'Seis dominios táctiles · puntuación 0–14',image:'atlas-lungs.jpg',icon:'WD'},
  {id:'kramer',title:'Zonas de Kramer · ictericia neonatal',short:'Silueta neonatal de 5 zonas · sin bilirrubina inferida',image:'pediatria-portada.webp',icon:'K5'},
- {id:'pas',title:'PAS · Apendicitis pediátrica',short:'8 criterios Sí/No · 0–10 puntos · sin introducir cifras',image:'pas-apendicectomia-portada-v01046.webp',icon:'PAS'}
+ {id:'pas',title:'PAS · Apendicitis pediátrica',short:'8 criterios Sí/No · 0–10 puntos · sin introducir cifras',image:'pas-apendicectomia-portada-v01046.webp',icon:'PAS'},
+ {id:'gorelick',title:'Gorelick · Deshidratación pediátrica',short:'10 signos clínicos o 4 abreviados · evaluación de hidratación',image:'pediatria-portada.webp',icon:'G10'}
  ];
  const rapidCards=screen==='home'&&(category==='Todas'||category==='Pediatría')?rapidTools.filter(t=>!search.trim()||(''+t.title+' '+t.short+' Pediatría').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(search.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''))).map(t=>'<article class="calc-card'+(t.id==='pas'?' ped-pas-tile':'')+'" data-ped-rapid="'+t.id+'" role="button" tabindex="0" aria-label="Abrir '+enc(t.title)+'"><div class="atlas-card-media cardio-card-media"><img class="atlas-card-illustration" src="./assets/'+t.image+'" alt="" loading="lazy" decoding="async"><span class="atlas-card-index">'+t.icon+'</span></div><div><h3>'+enc(t.title)+'</h3><p>'+enc(t.short)+'</p></div><div class="calc-card-bottom"><span>Pediatría · Evaluación rápida</span><span class="card-arrow">→</span></div></article>').join(''):'';
  const algQuery=('algoritmos clinicos pediatria guardia bronquiolitis diarrea deshidratacion sepsis choque ictericia neonatal decisiones tratamiento farmacologia pharma medicamentos  anafilaxia convulsiones hipoglucemia cetoacidosis asma crup neumonia lactante febril paro reanimacion neonatal pals bradicardia taquicardia abcde meningitis infeccion urinaria invaginacion apendicitis oxigenoterapia sodio electrolitos lesion renal neutropenia febril');
@@ -2151,7 +2153,7 @@ function renderHome(full){
  document.querySelectorAll('[data-ortho-alg]').forEach(c=>{const open=()=>window.location.assign('./algoritmos-ortopedia.html');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-oph-alg]').forEach(c=>{const open=()=>window.location.assign('./algoritmos-oftalmologia.html');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-urg-alg]').forEach(c=>{const open=()=>window.location.assign('./algoritmos-urgencias.html');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
- document.querySelectorAll('[data-ped-rapid]').forEach(c=>{const open=()=>window.location.assign(c.dataset.pedRapid==='pas'?'./pediatria-pas.html':'./pediatria-evaluacion-rapida.html#'+c.dataset.pedRapid);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
+ document.querySelectorAll('[data-ped-rapid]').forEach(c=>{const open=()=>window.location.assign(c.dataset.pedRapid==='pas'?'./pediatria-pas.html':c.dataset.pedRapid==='gorelick'?'./pediatria-gorelick.html':'./pediatria-evaluacion-rapida.html#'+c.dataset.pedRapid);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-expansion]').forEach(c=>{const open=()=>window.location.assign('./expansion-20.html#'+c.dataset.expansion);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};});
  document.querySelectorAll('[data-gasometria-open]').forEach(c=>{const open=()=>{gasometriaOrigin='home';go('gasometria');};c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};});
  document.querySelectorAll('[data-diabetes]').forEach(c=>{const open=()=>go('diabetes',c.dataset.diabetes);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
@@ -2195,7 +2197,7 @@ function renderHome(full){
    ...liverTools.map(x=>({key:'url:./hepatologia-indices.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Hepatología',kind:'Calculadora'})),
    ...cardioTools.map(x=>({key:'url:./escalas-cardioembolia.html#'+x.id,id:x.id,title:x.name,short:x.description,category:'Urgencias y Terapia Intensiva',kind:'Calculadora'})),
    ...guardiaProTools.map(x=>({key:'url:./guardia-pro.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Urgencias y Terapia Intensiva',kind:'Calculadora'})),
-   ...rapidTools.map(x=>({key:x.id==='pas'?'url:./pediatria-pas.html':'url:./pediatria-evaluacion-rapida.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Pediatría',kind:'Calculadora'})),
+   ...rapidTools.map(x=>({key:x.id==='pas'?'url:./pediatria-pas.html':x.id==='gorelick'?'url:./pediatria-gorelick.html':'url:./pediatria-evaluacion-rapida.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Pediatría',kind:'Calculadora'})),
    ...diabetesTools.map(x=>({key:'app:diabetes:'+x.id,id:x.id,title:x.title,short:x.short,category:x.category,kind:'Calculadora'})),
    ...externalCalculators.map(x=>({key:'url:'+x.href,id:x.id,title:orthoTools.find(t=>t.id===x.id)?.title||x.id.replace(/-/g,' ').toUpperCase(),category:x.category,kind:'Calculadora'})),
    {key:'app:gasometria',id:'gasometria',title:'Gasometría integrada',category:'Urgencias y Terapia Intensiva',kind:'Calculadora'},
