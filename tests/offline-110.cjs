@@ -94,7 +94,9 @@ assert.ok(sw.includes('ignoreSearch:true'),'Versioned images require query-indep
 assert.ok(!sw.includes('cache.addAll(ASSETS)'),'Install should exclude duplicate clinical source files');
 assert.ok(handlers.install&&handlers.fetch,'SW must register offline handlers');
 async function navigate(path){
- const evt={request:{url:normalize(path),method:'GET',mode:'navigate'},
+ // Browser requests never transmit URL fragments to a service worker.
+ const requestURL=new URL(normalize(path));requestURL.hash='';
+ const evt={request:{url:requestURL.href,method:'GET',mode:'navigate'},
   result:null,waits:[],respondWith(p){this.result=Promise.resolve(p);},
   waitUntil(p){this.waits.push(p);}};
  handlers.fetch(evt);
