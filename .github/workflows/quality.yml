@@ -255,6 +255,9 @@ jobs:
       - name: Gorelick pediatric dehydration — scoring, age gate and offline hashes
         if: ${{ !cancelled() }}
         run: node tests/gorelick.cjs
+      - name: Pediatric Essential — scoring, safety gates and offline integrity
+        if: ${{ !cancelled() }}
+        run: node tests/pediatria-essential.cjs
       - name: Dynamic calculator catalog counts
         if: ${{ !cancelled() }}
         run: node tests/catalog-counts.cjs
