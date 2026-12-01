@@ -84,8 +84,8 @@ const sourceSize=packed.reduce((n,p)=>n+fs.statSync(p).size,0);
 const otoSize=packed.filter(p=>/\/enarm-clinical\/oto-\d+\.jpg$/.test(p)).reduce((n,p)=>n+fs.statSync(p).size,0);
 const eyeSize=fs.statSync('assets/oftalmologia-portada-original.webp').size;
 assert.ok(eyeSize<256*1024,'Original ophthalmology cover size');
-// Pediatric Essential adds 20,946 bytes of clinical tools. Allow 32 KiB above the previous subtotal cap; retain the hard 26 MiB total limit.
-assert.ok(sourceSize-otoSize-eyeSize<24*1024*1024+32*1024,'Non-otoscopy/non-cover pack exceeds 24 MiB + 32 KiB');
+// Compact numeric tables: allow 64 KiB above prior subtotal, retain hard 26 MiB total.
+assert.ok(sourceSize-otoSize-eyeSize<24*1024*1024+64*1024,'Non-otoscopy/non-cover pack exceeds 24 MiB + 64 KiB');
 assert.ok(otoSize<2*1024*1024,'Otoscopic educational images exceed 2 MiB');
 assert.ok(sourceSize<26*1024*1024,'Expanded offline pack exceeds 26 MiB');
 assert.ok(sourceSize>8*1024*1024,'HD anatomical image was not bundled');
@@ -113,7 +113,7 @@ async function navigate(path){
  for(const p of mustHave)await navigate('./'+p);
  for(const p of pages)await navigate('./'+p);
  for(const match of external)await navigate(match[2].split('#')[0]);
- for(const id of ['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped'])await navigate('./pediatria-essential.html#'+id);
+ for(const id of ['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'])await navigate('./pediatria-essential.html#'+id);
  await navigate('./');
  await navigate('./index.html?from=pwa-shortcut');
  await navigate('./assets/wallace-adultos-original-HD.png?v=hd-original-20261021');
