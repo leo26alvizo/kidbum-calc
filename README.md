@@ -1,3 +1,13 @@
+# Actualización v0.14.0 · Pediatric Essential
+
+Diez calculadoras individuales: Phoenix, FLACC, TWIST, Kocher–Caird, Schwartz/CKiD U25, Glasgow pediátrico, bilirrubina neonatal AAP 2022, presión arterial AAP 2017, pARC y STRONGkids. Catálogo: 202 herramientas, 46 pediátricas. Datos locales, control de campos faltantes, alertas, ejemplos ficticios, bibliografía, modo oscuro y actualización offline atómica. Sin cambios funcionales a Pediatría BOARD ni módulos PRO nuevos.
+
+Bilirrubina: horas completas 1–336, gestación ≥35 semanas; valores tabulados, sin interpolación. Presión arterial: columnas de talla publicadas, no percentil continuo. pARC: modelo original de urgencias, ANC obligatorio, sin imputación ni decisión automática. STRONGkids: resumen propio de dominios, no formulario oficial. Validación clínica independiente pendiente; apoyo educativo y clínico, no dispositivo certificado. Referencias y límites en cada calculadora.
+
+# Actualización v0.13.4 · Gorelick
+
+Calculadora individual de deshidratación pediátrica: variantes de 10 y 4 signos, edad aplicable, datos incompletos no inferidos como negativos, bibliografía y pruebas exhaustivas. 192 calculadoras totales y 36 pediátricas.
+
 # Actualización v0.11.9 · Portada clínica y académica
 
 Nueva portada principal aprobada, con la fachada de la Escuela Militar de Medicina, crédito del creador y alcance clínico y académico. Proyecto independiente, sin afirmación de aval institucional. No se modifican las demás herramientas ni el historial.
