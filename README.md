@@ -1,3 +1,7 @@
+# Actualización v0.14.1 · Medicina Legal y Forense
+
+Nueva tarjeta de especialidad debajo de Cardiología, mismas dimensiones compartidas. Diez herramientas: TEN-4-FACESp y conversión de etanol (dos nuevas calculadoras/tamizajes; 204 en total), y ocho asistentes documentales: traumograma esquemático, descriptor, borradores de lesiones y defunción, auditoría NOM-004, consentimiento, violencia NOM-046, cadena de custodia. No son formatos oficiales ni dictámenes. No se calculan responsabilidad, antigüedad de lesiones, intervalo post mortem o días de sanación. Referencias oficiales mexicanas y fuentes primarias en cada herramienta; validación clínica/jurídica independiente pendiente. Cálculo local y caché verificada, sin persistencia de datos clínicos.
+
 # Actualización v0.14.0 · Pediatric Essential
 
 Diez calculadoras individuales: Phoenix, FLACC, TWIST, Kocher–Caird, Schwartz/CKiD U25, Glasgow pediátrico, bilirrubina neonatal AAP 2022, presión arterial AAP 2017, pARC y STRONGkids. Catálogo: 202 herramientas, 46 pediátricas. Datos locales, control de campos faltantes, alertas, ejemplos ficticios, bibliografía, modo oscuro y actualización offline atómica. Sin cambios funcionales a Pediatría BOARD ni módulos PRO nuevos.
