@@ -1,2 +1,2 @@
 /* Marker fetched as plain text; never executed or cached by the SW. */
-window.KidBumPublicRelease = '0.14.0';
+window.KidBumPublicRelease = '0.14.1';
