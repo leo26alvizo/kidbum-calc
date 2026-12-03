@@ -22,6 +22,7 @@ const anatomy=Object.freeze({
  timistemi:'Infarto agudo de miocardio con elevación ST',
  chadsvasc:'Fibrilación auricular y riesgo tromboembólico',
  hasbled:'Riesgo hemorrágico en anticoagulación',
+ cincinnati:'Exploración neurológica para detección de EVC',
  nihss:'Exploración neurológica de accidente cerebrovascular',
  hunthess:'Clínica de hemorragia subaracnoidea',
  fisher:'Tomografía de hemorragia subaracnoidea',
@@ -282,7 +283,7 @@ function svg(id){
 const cache=new Map();
 function src(id){if(!cache.has(id))cache.set(id,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id)));return cache.get(id)}
 function img(id,cls='atlas-img',alt='Ilustración médica editorial',eager=false){
- const alias={winter:'anion',deltaratio:'anion',fena:'egfr',feurea:'egfr',qtc:'map',gbs:'childpugh',rcri:'map',abcd2:'gcs',alteplaseais:'gcs',nihss:'gcs',hunthess:'gcs',fisher:'gcs',asiaais:'gcs',ascvdpce:'map',timinstemi:'map',timistemi:'map',chadsvasc:'map',hasbled:'map',pafi:'news2',rox:'news2',rass:'news2',sofa2:'news2',camicu:'gcs'};
+ const alias={winter:'anion',deltaratio:'anion',fena:'egfr',feurea:'egfr',qtc:'map',gbs:'childpugh',rcri:'map',abcd2:'gcs',alteplaseais:'gcs',cincinnati:'gcs',nihss:'gcs',hunthess:'gcs',fisher:'gcs',asiaais:'gcs',ascvdpce:'map',timinstemi:'map',timistemi:'map',chadsvasc:'map',hasbled:'map',pafi:'news2',rox:'news2',rass:'news2',sofa2:'news2',camicu:'gcs'};
  const safe=ids.includes(id)?id:(alias[id]||'qsofa');
  // Hero image is a separately composed atlas illustration. Each individual calculator has its own raster plate.
  const path=safe.startsWith('ped')?'./assets/pediatric/'+safe+'.webp':(eager&&safe==='qsofa'?'./assets/portada-atlas-usuario.webp':'./assets/atlas-'+safe+'.jpg');

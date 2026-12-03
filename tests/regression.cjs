@@ -86,14 +86,14 @@ vm.runInNewContext(scripts[0],ctx,{timeout:2000});
 /* These historical preservation tests predate two new APACHE II calculators.
    Check the original 68 separately AND verify both new IDs exist. */
 const clinicalIds=ctx.KidBumEngine.list;
-assert.equal(clinicalIds.length,100,'Total actual: 77 existing tools plus seven new scores and clinical references');
+assert.equal(clinicalIds.length,101,'Total actual: 77 existing tools plus seven new scores and clinical references');
 assert.ok(clinicalIds.includes('apache2')&&clinicalIds.includes('apache2quick'),'Both APACHE modes present');
 const newElectrolyteIds=['nadeficit','freewater','correctedca','osmgap','potassiumreview','bicarbdef'];
 for(const id of newElectrolyteIds)assert.ok(clinicalIds.includes(id),'New electrolyte engine must be present: '+id);
 assert.ok(clinicalIds.includes('urineoutputadult'),'Adult urine output must be available in renal section');
 const newClinicalImageIds=['sofa1','psiport','parklandburn','aldrete','apgar','devineibw','pedmathdose'];
 for(const id of newClinicalImageIds)assert.ok(clinicalIds.includes(id),'New reference present: '+id);
-const legacyCalculatorCount=clinicalIds.filter(id=>!id.startsWith('oph')&&!['centor','apache2','apache2quick','urineoutputadult',...newElectrolyteIds,...newClinicalImageIds].includes(id)).length;
+const legacyCalculatorCount=clinicalIds.filter(id=>!id.startsWith('oph')&&!['centor','apache2','apache2quick','urineoutputadult','cincinnati',...newElectrolyteIds,...newClinicalImageIds].includes(id)).length;
 assert.equal(legacyCalculatorCount,68,'Original 68 calculator IDs preserved');
 
 const calc=(id,params)=>ctx.KidBumEngine.calculate(id,params);
@@ -805,3 +805,22 @@ assert.ok(html.includes('src="./assets/kidbum-portada-emm.png"'));
 // Obsidian Lion: exact selected geometry, opaque raster icons, and correct install sizes.
 for(const size of [192,512]){const png=require('node:fs').readFileSync('obsidian-lion-'+size+'.png');assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);assert.equal(png[25],3);}
 assert.ok(require('node:fs').readFileSync('assets/obsidian-lion.svg','utf8').includes('90,22 58,31 34,55 25,92'));
+
+// Cincinnati CPSS: all complete scores, early-positive partial, no false negative.
+{
+ for(const face of ['0','1'])for(const arm of ['0','1'])for(const speech of ['0','1']){
+  const r=calc('cincinnati',{face,arm,speech}),expected=Number(face)+Number(arm)+Number(speech);
+  assert.equal(r.value,expected);assert.match(r.interpretation,expected?/positivo/:/negativo/);
+ }
+ for(const key of ['face','arm','speech']){
+  const r=calc('cincinnati',{[key]:'1'});assert.equal(r.value,null);assert.match(r.interpretation,/positivo/);
+  assert.match(calc('cincinnati',{[key]:'0'}).interpretation,/incompleta/);
+ }
+ assert.equal(calc('cincinnati',{face:'0',arm:'0',speech:'ne'}).value,null);
+ assert.match(calc('cincinnati',{face:'1',arm:'ne',speech:'0'}).interpretation,/positivo/);
+ assert.equal(calc('cincinnati',{}).value,null);
+ for(const invalid of ['2','-1','false',true,1,NaN])assert.ok(calc('cincinnati',{face:invalid,arm:'0',speech:'0'}).error);
+ assert.ok(html.includes("ids:['cincinnati','gcs','nihss','abcd2']"));
+ assert.match(html,/id:'cincinnati',title:[^\n]+category:'Urgencias y Terapia Intensiva'/);
+ console.log('PASS Cincinnati: all binary combinations, partial alerts, missing and invalid data');
+}
