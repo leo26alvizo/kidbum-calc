@@ -13,10 +13,10 @@ simple({id:'abcde-adulto',icon:'🆘',cat:'Reanimación',title:'ABCDE del pacien
 custom({
  id:'paro-adulto',icon:'🫀',category:'Reanimación',title:'Paro cardiorrespiratorio · ACLS 2025',
  subtitle:'RCP de calidad, ritmo desfibrilable/no desfibrilable y causas reversibles',
- scope:adult+' No aplicar ALS adulto a recién nacidos o menores.',urgency:'crítica',time:'2 decisiones',sources:[S.AHA,S.AHA_ALG],start:'danger',
+ scope:adult+' No aplicar ALS adulto a recién nacidos o menores.',urgency:'crítica',time:'2 decisiones',sources:[S.AHA,S.AHA_ALG,{label:'AHA · Paro adulto circular',year:'2025',url:"https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-Circular-250620.pdf"}],start:'danger',
  nodes:{
   danger:{question:'¿Está inconsciente, sin respiración normal y sin pulso confirmable en ≤10 segundos?',hint:'Si no se confirma pulso con certeza rápidamente, iniciar RCP de alta calidad, pedir ayuda y desfibrilador. No usar el cuestionario para retrasar compresiones.',
-   choices:[{label:'🚨 Sin pulso o no confirmable',next:'rhythm',tone:'danger'},{label:'Hay pulso y respiración efectiva',next:'haspulse'},{label:'No puedo valorar pulso con certeza',next:'rhythm',tone:'danger'}]},
+   choices:[{label:'🚨 Sin pulso o no confirmable',next:'rhythm',tone:'danger'},{label:'Pulso definido (valorar respiración)',next:'haspulse'},{label:'No puedo valorar pulso con certeza',next:'rhythm',tone:'danger'}]},
   rhythm:{question:'Con RCP ya iniciada: ¿el monitor muestra FV/TV sin pulso o asistolia/AESP?',hint:'Desfibrilar FV/TV sin pulso tan pronto sea posible. NO desfibrilar asistolia/AESP; continuar RCP e identificar causas reversibles.',
    choices:[{label:'🚨 FV/TV sin pulso · desfibrilable',next:'vf',tone:'danger'},{label:'🚨 Asistolia/AESP · no desfibrilable',next:'pea',tone:'danger'},{label:'Ritmo aún desconocido',next:'norhythm',tone:'danger'}]},
   haspulse:{question:'¿Hay compromiso hemodinámico, respiratorio o neurológico pese a tener pulso?',hint:'Puede requerir ventilación, tratamiento de arritmia o soporte hemodinámico; no iniciar algoritmo de fármacos del paro con pulso conservado.',
@@ -24,27 +24,148 @@ custom({
  },
  outcomes:{
   vf:outcome('danger','🚨 FV/TV sin pulso: desfibrilación + RCP','Desfibrilación inmediata según dispositivo/algoritmo ACLS, compresiones de alta calidad y ciclos de reevaluación.',[
-   'Activar equipo de paro, desfibrilar ritmo indicado, reanudar RCP y asegurar oxigenación/monitorización.',
-   'Adrenalina y antiarrítmico únicamente según secuencia oficial y reanimador capacitado; corregir H/T reversibles.']),
+   'Activar equipo de paro; FV/TV sin pulso: descarga no sincronizada, energía bifásica según fabricante (si desconocida, máxima disponible); monofásica 360 J. Reanudar RCP inmediatamente 2 min y obtener acceso IV preferente o IO si IV no viable.',
+   'Si persiste FV/TV sin pulso, nueva descarga y RCP; adrenalina IV/IO 1 mg cada 3–5 min después de intentos iniciales de desfibrilación fallidos (habitualmente tras segunda descarga).',
+   'Si persiste ritmo desfibrilable tras tercera descarga, RCP y amiodarona 300 mg IV/IO, segunda dosis 150 mg, O lidocaína IV/IO según referencia; no combinarlas por defecto. Corregir H/T, comprobar ritmo cada 2 min. Dosis de referencia adulta, verificar protocolo y presentación.',
+   'Si ritmo no desfibrilable, seguir AESP/asistolia. Si ROSC confirmado, cambiar a cuidados post-paro. No detener compresiones por la aplicación.']),
   pea:outcome('danger','🚨 Asistolia/AESP: NO desfibrilar','La asistolia/AESP requiere RCP continua y búsqueda de causas reversibles, no descargas.',[
    'Iniciar/continuar RCP efectiva, ventilación y acceso vascular sin retrasar compresiones.',
-   'Administrar adrenalina según ACLS y buscar hipoxia, hipovolemia, potasio, trombosis, tóxicos, taponamiento y otras H/T.']),
+   'Adrenalina IV/IO 1 mg lo antes posible y repetir cada 3–5 min según ACLS; no esperar una descarga. Buscar H/T reversibles. No administrar antiarrítmicos de rutina en AESP/asistolia.',
+   'Reevaluar ritmo tras ciclos de 2 min: si FV/TV sin pulso, pasar a desfibrilación; si ROSC, cuidados post-paro. No interrumpir RCP para completar esta herramienta.']),
   norhythm:outcome('danger','🚨 RCP mientras se obtiene ritmo','El ritmo desconocido nunca justifica suspender compresiones ni ventilación.',[
    'Mantener RCP y obtener monitor/desfibrilador cuanto antes.', 'Una vez interpretado el trazado por equipo entrenado, seguir algoritmo desfibrilable/no desfibrilable.']),
   poor:outcome('danger','🚨 Con pulso e inestable: ABCDE y arritmia','Existe compromiso potencialmente mortal aunque no haya paro confirmado.',[
    'Abordar ventilación, oxigenación, perfusión, monitor y ECG.', 'Considerar ruta de bradicardia, taquiarritmia, choque y apoyo avanzado según mecanismo.']),
   evaluate:outcome('warning','Pulso presente: investigar evento y monitorizar','No se confirma paro en este momento; es necesaria evaluación clínica y vigilancia.',[
-   'Obtener signos vitales, ECG y antecedentes con revaloración.', 'Si desaparece pulso o respiración normal, iniciar RCP inmediata.']),
+   'Obtener signos vitales, ECG y antecedentes con revaloración.', 'Si hay pulso pero apnea/respiración ineficaz, apoyar ventilación (1 ventilación cada 6 s) y revisar pulso cada 2 min; si pierde pulso, iniciar RCP inmediata.']),
   assess:outcome('warning','Sin datos suficientes: evaluación inmediata','No es seguro concluir estabilidad ni descartar una causa vital.',[
    'Evaluar pulso, perfusión y respiración por personal capacitado.', 'Actuar según soporte vital si pierde pulso o la valoración no puede completarse.'])
  }});
-simple({id:'bradicardia-adulto',icon:'💓',cat:'Reanimación',title:'Bradicardia con pulso · ACLS',sub:'Distinguir bradicardia sintomática, hipoxia y bloqueo',priority:'crítica',sources:['AHA','AHA_ALG'],
- red:'bradicardia con hipotensión, choque, dolor isquémico, insuficiencia cardiaca aguda o conciencia alterada',
- redHint:'Antes del fármaco: oxigenar si indicado, monitor ECG, presión y acceso; identificar bloqueo AV, isquemia, hipoxia y electrolitos.',
- critTitle:'🚨 Bradicardia inestable',crit:'Tratar compromiso perfusional y preparar medidas de rescate, incluido marcapaso transcutáneo si procede.',critA:'ABCDE, monitorización, ECG y tratamiento de causas reversibles; solicitar equipo con capacidad de estimulación.',critB:'Atropina cuando corresponde; si falla o se anticipa bloqueo de alto grado, estimulación y apoyo farmacológico bajo ACLS.',
- yellow:'bradicardia sintomática persistente o bloqueo significativo aunque todavía mantenga presión',yellowHint:'La frecuencia aislada no define necesidad de atropina; considerar síntomas, perfusión y tipo de conducción.',
- yes:'ECG y diagnóstico etiológico urgentemente; preparar estimulación si progresión o bloqueo avanzado.',yesA:'Correlacionar ritmo con perfusión y consultar cardiología/reanimación.',yesB:'Revisar fármacos depresores, potasio, hipoxia, isquemia y causas reversibles.',
- normal:'Una bradicardia asintomática puede ser fisiológica, pero ECG y contexto son esenciales.',normalA:'Confirmar signos vitales, ECG, síntomas y medicación.',normalB:'Vigilar y escalar si síncope, dolor, disnea o deterioro.'});
+custom({
+ "id": "bradicardia-adulto",
+ "icon": "💓",
+ "category": "Reanimación",
+ "title": "Bradicardia con pulso · ACLS 2025",
+ "subtitle": "Compromiso, atropina, estimulación y soporte de rescate",
+ "scope": "Adultos ≥18 años; personal capacitado en reanimación. No extrapolar a pediatría, embarazo, intoxicaciones o circunstancias especiales sin protocolo específico. Referencias generales, no órdenes ni control de equipos.",
+ "urgency": "crítica",
+ "time": "2 decisiones",
+ "sources": [
+  {
+   "label": "AHA · Bradicardia con pulso",
+   "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf",
+   "year": "2025"
+  },
+  {
+   "label": "AHA · ALS adulto",
+   "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support",
+   "year": "2025"
+  }
+ ],
+ "start": "danger",
+ "nodes": {
+  "danger": {
+   "question": "Con pulso presente: ¿la bradicardia causa compromiso cardiopulmonar?",
+   "hint": "FC habitualmente menor de 50/min; valorar hipotensión, alteración aguda de conciencia, choque, isquemia o insuficiencia cardíaca aguda. Si no hay pulso definido y el cuadro es compatible con paro, iniciar RCP y ruta de paro.",
+   "choices": [
+    {
+     "label": "Sí · compromiso presente",
+     "next": "support",
+     "tone": "danger"
+    },
+    {
+     "label": "No hay compromiso",
+     "next": "screen"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "support": {
+   "question": "Tras soporte inmediato, ¿persiste la bradicardia con compromiso cardiopulmonar?",
+   "hint": "Activa reanimación, permeabiliza vía aérea, administra oxígeno y apoya ventilación si precisa; monitor ECG, pulso, TA, SpO₂ y acceso IV. ECG 12 derivaciones si no demora. Si alto grado de bloqueo o deterioro, no retrasar estimulación.",
+   "choices": [
+    {
+     "label": "Sí · persiste compromiso",
+     "next": "critical",
+     "tone": "danger"
+    },
+    {
+     "label": "No · mejoría con soporte",
+     "next": "evaluate"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "screen": {
+   "question": "Sin compromiso inmediato: ¿hay síntomas persistentes o bloqueo significativo?",
+   "hint": "Correlacionar ECG con síntomas, fármacos y causas reversibles: hipoxia, isquemia, hiperpotasemia, tóxicos. No tratar frecuencia aislada.",
+   "choices": [
+    {
+     "label": "Sí · síntomas o bloqueo",
+     "next": "urgent",
+     "tone": "warning"
+    },
+    {
+     "label": "No · evaluación y vigilancia",
+     "next": "evaluate"
+    },
+    {
+     "label": "Datos insuficientes",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  }
+ },
+ "outcomes": {
+  "critical": {
+   "tone": "danger",
+   "title": "Bradicardia persistente con compromiso",
+   "summary": "Requiere tratamiento inmediato por equipo avanzado; valorar etiología y preparar estimulación sin demoras.",
+   "actions": [
+    "Atropina IV de referencia 1 mg, repetible cada 3–5 min, total máximo 3 mg, si indicada. No esperar dosis máximas para estimulación en deterioro o bloqueo avanzado.",
+    "Si ineficaz: marcapaso transcutáneo y/o infusión titulada de adrenalina (2–10 µg/min) o dopamina (5–20 µg/kg/min). Dosis de referencia adulta, no cálculo ni orden; comprobar concentración, bomba y monitor.",
+    "Verificar captura eléctrica y mecánica (pulso/perfusión), analgesia/sedación si factible sin retrasar; consulta experta y considerar estimulación transvenosa.",
+    "Si pierde pulso, abandonar rama de bradicardia y comenzar RCP según ACLS."
+   ]
+  },
+  "urgent": {
+   "tone": "warning",
+   "title": "Síntomas o bloqueo sin compromiso actual",
+   "summary": "Valorar causa y riesgo de progresión; la frecuencia aislada no indica fármacos ni estimulación.",
+   "actions": [
+    "ECG 12 derivaciones, monitorización y revisión etiológica; consultar cardiología si bloqueo avanzado o síntomas.",
+    "Preparar escalamiento si deteriora; no administrar atropina automáticamente."
+   ]
+  },
+  "evaluate": {
+   "tone": "warning",
+   "title": "Sin compromiso actual · tratar causa",
+   "summary": "La mejoría o ausencia de inestabilidad no excluye bloqueo ni recurrencia.",
+   "actions": [
+    "Identificar y corregir causas, revisar fármacos, ECG y signos vitales.",
+    "Vigilar perfusión y repetir valoración; si reaparece compromiso, regresar a soporte y tratamiento urgente."
+   ]
+  },
+  "assess": {
+   "tone": "warning",
+   "title": "Información insuficiente · valoración inmediata",
+   "summary": "No seleccionar medicamentos o estimulación por frecuencia aislada ni asumir estabilidad.",
+   "actions": [
+    "Completar ABC, pulso, ECG, TA y perfusión con equipo capacitado.",
+    "Si pierde pulso o no es confirmable en cuadro compatible, iniciar RCP; si compromiso persiste, activar soporte avanzado."
+   ]
+  }
+ }
+});
 // Adaptación editorial original de ACLS 2025.
 custom({
  "id": "taquiarritmia-adulto",
@@ -283,14 +404,114 @@ custom({
   }
  }
 });
-simple({id:'post-paro',icon:'🫁',cat:'Reanimación',title:'Cuidados post-paro · ROSC',sub:'Oxigenación, perfusión, temperatura y pronóstico diferido',priority:'crítica',sources:['POST','AHA'],
- red:'tras retorno de circulación, hipoxia, hipotensión persistente, arritmia grave o shock refractario',
- redHint:'El regreso del pulso no significa estabilidad. Evitar hipoxemia e hiperoxemia extremas, vigilar ventilación, ECG y glucosa.',
- critTitle:'🚨 Inestabilidad post-ROSC: soporte avanzado',crit:'Priorizar tratamiento de causa reversible y evitar lesión cerebral secundaria.',critA:'Asegurar ventilación y oxigenación tituladas, presión/perfusión, ECG de 12 derivaciones y apoyo UCI.',critB:'Considerar coronariografía cuando esté indicada; manejo protocolizado de temperatura y búsqueda de convulsiones.',
- yellow:'coma persistente, necesidad de ventilación, encefalopatía o disfunción orgánica post-ROSC',
- yellowHint:'Pronóstico neurológico prematuro es inseguro; sedación y temperatura confunden. Aplicar neuropronóstico multimodal y diferido.',
- yes:'UCI con estrategia post-paro, prevención de fiebre y monitorización neurológica.',yesA:'Evaluar causas cardiacas y no cardiacas; optimizar perfusión y gasometría.',yesB:'Prevenir fiebre, detectar convulsiones y evitar decisiones pronósticas antes del tiempo recomendado.',
- normal:'Paciente despierto post-ROSC requiere estudio etiológico, evaluación cardíaca/neurológica y vigilancia intensiva.',normalA:'Planificar valoración cardiológica y causas precipitantes.',normalB:'Monitorizar recurrencia de arritmia y deterioro.'});
+custom({
+ "id": "post-paro",
+ "icon": "🫁",
+ "category": "Reanimación",
+ "title": "Cuidados post-paro · ROSC 2025",
+ "subtitle": "Metas fisiológicas, etiología, temperatura y neuropronóstico",
+ "scope": "Adultos ≥18 años; personal capacitado en reanimación. No extrapolar a pediatría, embarazo, intoxicaciones o circunstancias especiales sin protocolo específico. Referencias generales, no órdenes ni control de equipos. Solo tras retorno confirmado de circulación espontánea; si pierde pulso, volver a paro.",
+ "urgency": "crítica",
+ "time": "2 decisiones",
+ "sources": [
+  {
+   "label": "AHA · Algoritmo post-paro",
+   "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-PCAC-250527.pdf",
+   "year": "2025"
+  },
+  {
+   "label": "AHA · Post-Cardiac Arrest Care",
+   "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care",
+   "year": "2025"
+  }
+ ],
+ "start": "danger",
+ "nodes": {
+  "danger": {
+   "question": "Tras ROSC confirmado: ¿hay hipoxia, hipotensión, arritmia grave o hipoperfusión persistente?",
+   "hint": "No esperar esta respuesta para tratar ABC. Verificar pulso, vía aérea, capnografía, oxigenación, ventilación y perfusión. Si vuelve a perder pulso, iniciar RCP, no seguir ruta post-ROSC.",
+   "choices": [
+    {
+     "label": "Sí · inestabilidad post-ROSC",
+     "next": "critical",
+     "tone": "danger"
+    },
+    {
+     "label": "No · estabilización en curso",
+     "next": "screen"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "screen": {
+   "question": "Con soporte en curso: ¿sigue órdenes fuera de sedación y bloqueo neuromuscular?",
+   "hint": "Valorar cuando sea posible sin confusores. Si no sigue órdenes o no es evaluable, iniciar estrategia de control térmico y evaluación neurológica; no usar respuesta aislada para pronóstico.",
+   "choices": [
+    {
+     "label": "No o no valorable",
+     "next": "urgent",
+     "tone": "warning"
+    },
+    {
+     "label": "Sí · responde a órdenes",
+     "next": "evaluate"
+    },
+    {
+     "label": "Información insuficiente",
+     "next": "urgent",
+     "tone": "warning"
+    }
+   ]
+  }
+ },
+ "outcomes": {
+  "critical": {
+   "tone": "danger",
+   "title": "Inestabilidad post-ROSC · soporte avanzado",
+   "summary": "Resucitación continúa tras recuperar pulso: corregir hipoxemia, ventilación y perfusión simultáneamente, con búsqueda etiológica.",
+   "actions": [
+    "Asegurar vía aérea, confirmar tubo con capnografía si procede; FiO₂ 100% hasta medición fiable, luego SpO₂ 90–98% (PaO₂ 60–105 mmHg); PaCO₂ 35–45 mmHg salvo acidemia grave; PAM ≥65 mmHg. ECG de 12 derivaciones y diagnóstico causal.",
+    "Fluidos y/o vasopresor titulado según fenotipo; AHA no privilegia un vasopresor universal. Considerar intervención coronaria urgente si elevación ST persistente, choque cardiogénico, arritmias ventriculares refractarias/recurrentes o isquemia grave.",
+    "Si no sigue órdenes o no puede valorarse sin sedación/bloqueo: control protocolizado de temperatura 32–37.5 °C, iniciar cuanto antes y mantener al menos 36 h en quienes no responden; EEG y evaluación de crisis. Neuropronóstico multimodal diferido, al menos 72 h tras normotermia y retirada de sedación/confusores.",
+    "Tras estabilizar, repetir valoración; si pierde pulso, RCP inmediata."
+   ]
+  },
+  "urgent": {
+   "tone": "warning",
+   "title": "No sigue órdenes o no valorable · cuidados intensivos",
+   "summary": "Necesita cuidados críticos y evaluación neurológica protocolizada; no establecer pronóstico precoz.",
+   "actions": [
+    "Asegurar vía aérea, confirmar tubo con capnografía si procede; FiO₂ 100% hasta medición fiable, luego SpO₂ 90–98% (PaO₂ 60–105 mmHg); PaCO₂ 35–45 mmHg salvo acidemia grave; PAM ≥65 mmHg. ECG de 12 derivaciones y diagnóstico causal.",
+    "Si no sigue órdenes o no puede valorarse sin sedación/bloqueo: control protocolizado de temperatura 32–37.5 °C, iniciar cuanto antes y mantener al menos 36 h en quienes no responden; EEG y evaluación de crisis. Neuropronóstico multimodal diferido, al menos 72 h tras normotermia y retirada de sedación/confusores.",
+    "Evitar glucemia menor de 70 o mayor de 180 mg/dL; valorar indicación de coronariografía y tratar causa/complicaciones."
+   ]
+  },
+  "evaluate": {
+   "tone": "warning",
+   "title": "Sigue órdenes · cuidados críticos y causa",
+   "summary": "La recuperación de conciencia no autoriza alta ni elimina riesgo de nuevo paro.",
+   "actions": [
+    "Asegurar vía aérea, confirmar tubo con capnografía si procede; FiO₂ 100% hasta medición fiable, luego SpO₂ 90–98% (PaO₂ 60–105 mmHg); PaCO₂ 35–45 mmHg salvo acidemia grave; PAM ≥65 mmHg. ECG de 12 derivaciones y diagnóstico causal.",
+    "Tratar etiología, valorar intervención coronaria según criterios, controlar glucemia (evitar <70 y >180 mg/dL), vigilar recurrencia y complicaciones.",
+    "Reevaluar estado neurológico y perfusión; plan de rehabilitación y seguimiento individualizado."
+   ]
+  },
+  "assess": {
+   "tone": "warning",
+   "title": "Datos insuficientes · estabilizar y reevaluar",
+   "summary": "No omitir soporte ni considerar pronóstico sin confirmar situación fisiológica y neurológica.",
+   "actions": [
+    "Asegurar vía aérea, confirmar tubo con capnografía si procede; FiO₂ 100% hasta medición fiable, luego SpO₂ 90–98% (PaO₂ 60–105 mmHg); PaCO₂ 35–45 mmHg salvo acidemia grave; PAM ≥65 mmHg. ECG de 12 derivaciones y diagnóstico causal.",
+    "Si no sigue órdenes o no puede valorarse sin sedación/bloqueo: control protocolizado de temperatura 32–37.5 °C, iniciar cuanto antes y mantener al menos 36 h en quienes no responden; EEG y evaluación de crisis. Neuropronóstico multimodal diferido, al menos 72 h tras normotermia y retirada de sedación/confusores.",
+    "Si pierde pulso, iniciar RCP; consulta equipo de cuidados críticos."
+   ]
+  }
+ }
+});
 simple({id:'choque-indiferenciado',icon:'🩸',cat:'Reanimación',title:'Choque indiferenciado',sub:'Séptico, cardiogénico, hipovolémico u obstructivo',priority:'crítica',sources:['SSC','AHA'],
  red:'hipoperfusión, piel moteada, oliguria, conciencia alterada, lactato alto o hipotensión con deterioro',
  redHint:'El choque no exige hipotensión; integrar perfusión, ecografía a pie de cama, ECG, Hb/lactato y antecedentes. No dar cargas indiscriminadas en edema pulmonar/taponamiento.',

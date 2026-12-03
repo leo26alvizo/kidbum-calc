@@ -1,3 +1,7 @@
+# Actualización v0.14.3 · ACLS Essential
+
+Se amplían las rutas de paro adulto, bradicardia con pulso y cuidados post-ROSC; las cuatro rutas ACLS (incluida taquiarritmia v0.14.2) tienen referencias visuales y decisiones interactivas. Dosis adultas de referencia no personalizadas, energías según equipo, metas post-ROSC, fuentes AHA 2025 y acceso por buscador. Sin duplicar algoritmos ni modificar contadores: 40 rutas Urgencias, 204 calculadoras. No incorpora temporizador operativo ni emite órdenes; validación clínica independiente pendiente. Diagramas editoriales propios, no gráficos oficiales reproducidos.
+
 # Actualización v0.14.2 · Taquiarritmia y cardioversión eléctrica ACLS 2025
 
 Se amplía la ruta existente de adultos en Urgencias/UCI (40 rutas, sin duplicados). Diagrama maestro original, decisiones pulso/TV polimórfica/inestabilidad/QRS, cinco referencias de energía inicial, alertas de sincronización y reevaluación. Acceso por buscador y ruta directa. Referencias AHA 2025 y enlaces de consulta condicionados, sin dosificación automática ni interpretación ECG. Se conserva el catálogo de 204 calculadoras y 17 especialidades. Validación clínica independiente pendiente.

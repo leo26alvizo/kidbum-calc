@@ -94,6 +94,8 @@ const route=(...seq)=>seq.reduce((node,i)=>engine.transition(tach.id,node,i),tac
 assert.equal(route(0),'arrest');assert.equal(route(1,0),'poly');assert.equal(route(1,1,0),'critical');assert.equal(route(1,1,1,0),'urgent');assert.equal(route(1,1,1,1),'narrowirregular');assert.equal(route(1,1,1,2,0),'wideregular');assert.equal(route(1,1,1,2,1),'wideirregular');assert.equal(route(1,1,1,2,2),'poly');assert.equal(route(1,1,2),'evaluate');assert.equal(route(2),'assess');
 for(const k of ['arrest','poly','critical','narrowirregular','wideirregular','evaluate','assess'])assert.equal(bridge.get(tach.id,k).drugs.length,0,k+' must not auto-link meds');
 assert.match(tach.outcomes.poly.actions.join(' '),/no sincronizada/);assert.match(tach.outcomes.critical.actions.join(' '),/nuevamente SYNC/);
+const brady=engine.byId['bradicardia-adulto'],post=engine.byId['post-paro'];
+assert.equal(engine.transition(brady.id,'danger',0),'support');assert.equal(engine.transition(brady.id,'support',0),'critical');assert.equal(engine.transition(brady.id,'support',1),'evaluate');assert.equal(bridge.get(brady.id,'urgent').drugs.length,0);assert.match(brady.outcomes.critical.actions.join(' '),/máximo 3 mg/);assert.match(post.outcomes.urgent.actions.join(' '),/32–37.5 °C/);assert.match(post.outcomes.critical.actions.join(' '),/PAM ≥65/);assert.equal(engine.transition(post.id,'screen',2),'urgent');assert.match(engine.byId['paro-adulto'].outcomes.pea.actions.join(' '),/lo antes posible/);
 assert.equal(bridge.coverage.algorithms,40);
 assert.equal(bridge.coverage.outcomes,167);
 assert.equal(engine.algorithms.reduce((n,a)=>n+Object.keys(a.outcomes).length,0),167);
@@ -130,7 +132,7 @@ assert.match(home,/const cards=algCard\+emergencyAlgCard/);
 assert.match(home,/data-ped-alg/,'Pediatric specialty tile must remain unaffected');
 assert.match(home,new RegExp("kidbum-app-version\" content=\""+currentReleasePattern+"\""));
 assert.match(page,/kidbum-app-version" content="0\.10\.56"/);
-assert.match(page,/40 rutas clínicas/);assert.match(page,/id="tach-reference"/);for(const [id,j] of [['af','200 J'],['flutter','200 J'],['narrow','100 J'],['mono','100 J'],['poly','Alta energía']])assert.match(page,new RegExp('data-energy="'+id+'"[^]*?<b>'+j+'</b>'));
+assert.match(page,/40 rutas clínicas/);assert.match(page,/id="tach-reference"/);for(const id of ['paro-adulto','bradicardia-adulto','post-paro'])assert.ok(page.includes('data-acls-reference="'+id+'"'));for(const key of ['biphasic','epi','atropine','dopamine','spo2','map','temp','prognosis'])assert.ok(page.includes('data-acls-value="'+key+'"'));for(const [id,j] of [['af','200 J'],['flutter','200 J'],['narrow','100 J'],['mono','100 J'],['poly','Alta energía']])assert.match(page,new RegExp('data-energy="'+id+'"[^]*?<b>'+j+'</b>'));
 assert.match(page,/data-category="UCI y soporte"/);
 assert.match(page,/data-category="Trauma y toxicología"/);
 const js=[...page.matchAll(/<script src="\.\/([^"]+)"/g)].map(m=>m[1]);
