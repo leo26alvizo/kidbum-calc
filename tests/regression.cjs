@@ -820,7 +820,7 @@ assert.ok(require('node:fs').readFileSync('assets/obsidian-lion.svg','utf8').inc
  assert.match(calc('cincinnati',{face:'1',arm:'ne',speech:'0'}).interpretation,/positivo/);
  assert.equal(calc('cincinnati',{}).value,null);
  for(const invalid of ['2','-1','false',true,1,NaN])assert.ok(calc('cincinnati',{face:invalid,arm:'0',speech:'0'}).error);
- assert.match(html,/ids:\['cincinnati','gcs','nihss','abcd2'\]/);
+ assert.ok(html.includes("ids:['cincinnati','gcs','nihss','abcd2']"));
  assert.match(html,/id:'cincinnati',title:[^\n]+category:'Urgencias y Terapia Intensiva'/);
  console.log('PASS Cincinnati: all binary combinations, partial alerts, missing and invalid data');
 }
