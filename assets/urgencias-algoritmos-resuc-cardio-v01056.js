@@ -6,7 +6,7 @@ const adult='Adultos ≥18 años. Para obstetricia, embarazo/puerperio, menores,
 simple({id:'abcde-adulto',icon:'🆘',cat:'Reanimación',title:'ABCDE del paciente crítico',sub:'Valoración primaria, tratamiento simultáneo y nueva evaluación',scope:adult,priority:'crítica',sources:['AHA','SSC'],
  red:'apnea, vía aérea amenazada, deterioro de conciencia, hipoxemia grave, choque o hemorragia exanguinante',
  redHint:'A: permeabilidad; B: respiración y oxigenación; C: perfusión/hemorragia; D: glucosa/neurología; E: exposición y temperatura. Tratar amenazas vitales antes de estudios.',
- critTitle:'🚨 ABCDE y ayuda de reanimación',crit:'Paciente con amenaza vital; activar respuesta inmediata y tratar A/B/C en paralelo.',critA:'Solicitar equipo experimentado, monitor, pulsioximetría, accesos y control de hemorragia; asistir ventilación si se requiere.',critB:'Si no hay pulso o respiración normal, iniciar RCP y desfibrilador; valorar causas reversibles.',
+ critTitle:'🚨 ABCDE y ayuda de reanimación',crit:'Paciente con amenaza vital; activar respuesta inmediata y tratar A/B/C en paralelo.',critA:'Solicitar equipo experimentado, monitor, pulsioximetría, accesos y control de hemorragia; asistir ventilación si se requiere.',critB:'Si no responde, no respira normalmente y no se confirma pulso en ≤10 s, iniciar RCP y conectar desfibrilador. Con pulso definido y apnea, dar ventilación de rescate y reevaluar pulso.',
  yellow:'alteración de un componente ABCDE o tendencia a deterioro aunque mantenga presión arterial',yellowHint:'La hipotensión es signo tardío en algunas formas de choque. Repetir ABCDE después de cada intervención; no confundir presión conservada con estabilidad.',
  yesTitle:'⚠️ Alteración ABCDE: tratar y reevaluar',yes:'Una anomalía aislada puede preceder a falla orgánica; requiere manejo dirigido y vigilancia estrecha.',yesA:'Intervenir sobre componente alterado, reevaluar respuesta y repetir signos vitales/estado mental.',yesB:'Escalar a área de choque o UCI si persiste hipoxemia, mala perfusión, ventilación insuficiente o disfunción orgánica.',
  normal:'Un ABCDE inicialmente conservado no descarta evolución rápida en sepsis, trombosis, isquemia o tóxicos.'});
@@ -35,9 +35,9 @@ custom({
   norhythm:outcome('danger','🚨 RCP mientras se obtiene ritmo','El ritmo desconocido nunca justifica suspender compresiones ni ventilación.',[
    'Mantener RCP y obtener monitor/desfibrilador cuanto antes.', 'Una vez interpretado el trazado por equipo entrenado, seguir algoritmo desfibrilable/no desfibrilable.']),
   poor:outcome('danger','🚨 Con pulso e inestable: ABCDE y arritmia','Existe compromiso potencialmente mortal aunque no haya paro confirmado.',[
-   'Abordar ventilación, oxigenación, perfusión, monitor y ECG.', 'Considerar ruta de bradicardia, taquiarritmia, choque y apoyo avanzado según mecanismo.']),
+   'Si pulso definido pero apnea o ventilación ineficaz, proporcionar ventilación de rescate (1 ventilación cada 6 s) y reevaluar pulso cada 2 min. No administrar dosis de paro con pulso.', 'Abordar oxigenación, perfusión, monitor y ECG; valorar bradicardia, taquiarritmia y choque. Si pierde pulso, iniciar RCP.']),
   evaluate:outcome('warning','Pulso presente: investigar evento y monitorizar','No se confirma paro en este momento; es necesaria evaluación clínica y vigilancia.',[
-   'Obtener signos vitales, ECG y antecedentes con revaloración.', 'Si hay pulso pero apnea/respiración ineficaz, apoyar ventilación (1 ventilación cada 6 s) y revisar pulso cada 2 min; si pierde pulso, iniciar RCP inmediata.']),
+   'Obtener signos vitales, ECG y antecedentes con revaloración.', 'Si aparece apnea o ventilación ineficaz con pulso, pasar a soporte inmediato; si pierde pulso, iniciar RCP.']),
   assess:outcome('warning','Sin datos suficientes: evaluación inmediata','No es seguro concluir estabilidad ni descartar una causa vital.',[
    'Evaluar pulso, perfusión y respiración por personal capacitado.', 'Actuar según soporte vital si pierde pulso o la valoración no puede completarse.'])
  }});

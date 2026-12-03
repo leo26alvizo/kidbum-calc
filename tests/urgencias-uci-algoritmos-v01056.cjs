@@ -96,7 +96,7 @@ for(const k of ['arrest','poly','critical','narrowirregular','wideirregular','ev
 assert.match(tach.outcomes.poly.actions.join(' '),/no sincronizada/);assert.match(tach.outcomes.critical.actions.join(' '),/nuevamente SYNC/);
 const brady=engine.byId['bradicardia-adulto'],post=engine.byId['post-paro'];
 assert.equal(engine.transition(brady.id,'danger',0),'support');assert.equal(engine.transition(brady.id,'support',0),'critical');assert.equal(engine.transition(brady.id,'support',1),'evaluate');assert.equal(bridge.get(brady.id,'urgent').drugs.length,0);assert.match(brady.outcomes.critical.actions.join(' '),/máximo 3 mg/);assert.match(post.outcomes.urgent.actions.join(' '),/32–37.5 °C/);assert.match(post.outcomes.critical.actions.join(' '),/PAM ≥65/);assert.equal(engine.transition(post.id,'screen',2),'urgent');assert.match(engine.byId['paro-adulto'].outcomes.pea.actions.join(' '),/lo antes posible/);
-assert.equal(bridge.coverage.algorithms,40);
+assert.match(engine.byId['paro-adulto'].outcomes.poor.actions.join(' '),/cada 6 s/);assert.equal(bridge.get('paro-adulto','poor').drugs.length,0);assert.equal(bridge.coverage.algorithms,40);
 assert.equal(bridge.coverage.outcomes,167);
 assert.equal(engine.algorithms.reduce((n,a)=>n+Object.keys(a.outcomes).length,0),167);
 assert.ok(medBranches>=50,'Clinical selections must actually be populated');
