@@ -42,12 +42,13 @@ function showSection(active){
  $('alg-library').hidden=active;
  $('alg-flow').hidden=!active;
  const ref=$('tach-reference');if(ref)ref.hidden=!active||state.active!=='taquiarritmia-adulto';
+ document.querySelectorAll('[data-acls-reference]').forEach(el=>{el.hidden=!active||state.active!==el.dataset.aclsReference;});
 }
 const CLINICAL_TOOLS=Object.freeze({
- 'paro-adulto':[['📋 ACLS 2025 · algoritmos originales','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms']],
- 'bradicardia-adulto':[['📋 ACLS · bradicardia y pulso','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms']],
+ 'paro-adulto':[['📋 AHA 2025 · algoritmo original','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-Circular-250620.pdf']],
+ 'bradicardia-adulto':[['📋 AHA 2025 · algoritmo original','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Bradycardia-250514.pdf']],
  'taquiarritmia-adulto':[['📋 ACLS 2025 · taquiarritmia con pulso','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Tachycardia-250514.pdf'],['⚡ ACLS 2025 · cardioversión eléctrica','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf']],
- 'post-paro':[['📋 AHA 2025 · post paro','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care']],
+ 'post-paro':[['📋 AHA 2025 · algoritmo original','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-PCAC-250527.pdf']],
  'sepsis-choque':[['📈 SOFA · LEO MED','./index.html'],['📘 SSC 2026','https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026']],
  'sindrome-coronario':[['📊 HEART / GRACE · LEO MED','./expansion-20.html#heart']],
  'tromboembolia-pulmonar':[['📊 Wells / Ginebra / PESI · LEO MED','./index.html']],

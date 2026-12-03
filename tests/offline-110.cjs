@@ -116,7 +116,7 @@ async function navigate(path){
  for(const match of external)await navigate(match[2].split('#')[0]);
  for(const id of ['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'])await navigate('./pediatria-essential.html#'+id);
  for(const id of ["legal-ten","legal-ethanol","legal-trauma","legal-describe","legal-injury","legal-death","legal-record","legal-consent","legal-violence","legal-custody"])await navigate('./medicina-legal.html#'+id);
- await navigate('./algoritmos-urgencias.html#taquiarritmia-adulto');
+ for(const id of ['paro-adulto','bradicardia-adulto','post-paro','taquiarritmia-adulto'])await navigate('./algoritmos-urgencias.html#'+id);
  await navigate('./');
  await navigate('./index.html?from=pwa-shortcut');
  await navigate('./assets/wallace-adultos-original-HD.png?v=hd-original-20261021');
