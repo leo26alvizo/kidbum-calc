@@ -41,11 +41,12 @@ function routeUrl(id){
 function showSection(active){
  $('alg-library').hidden=active;
  $('alg-flow').hidden=!active;
+ const ref=$('tach-reference');if(ref)ref.hidden=!active||state.active!=='taquiarritmia-adulto';
 }
 const CLINICAL_TOOLS=Object.freeze({
  'paro-adulto':[['📋 ACLS 2025 · algoritmos originales','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms']],
  'bradicardia-adulto':[['📋 ACLS · bradicardia y pulso','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms']],
- 'taquiarritmia-adulto':[['📋 ACLS · taquiarritmias','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/algorithms']],
+ 'taquiarritmia-adulto':[['📋 ACLS 2025 · taquiarritmia con pulso','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Tachycardia-250514.pdf'],['⚡ ACLS 2025 · cardioversión eléctrica','https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf']],
  'post-paro':[['📋 AHA 2025 · post paro','https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care']],
  'sepsis-choque':[['📈 SOFA · LEO MED','./index.html'],['📘 SSC 2026','https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026']],
  'sindrome-coronario':[['📊 HEART / GRACE · LEO MED','./expansion-20.html#heart']],

@@ -45,14 +45,244 @@ simple({id:'bradicardia-adulto',icon:'💓',cat:'Reanimación',title:'Bradicardi
  yellow:'bradicardia sintomática persistente o bloqueo significativo aunque todavía mantenga presión',yellowHint:'La frecuencia aislada no define necesidad de atropina; considerar síntomas, perfusión y tipo de conducción.',
  yes:'ECG y diagnóstico etiológico urgentemente; preparar estimulación si progresión o bloqueo avanzado.',yesA:'Correlacionar ritmo con perfusión y consultar cardiología/reanimación.',yesB:'Revisar fármacos depresores, potasio, hipoxia, isquemia y causas reversibles.',
  normal:'Una bradicardia asintomática puede ser fisiológica, pero ECG y contexto son esenciales.',normalA:'Confirmar signos vitales, ECG, síntomas y medicación.',normalB:'Vigilar y escalar si síncope, dolor, disnea o deterioro.'});
-simple({id:'taquiarritmia-adulto',icon:'⚡',cat:'Reanimación',title:'Taquiarritmia con pulso · ACLS',sub:'Inestable vs estable; QRS, regularidad y sincronización',priority:'crítica',sources:['AHA','AHA_ALG'],
- red:'taquiarritmia con choque, hipotensión, isquemia, edema pulmonar o estado mental alterado',
- redHint:'Comprobar pulso. Si ausente usar ruta de paro; con pulso e inestable, no retrasar cardioversión sincronizada si está indicada.',
- critTitle:'🚨 Taquiarritmia inestable: cardioversión',crit:'Taquiarritmia causal de compromiso hemodinámico requiere cardioversión sincronizada urgente por personal entrenado.',critA:'Asegurar ECG y función de sincronización, equipo de reanimación y sedación si no retrasa la descarga necesaria.',critB:'Clasificar mecanismo y corregir hipoxia/isquemia/electrólitos; si polimórfica o sin pulso, seguir algoritmo de desfibrilación apropiado.',
- yellow:'taquicardia no sinusal confirmada en ECG, regular o irregular, de QRS estrecho o ancho',
- yellowHint:'Un QRS ancho se trata como TV hasta aclarar diagnóstico. La adenosina no se administra automáticamente a ritmos irregulares ni a FA preexcitada.',
- yes:'Estable con arritmia probable: clasificar ECG y riesgo antes de seleccionar maniobra o fármaco.',yesA:'Evaluar duración, cardiopatía, QRS, regularidad y estabilidad, más ECG de 12 derivaciones.',yesB:'Elegir vía de control de ritmo o frecuencia según diagnóstico; interconsulta urgente si QRS ancho o incertidumbre.',
- normal:'La taquicardia sinusal suele ser respuesta a fiebre, hipovolemia, hipoxia, dolor o anemia.',normalA:'Buscar y tratar causa de base.',normalB:'Repetir ECG y signos de perfusión si la frecuencia no mejora.'});
+// Adaptación editorial original de ACLS 2025.
+custom({
+ "id": "taquiarritmia-adulto",
+ "icon": "⚡",
+ "category": "Reanimación",
+ "title": "Taquiarritmia y cardioversión · ACLS 2025",
+ "subtitle": "Pulso, inestabilidad, QRS y energía eléctrica por ritmo",
+ "scope": "Adultos ≥18 años en urgencias/UCI. No extrapolar a pediatría, gestación/puerperio ni situaciones especiales sin protocolo específico. Requiere personal capacitado en soporte vital avanzado; no controla el desfibrilador ni interpreta ECG.",
+ "urgency": "crítica",
+ "time": "Decisión rápida",
+ "sources": [
+  {
+   "label": "AHA 2025 · Taquiarritmia con pulso",
+   "year": "2025",
+   "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Tachycardia-250514.pdf"
+  },
+  {
+   "label": "AHA 2025 · Cardioversión eléctrica",
+   "year": "2025",
+   "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf"
+  },
+  {
+   "label": "AHA 2025 · Adult Advanced Life Support",
+   "year": "2025",
+   "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support"
+  }
+ ],
+ "start": "danger",
+ "nodes": {
+  "danger": {
+   "question": "Paciente adulto con taquicardia: ¿tiene pulso definido?",
+   "hint": "FC habitualmente ≥150 lpm en taquiarritmia; no es un criterio absoluto. Si está inconsciente y no respira normalmente, comprueba pulso en ≤10 s; si no es definido, inicia RCP. Activa reanimación antes de navegar.",
+   "choices": [
+    {
+     "label": "Sin pulso · activar paro",
+     "next": "arrest",
+     "tone": "danger"
+    },
+    {
+     "label": "Pulso presente",
+     "next": "rhythm"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "rhythm": {
+   "question": "Con pulso: ¿hay taquicardia ventricular polimórfica sostenida?",
+   "hint": "ABC, apoyo ventilatorio, O₂ si hipoxemia, ECG continuo, TA, SpO₂, IV y ECG de 12 derivaciones si no demora atención. La TV polimórfica sostenida requiere desfibrilación inmediata incluso con pulso.",
+   "choices": [
+    {
+     "label": "TV polimórfica sostenida",
+     "next": "poly",
+     "tone": "danger"
+    },
+    {
+     "label": "No se identifica TV polimórfica sostenida",
+     "next": "stability"
+    },
+    {
+     "label": "No puedo identificar el ritmo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "stability": {
+   "question": "¿La arritmia persistente está causando inestabilidad?",
+   "hint": "Hipotensión sintomática, alteración aguda de conciencia, choque, dolor torácico isquémico o insuficiencia cardíaca aguda. Diferencia arritmia primaria de taquicardia sinusal compensatoria.",
+   "choices": [
+    {
+     "label": "Sí · compromiso causado por arritmia",
+     "next": "critical",
+     "tone": "danger"
+    },
+    {
+     "label": "No · taquiarritmia estable",
+     "next": "qrs"
+    },
+    {
+     "label": "Taquicardia sinusal compensatoria",
+     "next": "evaluate",
+     "tone": "warning"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "qrs": {
+   "question": "Paciente estable: ¿cómo es el QRS y la regularidad del ritmo?",
+   "hint": "QRS estrecho <120 ms; ancho ≥120 ms. Confirma con ECG; si ancho de mecanismo incierto, trátalo como posible TV. La estabilidad no autoriza alta.",
+   "choices": [
+    {
+     "label": "QRS estrecho · regular",
+     "next": "urgent"
+    },
+    {
+     "label": "QRS estrecho · irregular",
+     "next": "narrowirregular"
+    },
+    {
+     "label": "QRS ancho ≥120 ms",
+     "next": "wide"
+    },
+    {
+     "label": "Información insuficiente",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  },
+  "wide": {
+   "question": "QRS ancho: ¿el ritmo es regular y monomórfico?",
+   "hint": "No administrar adenosina si ancho irregular, polimórfico o inestable. Si sospecha FA preexcitada, evitar bloqueadores nodales y amiodarona IV.",
+   "choices": [
+    {
+     "label": "Regular y monomórfico",
+     "next": "wideregular",
+     "tone": "warning"
+    },
+    {
+     "label": "Irregular o morfología incierta",
+     "next": "wideirregular",
+     "tone": "warning"
+    },
+    {
+     "label": "TV polimórfica sostenida",
+     "next": "poly",
+     "tone": "danger"
+    },
+    {
+     "label": "No puedo determinarlo",
+     "next": "assess",
+     "tone": "warning"
+    }
+   ]
+  }
+ },
+ "outcomes": {
+  "arrest": {
+   "tone": "danger",
+   "title": "Paro cardíaco · iniciar RCP",
+   "summary": "Sin pulso definido y cuadro compatible con paro: iniciar reanimación y usar desfibrilador según ritmo.",
+   "actions": [
+    "Activa equipo de paro, RCP de alta calidad y monitor/desfibrilador.",
+    "FV/TV sin pulso: descarga no sincronizada según fabricante; si se desconoce, energía máxima disponible para bifásico. Reanuda RCP inmediatamente según ACLS.",
+    "AESP/asistolia: no descargar; continuar RCP y buscar causas reversibles.",
+    "Reevaluar según ciclos ACLS; si recupera circulación, cuidados post-paro."
+   ]
+  },
+  "poly": {
+   "tone": "danger",
+   "title": "TV polimórfica sostenida · desfibrilación inmediata",
+   "summary": "Independientemente de estabilidad aparente o presencia de pulso, no intentar sincronizar una TV polimórfica sostenida.",
+   "actions": [
+    "Descarga no sincronizada de alta energía según dispositivo/protocolo; no retrasar por fármacos o sedación.",
+    "Tras terminar el episodio, evaluar QT prolongado, electrólitos, fármacos e isquemia; consultar experto.",
+    "Reevalúa pulso, ECG, TA y perfusión; si pierde pulso, ruta de paro."
+   ]
+  },
+  "critical": {
+   "tone": "danger",
+   "title": "Inestabilidad por arritmia · cardioversión urgente",
+   "summary": "Arritmia persistente causal de compromiso hemodinámico: cardioversión sincronizada inmediata, excepto TV polimórfica sostenida.",
+   "actions": [
+    "Prepara monitor, succión, vía IV y equipo de vía aérea/reanimación. Sedación si factible sin retrasar descarga.",
+    "Confirma ritmo y energía inicial según tabla AHA 2025 y dispositivo. Activa SYNC y confirma marcadores sobre cada R, no T; despeja al personal antes de descargar.",
+    "Si la sincronización no puede lograrse a tiempo y el estado es crítico, procede a descarga no sincronizada; no confundir con cardioversión electiva.",
+    "Reevalúa pulso, ECG, TA y perfusión; si persiste, verifica nuevamente SYNC (puede desactivarse tras cada descarga), considera aumentar energía según equipo, causas reversibles, antiarrítmico y experto."
+   ]
+  },
+  "urgent": {
+   "tone": "warning",
+   "title": "Estable · QRS estrecho regular",
+   "summary": "Considera TSV regular; confirma ritmo, diagnóstico y contraindicaciones antes de elegir maniobra o fármaco.",
+   "actions": [
+    "Maniobras vagales si corresponde; considerar adenosina si regular, compatible y sin contraindicaciones, bajo ECG y protocolo ACLS.",
+    "Tratamiento específico según diagnóstico y consulta; no administrar automáticamente en ritmo irregular, sinusal o preexcitación sospechada.",
+    "Vigila TA, ECG y perfusión; si aparece inestabilidad por arritmia, cardioversión urgente."
+   ]
+  },
+  "narrowirregular": {
+   "tone": "warning",
+   "title": "Estable · QRS estrecho irregular",
+   "summary": "Considera FA, flutter variable u otra arritmia; el tratamiento depende del ECG y contexto.",
+   "actions": [
+    "No administrar adenosina automáticamente para ritmo irregular. Evaluar control de frecuencia/ritmo según diagnóstico, función ventricular y contraindicaciones.",
+    "En FA/flutter estable, revisar duración, riesgo tromboembólico y anticoagulación antes de cardioversión programada; tabla de energía no indica descarga.",
+    "Si arritmia causa inestabilidad, no retrasar cardioversión urgente por anticoagulación."
+   ]
+  },
+  "wideregular": {
+   "tone": "warning",
+   "title": "Estable · QRS ancho regular monomórfico",
+   "summary": "Tratar como posible TV hasta aclarar diagnóstico. Solicitar experto y preparar cardioversión si deteriora.",
+   "actions": [
+    "Monitor, IV, ECG de 12 derivaciones. Considerar adenosina solo si estable, regular y monomórfica, con indicación y contraindicaciones revisadas.",
+    "Considerar infusión antiarrítmica según diagnóstico y protocolo; no usar verapamilo/diltiazem en QRS ancho no aclarado.",
+    "Si inestable, cardioversión sincronizada; si TV polimórfica sostenida, desfibrilación."
+   ]
+  },
+  "wideirregular": {
+   "tone": "warning",
+   "title": "QRS ancho irregular · evaluación experta urgente",
+   "summary": "Puede ser FA preexcitada, TV polimórfica u otro ritmo peligroso; no tratar por frecuencia aislada.",
+   "actions": [
+    "No dar adenosina ni bloqueadores del nodo AV en QRS ancho irregular no aclarado; evitar amiodarona IV si sospecha FA preexcitada.",
+    "Monitorizar y preparar descarga. TV polimórfica sostenida: desfibrilación inmediata. Si inestable por otra arritmia sincronizable, cardioversión urgente.",
+    "Reevalúa pulso y perfusión; si pierde pulso, ruta de paro."
+   ]
+  },
+  "evaluate": {
+   "tone": "warning",
+   "title": "Taquicardia compensatoria · tratar causa",
+   "summary": "Respuesta sinusal a hipovolemia, hipoxia, sepsis, dolor, fiebre o anemia no se corrige con cardioversión rutinaria.",
+   "actions": [
+    "Identifica y trata desencadenante; completa ABCDE y evaluación dirigida.",
+    "Repite ECG, TA y perfusión; si cambia el ritmo o surge compromiso por arritmia primaria, reevaluación inmediata."
+   ]
+  },
+  "assess": {
+   "tone": "warning",
+   "title": "Datos insuficientes · no seleccionar descarga a ciegas",
+   "summary": "La incertidumbre no permite asumir estabilidad ni elegir energía sin valoración. Activa apoyo experto.",
+   "actions": [
+    "Si inconsciente y sin respiración normal, comprueba pulso ≤10 s; si no es definido, inicia RCP sin esperar la aplicación.",
+    "Si pulso y estado crítico por arritmia, sigue ACLS con equipo; si no se logra sincronizar a tiempo, descarga no sincronizada. TV polimórfica sostenida: desfibrilación.",
+    "Si estable, obtén ECG, TA, SpO₂ y perfusión, identifica ritmo y consulta."
+   ]
+  }
+ }
+});
 simple({id:'post-paro',icon:'🫁',cat:'Reanimación',title:'Cuidados post-paro · ROSC',sub:'Oxigenación, perfusión, temperatura y pronóstico diferido',priority:'crítica',sources:['POST','AHA'],
  red:'tras retorno de circulación, hipoxia, hipotensión persistente, arritmia grave o shock refractario',
  redHint:'El regreso del pulso no significa estabilidad. Evitar hipoxemia e hiperoxemia extremas, vigilar ventilación, ECG y glucosa.',

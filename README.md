@@ -1,3 +1,7 @@
+# Actualización v0.14.2 · Taquiarritmia y cardioversión eléctrica ACLS 2025
+
+Se amplía la ruta existente de adultos en Urgencias/UCI (40 rutas, sin duplicados). Diagrama maestro original, decisiones pulso/TV polimórfica/inestabilidad/QRS, cinco referencias de energía inicial, alertas de sincronización y reevaluación. Acceso por buscador y ruta directa. Referencias AHA 2025 y enlaces de consulta condicionados, sin dosificación automática ni interpretación ECG. Se conserva el catálogo de 204 calculadoras y 17 especialidades. Validación clínica independiente pendiente.
+
 # Actualización v0.14.1 · Medicina Legal y Forense
 
 Nueva tarjeta de especialidad debajo de Cardiología, mismas dimensiones compartidas. Diez herramientas: TEN-4-FACESp y conversión de etanol (dos nuevas calculadoras/tamizajes; 204 en total), y ocho asistentes documentales: traumograma esquemático, descriptor, borradores de lesiones y defunción, auditoría NOM-004, consentimiento, violencia NOM-046, cadena de custodia. No son formatos oficiales ni dictámenes. No se calculan responsabilidad, antigüedad de lesiones, intervalo post mortem o días de sanación. Referencias oficiales mexicanas y fuentes primarias en cada herramienta; validación clínica/jurídica independiente pendiente. Cálculo local y caché verificada, sin persistencia de datos clínicos.

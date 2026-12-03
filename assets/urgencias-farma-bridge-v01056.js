@@ -17,7 +17,8 @@ const D=Object.freeze({
   urgent:[['atropina','Solo si bradicardia sintomática con indicación y contraindicaciones revisadas; el ECG guía conducta.','Condicionado']]
  },
  'taquiarritmia-adulto':{
-  urgent:[['adenosina','Solo taquicardia REGULAR de QRS estrecho compatible con TSV, monitorizada; evitar ritmos irregulares/preexcitacion.','Condicionado'],['amiodarona','Solo si taquiarritmia apropiada y evaluada por experto; NO alternativa universal para FA o TSV.','Evaluación especializada']]
+  urgent:[['adenosina','Solo taquicardia REGULAR de QRS estrecho compatible con TSV, monitorizada; evitar ritmos irregulares/preexcitación.','Condicionado']],
+  wideregular:[['amiodarona','Solo para taquicardia de QRS ancho regular monomórfica estable si está indicada y con evaluación experta; no utilizar si FA preexcitada.','Evaluación especializada']]
  },
  'post-paro':{
   critical:[['noradrenalina','Vasopresor para hipotensión persistente cuando esté indicado por perfusión; titulación en UCI.','Condicionado']]

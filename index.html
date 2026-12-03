@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#10243b" />
-  <meta name="kidbum-app-version" content="0.14.1" />
+  <meta name="kidbum-app-version" content="0.14.2" />
   <!-- Safari en iOS/iPadOS: launch from Home Screen as a standalone web app. -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2131,7 +2131,7 @@ function renderHome(full){
  const algQuery=('algoritmos clinicos pediatria guardia bronquiolitis diarrea deshidratacion sepsis choque ictericia neonatal decisiones tratamiento farmacologia pharma medicamentos  anafilaxia convulsiones hipoglucemia cetoacidosis asma crup neumonia lactante febril paro reanimacion neonatal pals bradicardia taquicardia abcde meningitis infeccion urinaria invaginacion apendicitis oxigenoterapia sodio electrolitos lesion renal neutropenia febril');
  const showAlgorithms=screen==='home'&&(category==='Pediatría'||(category==='Todas'&&Boolean(search.trim())&&algQuery.includes(search.trim().toLowerCase())));
  const algCard=showAlgorithms?'<article class="ped-alg-tile" data-ped-alg role="button" tabindex="0" aria-label="Abrir algoritmos clínicos pediátricos interactivos"><div class="ped-alg-tile-content"><b>🩺 NUEVO · ALGORITMOS CLÍNICOS</b><h3>Pediatría en decisiones</h3><p>28 algoritmos + tratamientos 💊 · fichas conectadas a Pharma Pro</p><strong>Explorar algoritmos →</strong></div><img class="ped-alg-tile-photo" src="./assets/pediatria-portada.webp" alt="" loading="lazy" decoding="async" /></article>':'';
- const emergencyQuery='urgencias terapia intensiva uci algoritmos guardia shock choque paro cardiorrespiratorio reanimacion acls sepsis anafilaxia sindrome coronario agudo evc ictus tromboembolia pulmonar intubacion ventilacion metabolico farmacologia';
+ const emergencyQuery='taquicardia taquiarritmia cardioversion cardioversión desfibrilacion desfibrilación energia energía sync urgencias terapia intensiva uci algoritmos guardia shock choque paro cardiorrespiratorio reanimacion acls sepsis anafilaxia sindrome coronario agudo evc ictus tromboembolia pulmonar intubacion ventilacion metabolico farmacologia';
  const showEmergencyAlgorithms=screen==='home'&&(
   category==='Urgencias y Terapia Intensiva'&&(!search.trim()||emergencyQuery.includes(search.trim().toLowerCase()))||
   category==='Todas'&&Boolean(search.trim())&&emergencyQuery.includes(search.trim().toLowerCase())
@@ -2230,6 +2230,7 @@ function renderHome(full){
    ...externalCalculators.map(x=>({key:'url:'+x.href,id:x.id,title:orthoTools.find(t=>t.id===x.id)?.title||x.id.replace(/-/g,' ').toUpperCase(),category:x.category,kind:'Calculadora'})),
    {key:'app:gasometria',id:'gasometria',title:'Gasometría integrada',category:'Urgencias y Terapia Intensiva',kind:'Calculadora'},
    {key:'app:pharma',id:'farmacologia-pediatrica',title:'Farmacología pediátrica',category:'Pediatría',kind:'Módulo'},
+   {key:'url:./algoritmos-urgencias.html#taquiarritmia-adulto',id:'alg-taquiarritmia-adulto',title:'Taquiarritmia y cardioversión eléctrica · ACLS 2025',short:'Pulso, QRS, estabilidad, energía 100/200 J, desfibrilación',category:'Urgencias y Terapia Intensiva',kind:'Algoritmos'},
    {key:'url:./algoritmos-urgencias.html',id:'algoritmos-urgencias',title:'Algoritmos de Urgencias y UCI',category:'Urgencias y Terapia Intensiva',kind:'Algoritmos'},
    {key:'url:./algoritmos-pediatria.html',id:'algoritmos-pediatria',title:'Algoritmos clínicos de Pediatría',category:'Pediatría',kind:'Algoritmos'},
    {key:'url:./pharma-pro.html',id:'pharma-pro',title:'Pharma Pro · biblioteca de medicamentos',category:'Farmacología',kind:'Módulo'},

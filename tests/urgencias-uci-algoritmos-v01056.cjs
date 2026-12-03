@@ -42,7 +42,7 @@ for(const a of engine.algorithms){
  assert.ok(a.title.length>=14&&a.subtitle.length>=30,a.id+': no clinical scope');
  assert.ok(a.sources.length>=1&&a.sources.every(x=>x.label&&x.url.startsWith('https://')&&x.year));
  assert.ok(['crítica','prioritaria'].includes(a.urgency));
- assert.ok(Object.keys(a.nodes).length<=3,a.id+': too many decisions');
+ assert.ok(Object.keys(a.nodes).length<=(a.id==='taquiarritmia-adulto'?5:3),a.id+': too many decisions');
  const start=engine.getStep(a.id);assert.equal(start.kind,'question');
  assert.ok(start.data.choices.some(c=>c.tone==='danger'),a.id+': not danger-first');
  assert.ok(start.data.choices.some(c=>/no puedo|no se puede|certeza/i.test(c.label)),a.id+': no uncertainty path');
@@ -89,9 +89,14 @@ for(const a of engine.algorithms){
  assert.equal(engine.transition(a.id,a.start,999),null);
  for(const k of ['assess','evaluate'])if(a.outcomes[k])assert.equal(bridge.get(a.id,k).drugs.length,0,a.id+': uncertain or low-risk outcomes MUST NOT auto suggest drugs');
 }
+const tach=engine.byId['taquiarritmia-adulto'];
+const route=(...seq)=>seq.reduce((node,i)=>engine.transition(tach.id,node,i),tach.start);
+assert.equal(route(0),'arrest');assert.equal(route(1,0),'poly');assert.equal(route(1,1,0),'critical');assert.equal(route(1,1,1,0),'urgent');assert.equal(route(1,1,1,1),'narrowirregular');assert.equal(route(1,1,1,2,0),'wideregular');assert.equal(route(1,1,1,2,1),'wideirregular');assert.equal(route(1,1,1,2,2),'poly');assert.equal(route(1,1,2),'evaluate');assert.equal(route(2),'assess');
+for(const k of ['arrest','poly','critical','narrowirregular','wideirregular','evaluate','assess'])assert.equal(bridge.get(tach.id,k).drugs.length,0,k+' must not auto-link meds');
+assert.match(tach.outcomes.poly.actions.join(' '),/no sincronizada/);assert.match(tach.outcomes.critical.actions.join(' '),/nuevamente SYNC/);
 assert.equal(bridge.coverage.algorithms,40);
-assert.equal(bridge.coverage.outcomes,162);
-assert.equal(engine.algorithms.reduce((n,a)=>n+Object.keys(a.outcomes).length,0),162);
+assert.equal(bridge.coverage.outcomes,167);
+assert.equal(engine.algorithms.reduce((n,a)=>n+Object.keys(a.outcomes).length,0),167);
 assert.ok(medBranches>=50,'Clinical selections must actually be populated');
 assert.ok(used.size>=40,'At least forty distinct real Pharma Pro drugs');
 assert.ok(medLinks>=70,'Provide sufficiently broad contextual pharmacology');
@@ -125,7 +130,7 @@ assert.match(home,/const cards=algCard\+emergencyAlgCard/);
 assert.match(home,/data-ped-alg/,'Pediatric specialty tile must remain unaffected');
 assert.match(home,new RegExp("kidbum-app-version\" content=\""+currentReleasePattern+"\""));
 assert.match(page,/kidbum-app-version" content="0\.10\.56"/);
-assert.match(page,/40 rutas clínicas/);
+assert.match(page,/40 rutas clínicas/);assert.match(page,/id="tach-reference"/);for(const [id,j] of [['af','200 J'],['flutter','200 J'],['narrow','100 J'],['mono','100 J'],['poly','Alta energía']])assert.match(page,new RegExp('data-energy="'+id+'"[^]*?<b>'+j+'</b>'));
 assert.match(page,/data-category="UCI y soporte"/);
 assert.match(page,/data-category="Trauma y toxicología"/);
 const js=[...page.matchAll(/<script src="\.\/([^"]+)"/g)].map(m=>m[1]);
@@ -143,4 +148,4 @@ for(const p of paths){
  assert.doesNotMatch(data,/\bfetch\s*\(|XMLHttpRequest|sessionStorage|localStorage|innerHTML|eval\s*\(/,'No private patient data or unsafe HTML: '+p);
  assert.doesNotMatch(data,/=\s*\d+(?:\.\d+)?\s*mg\s*\/\s*kg\b/i,'No auto drug doses: '+p);
 }
-console.log('PASS adult Urgencias/UCI 0.10.56: 40 clinical flows, 162 treatment outcomes, '+medBranches+' medicated contexts, '+used.size+' live Pharma Pro drugs, '+edges+' traversed decisions, '+leaves+' safe exits, embedded Urgencias tile and complete offline bundle.');
+console.log('PASS adult Urgencias/UCI 0.10.56: 40 clinical flows, 167 treatment outcomes, '+medBranches+' medicated contexts, '+used.size+' live Pharma Pro drugs, '+edges+' traversed decisions, '+leaves+' safe exits, embedded Urgencias tile and complete offline bundle.');
