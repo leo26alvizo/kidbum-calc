@@ -12,9 +12,9 @@ const defs=vm.runInNewContext(html.slice(html.indexOf('const dateInput='),html.i
 const a=html.indexOf('function validateClinicalInputs('),b=html.indexOf('function update(){',a);
 const guard=vm.runInNewContext(html.slice(a,b)+'\nvalidateClinicalInputs;',{}, {timeout:5000});
 const ids=['sofa1','psiport','parklandburn','aldrete','apgar','devineibw','pedmathdose'];
-assert.equal(e.list.length,100,'77 previous calculators plus seven new');
-assert.equal(defs.length,100,'All 100 cards visible');
-assert.equal(new Set(defs.map(d=>d.id)).size,100);
+assert.equal(e.list.length,101,'77 previous calculators plus seven new');
+assert.equal(defs.length,101,'All 101 cards visible');
+assert.equal(new Set(defs.map(d=>d.id)).size,101);
 const testData={};
 let count=0;
 function valid(id,modify,expected,word){
