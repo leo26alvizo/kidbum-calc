@@ -124,3 +124,20 @@ new vm.Script(fs.readFileSync('assets/pediatria-board-ui.js','utf8'));assert.mat
  const txt=C.bibliographyText(B.questions);assert.ok(txt.includes('PB195')&&txt.includes('Localizador:')&&!txt.includes('PB001 ·'));assert.equal(txt.split('\n\n').length,108);
  console.log('PASS: exam snapshots, validation, real learning signals and bibliography');
 }
+
+ // Guided study: no invented mastery, priority for due items, unseen-only coverage.
+{
+ const now=1700000000000,empty=C.studyPlan(active,{},now);
+ assert.equal(empty.mode,'nuevo');assert.ok(empty.count>0&&empty.count<=5);
+ const fresh=C.select(active,empty.mode,empty.section,empty.count,{},now,()=>.5);
+ assert.equal(fresh.length,empty.count);assert.ok(fresh.every(q=>q.section===empty.section));
+ const known=Object.fromEntries(fresh.map(q=>[q.id,C.update(null,true,'seguro',now)]));
+ assert.ok(C.select(active,'nuevo',empty.section,50,known,now).every(q=>!known[q.id]));
+ const wrong=active[0],gap=active[1],hist={[wrong.id]:C.update(null,false,'seguro',now),[gap.id]:C.update(null,true,'no_se',now)};
+ const plan=C.studyPlan(active,hist,now);assert.equal(plan.mode,'repaso');assert.equal(plan.count,2);assert.equal(plan.section,'all');
+ assert.equal(C.select(active,plan.mode,plan.section,plan.count,hist,now,()=>.5)[0].id,wrong.id);
+ const covered=Object.fromEntries(active.map(q=>[q.id,C.update(null,true,'seguro',now)]));
+ const maintenance=C.studyPlan(active,covered,now);assert.equal(maintenance.mode,'board');assert.equal(maintenance.count,5);
+ assert.equal(C.studyPlan([],{},now).count,0);
+ console.log('PASS Board guided study: due priorities, unseen-only selection, maintenance, empty bank');
+}

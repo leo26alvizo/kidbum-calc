@@ -112,3 +112,16 @@ html[data-theme=light][data-board-view=home] body{background-color:#f3eee5}html[
 
 /* Board Intelligence: observable metrics and local recovery */
 .intelligence{margin-top:18px}.intelligence h3{margin-top:24px}.intelligence .review{overflow-wrap:anywhere}.resume-notice{padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--soft);color:var(--ink);margin:0 0 12px}.intelligence button{max-width:100%}.intelligence p{overflow-wrap:anywhere}
+
+/* Guided study and accessible, compact home navigation. */
+.guided-study{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--panel);padding:16px;border-radius:14px;margin:0 0 22px}
+.guided-study h3{font-size:1.15rem;margin:0 0 6px}
+.guided-study p{margin:4px 0;line-height:1.45;overflow-wrap:anywhere}
+.guided-study .primary{min-height:48px}
+.board-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.board-tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;overflow-wrap:normal}
+.board-tabs a[href="#intelligence"]{font-size:.82rem}
+#entrenamiento,#progreso,#intelligence,#bibliografia{scroll-margin-top:12px}
+.board h2[tabindex="-1"]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:560px){.guided-study{grid-template-columns:1fr;gap:10px}.guided-study .primary{width:100%}.board-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
