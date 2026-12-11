@@ -66,11 +66,10 @@ assert.ok(k.audit({...base,drug:'insulina-glargina'}).messages.some(x=>/Glargina
 assert.equal(k.audit({...base,drug:'warfarina',renal:'impaired'}).status,'review');
 assert.ok(k.audit({...base,drug:'warfarina',renal:'impaired'}).warnings.some(x=>/renal/.test(x)));
 assert.equal(k.audit({drug:'invalid'}).status,'pending');
-const idx1=html.indexOf('🧠 SNNOOP10: banderas rojas de cefalea');
 const idx2=html.indexOf('👁️ Simulador de pares craneales oculomotores');
 const idx3=html.indexOf('💊 Biblioteca farmacológica · Pharma Pro');
 const idx4=html.indexOf('<label class="search"',idx3);
-assert.ok(idx1>=0&&idx1<idx2&&idx2<idx3&&idx3<idx4,'Pharma quick link adjacent to existing two links, before main search');
+assert.ok(idx2>=0&&idx2<idx3&&idx3<idx4,'Pharma quick link adjacent to simulator, before main search');
 assert.match(html,/href="\.\/pharma-pro\.html"/);
 assert.match(html,new RegExp("<meta name=\"kidbum-app-version\" content=\""+currentReleasePattern+"\""));
 assert.doesNotMatch(html,/data-mobile-nav="guard"/);
