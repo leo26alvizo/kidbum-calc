@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto'),cp=require('node:child_process'),os=require('node:os'),path=require('node:path');
 const home=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
-const expected={face:'5ba9f7dd5a5fb8c7467507256701918dc69817e5',arm:'06f18a7861d2cb963637a0dacc22296974b9c3bd',speech:'6db94feb0c94e8a37284bf1812fcd406395212c0'};
+const expected={face:'d8bff1df8a9d28ff4ef52dbe8fb4b32ad50b0fc4',arm:'b8896a66567e2f53597a661c8426a6ea3d027eb8',speech:'f611e8a4cf1f0d378dafcb1658dca3af2d42dc97'};
 for(const [key,hash] of Object.entries(expected)){const p='assets/cpss-'+key+'.webp',b=fs.readFileSync(p);assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');assert.equal(crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),hash);assert.ok(sw.includes('"./'+p+'":"'+hash+'"'));}
 const chrome=[process.env.CHROME_BIN,'/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/google-chrome-stable'].filter(Boolean).find(fs.existsSync);assert.ok(chrome);
 const fixture='.cpss-qa-'+process.pid+'.html',tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cpss-qa-'));
