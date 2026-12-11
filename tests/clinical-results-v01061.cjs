@@ -465,7 +465,7 @@ async function main(){
      for(const id of ids){try{document.querySelector('[data-open="'+id+'"]').click();const b=document.querySelector('#example');if(!b||b.disabled)throw Error('No example button');b.click();const state=document.querySelector('.kb-result-modern')?.dataset.kbResultState;if(!['ready','not-evaluable'].includes(state))throw Error('State '+state);}catch(e){failures.push(id+': '+e.message);}finally{document.querySelector('#back')?.click();}}
      return {total:ids.length,failures};
     });
-    assert.equal(core.total,100);assert.deepEqual(core.failures,[]);
+    assert.equal(core.total,101);assert.deepEqual(core.failures,[]);
     const diabetesIds=await page.locator('[data-diabetes]').evaluateAll(xs=>xs.map(x=>x.dataset.diabetes));
     assert.equal(diabetesIds.length,6);
     for(const id of diabetesIds){await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});await page.locator('[data-diabetes="'+id+'"]').click();await page.locator('#db-example').click();assert.equal(await page.locator('#db-copy').isEnabled(),true);}
