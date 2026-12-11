@@ -42,11 +42,12 @@ assert.match(pharmaCSS,/\.disease-options\{grid-template-columns:minmax\(0,1fr\)
 assert.match(pharmaCSS,/\.pharma-suggestions button\{min-height:50px/);
 assert.match(pharma,new RegExp("class=\"phone-brand\">💊 Pharma Pro <small>v"+currentReleasePattern+" · Pharma PRO 3\\.0<\\/small>"));
 const shortcuts=home.match(/<div class="kb-resource-links"[^>]*>([\s\S]*?)<\/div>/);
-assert.ok(shortcuts,'All four feature shortcuts in same container');
+assert.ok(shortcuts,'Three global feature shortcuts in same container');
 const links=shortcuts[1];
-const idxs=['./snnoop10.html','https://nerviosoculares.docramiro.workers.dev/','./pharma-pro.html','./enarm.html'].map(x=>links.indexOf(x));
-assert.ok(idxs[0]>=0&&idxs[1]>idxs[0]&&idxs[2]>idxs[1]&&idxs[3]>idxs[2],'ENARM is immediately after Pharma Pro');
-assert.equal((links.match(/class="kb-resource-link(?: kb-enarm-link)?"/g)||[]).length,4);
+const idxs=['https://nerviosoculares.docramiro.workers.dev/','./pharma-pro.html','./enarm.html'].map(x=>links.indexOf(x));
+assert.ok(idxs[0]>=0&&idxs[1]>idxs[0]&&idxs[2]>idxs[1],'ENARM is immediately after Pharma Pro');
+assert.equal((links.match(/class="kb-resource-link(?: kb-enarm-link)?"/g)||[]).length,3);
+assert.ok(!links.includes("snnoop10.html"));
 assert.equal((home.match(/data-mobile-nav="/g)||[]).length,4,'Unchanged 4 bottom nav tabs');
 for(const tab of ['home','favorite','docs','about'])assert.ok(home.includes('data-mobile-nav="'+tab+'"'));
 assert.ok(!home.includes('data-mobile-nav="guard"'),'Do not restore Guardia');

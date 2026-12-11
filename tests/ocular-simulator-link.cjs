@@ -1,9 +1,11 @@
 'use strict';
 const fs=require('fs'),assert=require('assert');
 const html=fs.readFileSync('index.html','utf8'), sw=fs.readFileSync('sw.js','utf8');
-const sn=html.indexOf('SNNOOP10: banderas rojas de cefalea');
 const sim=html.indexOf('Simulador de pares craneales oculomotores');
-assert.ok(sn>0&&sim>sn&&sim-sn<600,'Simulator link appears directly under SNNOOP10');
+assert.ok(sim>0,'Simulator shortcut remains discoverable');
+const links=html.match(/<div class="kb-resource-links"[^>]*>([\s\S]*?)<\/div>/)[1];
+assert.ok(links.includes('Simulador de pares craneales oculomotores'),'Simulator remains in global shortcuts');
+assert.ok(!links.includes('snnoop10.html'),'SNNOOP10 now belongs to Neurology');
 const before=html.slice(sim-260,sim+80);
 assert.ok(before.includes('https://nerviosoculares.docramiro.workers.dev/'),'Exact external URL present');
 assert.ok(before.includes('rel="noopener noreferrer"'),'External link protected');
