@@ -871,84 +871,8 @@ html body .hero.kb-approved-cover.kb-cover-loaded .atlas-hero-art,html body .her
   <link rel="stylesheet" href="./assets/enarm-entry-v01064.css" />
 </head>
 <body>
-<div class="kb-lion-splash" id="kb-lion-splash" hidden>
-  <div class="kb-lion-mist" aria-hidden="true"></div>
-  <div class="kb-lion-splash-stage" aria-hidden="true">
-    <svg class="kb-lion-splash-mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <defs>
-        <linearGradient id="kb-lion-silver" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e5e9ed"/><stop offset=".28" stop-color="#61747c"/><stop offset=".51" stop-color="#c7a66b"/><stop offset=".72" stop-color="#53636d"/><stop offset="1" stop-color="#bcc8cd"/>
-        </linearGradient>
-        <linearGradient id="kb-lion-light" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#23c4d9" stop-opacity="0"/>
-          <stop offset=".28" stop-color="#6aefff" stop-opacity=".32"/>
-          <stop offset=".5" stop-color="#e8ffff" stop-opacity="1"/>
-          <stop offset=".72" stop-color="#6aefff" stop-opacity=".32"/>
-          <stop offset="1" stop-color="#23c4d9" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="kb-lion-obsidian" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#4e5c65"/><stop offset=".35" stop-color="#18272e"/><stop offset=".65" stop-color="#080d11"/><stop offset="1" stop-color="#35454d"/>
-        </linearGradient>
-        <linearGradient id="kb-lion-champagne" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ead8b1"/><stop offset=".35" stop-color="#8c7149"/><stop offset=".75" stop-color="#241f1b"/><stop offset="1" stop-color="#c7a66b"/>
-        </linearGradient>
-        <linearGradient id="kb-lion-facet-light" x1="0" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stop-color="#96a7ae"/><stop offset=".3" stop-color="#34434b"/><stop offset=".75" stop-color="#121c22"/><stop offset="1" stop-color="#66777d"/>
-        </linearGradient>
-        <filter id="kb-lion-blur" x="-250%" y="-350%" width="600%" height="800%">
-          <feGaussianBlur stdDeviation="7"/>
-        </filter>
-      </defs>
-      <g class="kb-lion-facets">
-        <path fill="url(#kb-lion-obsidian)" d="M120 24 103 16 69 30 46 52 33 82 28 116 43 151 49 177 83 211 120 229 157 211 191 177 197 151 212 116 207 82 194 52 171 30 137 16Z"/>
-        <path fill="url(#kb-lion-champagne)" opacity=".68" d="M103 16 69 30 46 52 33 82 28 116 43 151 49 177 83 211 120 229 90 207 75 181 51 136 63 112 52 88 63 58 93 38 120 24Z"/>
-        <path fill="#28373e" d="M137 16 171 30 194 52 207 82 212 116 197 151 191 177 157 211 120 229 150 207 165 181 189 136 177 112 188 88 177 58 147 38 120 24Z"/>
-        <path fill="url(#kb-lion-facet-light)" d="M120 45 93 38 63 58 52 88 89 70 106 88 120 93 134 88 151 70 188 88 177 58 147 38Z"/>
-        <path fill="#111b21" d="M120 45 120 93 106 88 89 70 93 38Z M120 45 147 38 151 70 134 88 120 93Z"/>
-        <path fill="url(#kb-lion-facet-light)" d="M52 88 63 112 51 136 75 181 93 163 80 147 66 120 88 115 105 123 120 142 106 88 89 70Z"/>
-        <path fill="url(#kb-lion-obsidian)" d="M188 88 177 112 189 136 165 181 147 163 160 147 174 120 152 115 135 123 120 142 134 88 151 70Z"/>
-        <path fill="#0b151a" d="M106 88 120 93 134 88 135 123 120 142 105 123Z"/>
-        <path fill="url(#kb-lion-facet-light)" d="M80 147 105 123 120 142 135 123 160 147 147 163 129 170 120 165 111 170 93 163Z"/>
-        <path fill="#060a0e" d="M108 146 120 142 132 146 120 153Z"/>
-        <path fill="url(#kb-lion-obsidian)" d="M75 181 93 163 111 170 120 165 129 170 147 163 165 181 139 198 120 213 101 198Z"/>
-        <path fill="#c7a66b" opacity=".38" d="M75 181 101 198 120 213 90 183Z M165 181 139 198 120 213 150 183Z"/>
-      </g>
-      <g class="kb-lion-line">
-        <path d="M120 24 L103 16 L69 30 L46 52 L33 82 L28 116 L43 151 L49 177 L83 211 L120 229"/>
-        <path d="M120 24 L137 16 L171 30 L194 52 L207 82 L212 116 L197 151 L191 177 L157 211 L120 229"/>
-      </g>
-      <g class="kb-lion-line kb-lion-delay">
-        <path d="M120 45 L93 38 L63 58 L52 88 L63 112 L51 136 L75 181 L101 198 L120 213"/>
-        <path d="M120 45 L147 38 L177 58 L188 88 L177 112 L189 136 L165 181 L139 198 L120 213"/>
-        <path d="M62 72 L89 70 L106 88 L120 93 L134 88 L151 70 L178 72"/>
-      </g>
-      <g class="kb-lion-line kb-lion-last">
-        <path d="M66 120 L88 115 L105 123 L120 142 L135 123 L152 115 L174 120"/>
-        <path d="M80 147 L93 163 L111 170 L120 165 L129 170 L147 163 L160 147"/>
-        <path d="M108 146 L120 151 L132 146 M120 151 L120 170 M120 170 L105 178 M120 170 L135 178"/>
-        <path d="M91 183 L120 206 L149 183"/>
-      </g>
-      <g class="kb-lion-line kb-lion-teal">
-        <path d="M56 96 L46 120 L62 147 M184 96 L194 120 L178 147"/>
-        <path d="M90 207 L120 223 L150 207"/>
-      </g>
-      <g class="kb-lion-eye-glow">
-        <ellipse cx="88" cy="119" rx="17" ry="9"/>
-        <ellipse cx="152" cy="119" rx="17" ry="9"/>
-      </g>
-      <g class="kb-lion-eye">
-        <path d="M80 119 L91 116 L99 119 L90 122 Z"/>
-        <path d="M160 119 L149 116 L141 119 L150 122 Z"/>
-      </g>
-      <path class="kb-lion-beam" d="M20 119 H220"/>
-      <path class="kb-lion-beam kb-lion-beam-fine" d="M28 116.5 H212"/>
-      <path class="kb-lion-beam kb-lion-beam-fine" d="M28 121.5 H212"/>
-    </svg>
-  </div>
-  <div class="kb-lion-splash-name">LEO <span>MED</span></div>
-  <div class="kb-lion-splash-caption">Ciencia · Precisión · Disciplina</div>
-  <button type="button" class="kb-lion-splash-skip" data-kb-lion-skip aria-label="Omitir animación de inicio">Omitir</button>
-</div>
+<div class="kb-lion-splash" id="kb-lion-splash" hidden><div class="kb-lion-mist" aria-hidden="true"></div><div class="kb-lion-splash-stage" aria-hidden="true"><svg class="kb-lion-splash-mark" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><linearGradient id="kb-lion-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5e9ed"/><stop offset=".28" stop-color="#61747c"/><stop offset=".51" stop-color="#c7a66b"/><stop offset=".72" stop-color="#53636d"/><stop offset="1" stop-color="#bcc8cd"/></linearGradient><linearGradient id="kb-lion-light" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#23c4d9" stop-opacity="0"/><stop offset=".28" stop-color="#6aefff" stop-opacity=".32"/><stop offset=".5" stop-color="#e8ffff" stop-opacity="1"/><stop offset=".72" stop-color="#6aefff" stop-opacity=".32"/><stop offset="1" stop-color="#23c4d9" stop-opacity="0"/></linearGradient><linearGradient id="kb-lion-obsidian" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e5c65"/><stop offset=".35" stop-color="#18272e"/><stop offset=".65" stop-color="#080d11"/><stop offset="1" stop-color="#35454d"/></linearGradient><linearGradient id="kb-lion-champagne" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ead8b1"/><stop offset=".35" stop-color="#8c7149"/><stop offset=".75" stop-color="#241f1b"/><stop offset="1" stop-color="#c7a66b"/></linearGradient><linearGradient id="kb-lion-facet-light" x1="0" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#96a7ae"/><stop offset=".3" stop-color="#34434b"/><stop offset=".75" stop-color="#121c22"/><stop offset="1" stop-color="#66777d"/></linearGradient><filter id="kb-lion-blur" x="-250%" y="-350%" width="600%" height="800%"><feGaussianBlur stdDeviation="7"/></filter></defs><g class="kb-lion-facets"><path fill="url(#kb-lion-obsidian)" d="M120 24 103 16 69 30 46 52 33 82 28 116 43 151 49 177 83 211 120 229 157 211 191 177 197 151 212 116 207 82 194 52 171 30 137 16Z"/><path fill="url(#kb-lion-champagne)" opacity=".68" d="M103 16 69 30 46 52 33 82 28 116 43 151 49 177 83 211 120 229 90 207 75 181 51 136 63 112 52 88 63 58 93 38 120 24Z"/><path fill="#28373e" d="M137 16 171 30 194 52 207 82 212 116 197 151 191 177 157 211 120 229 150 207 165 181 189 136 177 112 188 88 177 58 147 38 120 24Z"/><path fill="url(#kb-lion-facet-light)" d="M120 45 93 38 63 58 52 88 89 70 106 88 120 93 134 88 151 70 188 88 177 58 147 38Z"/><path fill="#111b21" d="M120 45 120 93 106 88 89 70 93 38ZM120 45 147 38 151 70 134 88 120 93Z"/><path fill="url(#kb-lion-facet-light)" d="M52 88 63 112 51 136 75 181 93 163 80 147 66 120 88 115 105 123 120 142 106 88 89 70Z"/><path fill="url(#kb-lion-obsidian)" d="M188 88 177 112 189 136 165 181 147 163 160 147 174 120 152 115 135 123 120 142 134 88 151 70Z"/><path fill="#0b151a" d="M106 88 120 93 134 88 135 123 120 142 105 123Z"/><path fill="url(#kb-lion-facet-light)" d="M80 147 105 123 120 142 135 123 160 147 147 163 129 170 120 165 111 170 93 163Z"/><path fill="#060a0e" d="M108 146 120 142 132 146 120 153Z"/><path fill="url(#kb-lion-obsidian)" d="M75 181 93 163 111 170 120 165 129 170 147 163 165 181 139 198 120 213 101 198Z"/><path fill="#c7a66b" opacity=".38" d="M75 181 101 198 120 213 90 183ZM165 181 139 198 120 213 150 183Z"/></g><g class="kb-lion-line"><path d="M120 24L103 16L69 30L46 52L33 82L28 116L43 151L49 177L83 211L120 229"/><path d="M120 24L137 16L171 30L194 52L207 82L212 116L197 151L191 177L157 211L120 229"/></g><g class="kb-lion-line kb-lion-delay"><path d="M120 45L93 38L63 58L52 88L63 112L51 136L75 181L101 198L120 213"/><path d="M120 45L147 38L177 58L188 88L177 112L189 136L165 181L139 198L120 213"/><path d="M62 72L89 70L106 88L120 93L134 88L151 70L178 72"/></g><g class="kb-lion-line kb-lion-last"><path d="M66 120L88 115L105 123L120 142L135 123L152 115L174 120"/><path d="M80 147L93 163L111 170L120 165L129 170L147 163L160 147"/><path d="M108 146L120 151L132 146M120 151L120 170M120 170L105 178M120 170L135 178"/><path d="M91 183L120 206L149 183"/></g><g class="kb-lion-line kb-lion-teal"><path d="M56 96L46 120L62 147M184 96L194 120L178 147"/><path d="M90 207L120 223L150 207"/></g><g class="kb-lion-eye-glow"><ellipse cx="88" cy="119" rx="17" ry="9"/><ellipse cx="152" cy="119" rx="17" ry="9"/></g><g class="kb-lion-eye"><path d="M80 119L91 116L99 119L90 122Z"/><path d="M160 119L149 116L141 119L150 122Z"/></g><path class="kb-lion-beam" d="M20 119H220"/><path class="kb-lion-beam kb-lion-beam-fine" d="M28 116.5H212"/><path class="kb-lion-beam kb-lion-beam-fine" d="M28 121.5H212"/></svg></div><div class="kb-lion-splash-name">LEO <span>MED</span></div><div class="kb-lion-splash-caption">Ciencia · Precisión · Disciplina</div><button type="button" class="kb-lion-splash-skip" data-kb-lion-skip aria-label="Omitir animación de inicio">Omitir</button></div>
+
 <script src="./assets/lion-splash-v01062.js"></script>
   <a class="kb-skip-link" href="#main-content">Saltar al contenido principal</a>
   <div class="app-shell">

@@ -1,43 +1,41 @@
-/* LEO MED · Cinematic Lion v2: Obsidian Cinematic.
- * Decorative, offline-only, first launch per session; no clinical dependencies. */
 .kb-lion-splash[hidden]{display:none!important}
 .kb-lion-splash{
- position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;
- justify-content:center;flex-direction:column;gap:0;isolation:isolate;
- overflow:hidden;background:#050709;color:#e5e9ed;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
- text-align:center;pointer-events:none;animation:kb-lion-splash-hide 2.1s linear both;
- -webkit-tap-highlight-color:transparent;
+position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;
+justify-content:center;flex-direction:column;gap:0;isolation:isolate;
+overflow:hidden;background:#050709;color:#e5e9ed;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+text-align:center;pointer-events:none;animation:kb-lion-splash-hide 2.1s linear both;
+-webkit-tap-highlight-color:transparent;
 }
 .kb-lion-splash::before{content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(ellipse at 47% 40%,rgba(35,83,87,.32),transparent 44%),radial-gradient(ellipse at 63% 32%,rgba(148,112,62,.12),transparent 36%),radial-gradient(ellipse at 50% 50%,#14252c 0%,#050709 66%,#020304 100%);
- animation:kb-lion-atmosphere 2.1s ease-out both;
+background:radial-gradient(ellipse at 47% 40%,rgba(35,83,87,.32),transparent 44%),radial-gradient(ellipse at 63% 32%,rgba(148,112,62,.12),transparent 36%),radial-gradient(ellipse at 50% 50%,#14252c 0%,#050709 66%,#020304 100%);
+animation:kb-lion-atmosphere 2.1s ease-out both;
 }
 .kb-lion-splash::after{content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(110deg,transparent 39%,rgba(199,166,107,.075) 49%,rgba(114,229,232,.055) 51%,transparent 61%);
- transform:translateX(-100%);animation:kb-lion-sweep 2.1s ease-in-out both;
+background:linear-gradient(110deg,transparent 39%,rgba(199,166,107,.075) 49%,rgba(114,229,232,.055) 51%,transparent 61%);
+transform:translateX(-100%);animation:kb-lion-sweep 2.1s ease-in-out both;
 }
 .kb-lion-splash-stage{width:min(76vw,310px,40vh);height:min(76vw,310px,40vh);width:min(76vw,310px,40dvh);height:min(76vw,310px,40dvh);position:relative;z-index:1;animation:kb-lion-stage 2.1s cubic-bezier(.16,.75,.25,1) both}
 .kb-lion-splash-stage::before,.kb-lion-splash-stage::after{content:"";position:absolute;inset:-9%;border:1px solid rgba(199,166,107,.10);border-radius:50%;pointer-events:none;animation:kb-lion-ring 2.1s ease-out both}
 .kb-lion-splash-stage::after{inset:-18%;border-style:solid;border-color:rgba(114,229,232,.055);animation:kb-lion-orbit 2.1s ease-out both}
 .kb-lion-splash-mark{position:relative;z-index:1;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 30px rgba(0,0,0,.65))}
 .kb-lion-splash-mark .kb-lion-line{
- fill:none;stroke:url(#kb-lion-silver);stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;
- stroke-dasharray:460;stroke-dashoffset:460;
- animation:kb-lion-stroke 0.86s cubic-bezier(.2,.7,.2,1) .18s both;
+fill:none;stroke:url(#kb-lion-silver);stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;
+stroke-dasharray:460;stroke-dashoffset:460;
+animation:kb-lion-stroke 0.86s cubic-bezier(.2,.7,.2,1) .18s both;
 }
 .kb-lion-splash-mark .kb-lion-line.kb-lion-delay{animation-delay:.28s}
 .kb-lion-splash-mark .kb-lion-line.kb-lion-last{animation-delay:.39s;stroke-width:1.15}
 .kb-lion-splash-mark .kb-lion-line.kb-lion-teal{stroke:#72e5e8;stroke-width:1.2;animation-delay:.45s}
 .kb-lion-splash-mark .kb-lion-eye{
- fill:#d9fbff;opacity:0;filter:drop-shadow(0 0 5px #44dfe9) drop-shadow(0 0 12px #0fc7df);
- animation:kb-lion-eyes 2.1s ease-out both;
+fill:#d9fbff;opacity:0;filter:drop-shadow(0 0 5px #44dfe9) drop-shadow(0 0 12px #0fc7df);
+animation:kb-lion-eyes 2.1s ease-out both;
 }
 .kb-lion-splash-mark .kb-lion-eye-glow{fill:#72e5e8;opacity:0;filter:url(#kb-lion-blur);animation:kb-lion-eye-halo 2.1s ease-out both}
 .kb-lion-splash-mark .kb-lion-beam{
- fill:none;stroke:url(#kb-lion-light);stroke-width:1.25;stroke-linecap:round;
- transform-origin:50% 50%;transform:scaleX(.02);opacity:0;
- filter:drop-shadow(0 0 5px rgba(106,241,252,.45));
- animation:kb-lion-headlight 2.1s cubic-bezier(.12,.8,.3,1) both;
+fill:none;stroke:url(#kb-lion-light);stroke-width:1.25;stroke-linecap:round;
+transform-origin:50% 50%;transform:scaleX(.02);opacity:0;
+filter:drop-shadow(0 0 5px rgba(106,241,252,.45));
+animation:kb-lion-headlight 2.1s cubic-bezier(.12,.8,.3,1) both;
 }
 .kb-lion-splash-mark .kb-lion-beam-fine{stroke-width:.35;opacity:0;animation:kb-lion-headlight 2.1s ease-out both}
 .kb-lion-splash-name{z-index:1;margin:22px 0 0;color:#e5e9ed;font-size:clamp(29px,8vw,48px);font-weight:650;letter-spacing:.22em;line-height:1.2;opacity:0;animation:kb-lion-title 2.1s cubic-bezier(.2,.7,.2,1) both}
@@ -47,7 +45,6 @@
 .kb-lion-splash-skip{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;z-index:2;border:1px solid rgba(149,187,202,.28);background:rgba(18,27,32,.7);color:#cce5e9;border-radius:999px;padding:8px 18px;font:700 12px/1.4 ui-sans-serif,system-ui,sans-serif;cursor:pointer;pointer-events:auto;min-height:44px;touch-action:manipulation}
 .kb-lion-splash-skip:focus-visible{outline:3px solid #7ef4e5;outline-offset:3px}
 .kb-lion-splash.kb-lion-splash-closing{animation:none;transition:opacity .13s ease-out;opacity:0;pointer-events:none}
-/* Soft atmosphere uses two composited gradients; no video, canvas, fonts or network. */
 .kb-lion-mist{position:absolute;inset:-15%;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 25% 43%,rgba(76,121,127,.14),transparent 33%),radial-gradient(ellipse at 77% 56%,rgba(141,112,78,.09),transparent 30%);opacity:0;animation:kb-lion-mist 2.1s ease-out both}
 .kb-lion-facets{opacity:0;animation:kb-lion-facets 2.1s cubic-bezier(.22,.75,.3,1) both}
 @keyframes kb-lion-mist{0%{opacity:0;transform:translate(-3%,2%) scale(1.06)}40%,82%{opacity:.85}100%{opacity:.5;transform:translate(3%,-2%) scale(1.12)}}
@@ -68,15 +65,15 @@
 @media(max-width:360px){.kb-lion-splash-name{font-size:27px}.kb-lion-splash-caption{font-size:9px;letter-spacing:.16em}}
 @media(max-height:430px){.kb-lion-splash-stage{width:30vh;height:30vh}.kb-lion-splash-name{margin-top:15px;font-size:24px}.kb-lion-splash-caption{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){
- .kb-lion-splash{display:none!important}
- .kb-lion-splash *,.kb-lion-splash::before,.kb-lion-splash::after,.kb-lion-splash-stage::before,.kb-lion-splash-stage::after{animation:none!important;transition:none!important}
+.kb-lion-splash{display:none!important}
+.kb-lion-splash *,.kb-lion-splash::before,.kb-lion-splash::after,.kb-lion-splash-stage::before,.kb-lion-splash-stage::after{animation:none!important;transition:none!important}
 }
 @media(forced-colors:active){
- .kb-lion-splash{background:Canvas;color:CanvasText}
- .kb-lion-splash::before,.kb-lion-splash::after,.kb-lion-splash-stage::before,.kb-lion-splash-stage::after{display:none}
- .kb-lion-splash-name,.kb-lion-splash-name span,.kb-lion-splash-caption{color:CanvasText}
- .kb-lion-splash-skip{border:1px solid CanvasText;color:CanvasText;background:Canvas}
- .kb-lion-splash-mark .kb-lion-line{stroke:CanvasText}
- .kb-lion-facets,.kb-lion-mist,.kb-lion-eye-glow,.kb-lion-beam{display:none}
- .kb-lion-eye{fill:CanvasText}
+.kb-lion-splash{background:Canvas;color:CanvasText}
+.kb-lion-splash::before,.kb-lion-splash::after,.kb-lion-splash-stage::before,.kb-lion-splash-stage::after{display:none}
+.kb-lion-splash-name,.kb-lion-splash-name span,.kb-lion-splash-caption{color:CanvasText}
+.kb-lion-splash-skip{border:1px solid CanvasText;color:CanvasText;background:Canvas}
+.kb-lion-splash-mark .kb-lion-line{stroke:CanvasText}
+.kb-lion-facets,.kb-lion-mist,.kb-lion-eye-glow,.kb-lion-beam{display:none}
+.kb-lion-eye{fill:CanvasText}
 }
