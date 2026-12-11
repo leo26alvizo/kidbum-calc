@@ -48,7 +48,7 @@ const context={
 vm.runInNewContext(sw+'\nself.__offlineAssets=CORE_ASSETS;',context,{timeout:3000});
 const packed=Array.from(self.__offlineAssets);
 const packedSet=new Set(packed);
-const mustHave=['clinical-intelligence.html','pediatria-sample.html','assets/pediatria-sample-v01095.js','assets/pediatria-sample-ui-v01095.js','assets/neurologia-algoritmos-portada.webp','algoritmos-oftalmologia.html','assets/oftalmologia-algoritmos-core-v01075.js','assets/oftalmologia-algoritmos-ui-v01075.js','assets/oftalmologia-algoritmos-v01075.css',
+const mustHave=['assets/cpss-face.webp','assets/cpss-arm.webp','assets/cpss-speech.webp','clinical-intelligence.html','pediatria-sample.html','assets/pediatria-sample-v01095.js','assets/pediatria-sample-ui-v01095.js','assets/neurologia-algoritmos-portada.webp','algoritmos-oftalmologia.html','assets/oftalmologia-algoritmos-core-v01075.js','assets/oftalmologia-algoritmos-ui-v01075.js','assets/oftalmologia-algoritmos-v01075.css',
  'index.html','expansion-20.html','geriatria-escalas.html','hepatologia-indices.html','guardia-pro.html','escalas-cardioembolia.html',
  'capurro.html','wallace-adultos.html','snnoop10.html','pharma-pro.html','pediatria-evaluacion-rapida.html',
  'documentacion.html','historia-pediatria.html','atlas-gallery.html',
@@ -88,7 +88,8 @@ assert.ok(eyeSize<256*1024,'Original ophthalmology cover size');
 // Compact numeric tables: allow 64 KiB above prior subtotal, retain hard 26 MiB total.
 const ciBytes=fs.statSync('clinical-intelligence.html').size;
 assert.ok(ciBytes<64*1024,'Clinical Intelligence adaptive UI size ceiling');
-assert.ok(sourceSize-otoSize-eyeSize-ciBytes<24*1024*1024+128*1024+4*1024,'Existing non-otoscopy/non-cover budget plus 4 KiB integration');
+const cpssBytes=['face','arm','speech'].reduce((n,k)=>n+fs.statSync('assets/cpss-'+k+'.webp').size,0);assert.ok(cpssBytes<8*1024,'CPSS source illustration budget');
+assert.ok(sourceSize-otoSize-eyeSize-ciBytes-cpssBytes<24*1024*1024+128*1024+12*1024,'Existing pack plus bounded CI/CPSS UI integration');
 assert.ok(otoSize<2*1024*1024,'Otoscopic educational images exceed 2 MiB');
 assert.ok(sourceSize<26*1024*1024,'Expanded offline pack exceeds 26 MiB');
 assert.ok(sourceSize>8*1024*1024,'HD anatomical image was not bundled');
