@@ -87,7 +87,7 @@ const eyeSize=fs.statSync('assets/oftalmologia-portada-original.webp').size;
 assert.ok(eyeSize<256*1024,'Original ophthalmology cover size');
 // Compact numeric tables: allow 64 KiB above prior subtotal, retain hard 26 MiB total.
 const ciBytes=fs.statSync('clinical-intelligence.html').size;
-assert.ok(ciBytes<32*1024,'Clinical Intelligence pilot size ceiling');
+assert.ok(ciBytes<40*1024,'Clinical Intelligence interactive UI size ceiling');
 assert.ok(sourceSize-otoSize-eyeSize-ciBytes<24*1024*1024+128*1024+4*1024,'Existing non-otoscopy/non-cover budget plus 4 KiB integration');
 assert.ok(otoSize<2*1024*1024,'Otoscopic educational images exceed 2 MiB');
 assert.ok(sourceSize<26*1024*1024,'Expanded offline pack exceeds 26 MiB');
