@@ -13,7 +13,11 @@ const origin='https://leo26alvizo.github.io/kidbum-calc/';
 const normalized=x=>new URL(typeof x==='string'?x:x.url,origin).href;
 assert.match(home,new RegExp("kidbum-app-version\" content=\""+releasePattern+"\""));
 assert.match(pharma,new RegExp("kidbum-app-version\" content=\""+releasePattern+"\""));
+for(const page of fs.readdirSync('.').filter(p=>p.endsWith('.html'))){const html=fs.readFileSync(page,'utf8');const version=html.match(/<meta name="kidbum-app-version" content="([0-9.]+)"/);if(version)assert.match(version[1],new RegExp('^'+releasePattern+'$'),page+' global release metadata');}
 assert.match(home,/assets\/pwa-update-v01060\.js/);
+assert.match(sw,new RegExp("const RELEASE='"+releasePattern+"'"));
+assert.match(updater,new RegExp("const VERSION='"+releasePattern+"'"));
+assert.match(pharma,new RegExp('v'+releasePattern+' · Pharma PRO'));
 assert.match(home,/href="\.\/actualizar\.html"/);
 assert.match(home,/KidBumUpdater\?\.checkNow\(\)/);
 assert.match(marker,new RegExp("KidBumPublicRelease = '"+releasePattern+"'"));

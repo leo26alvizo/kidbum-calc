@@ -1,3 +1,9 @@
+# LEO MED v0.15.0 · NEXUS y Cincinnati Visual
+
+Publicación consolidada del 11/12/2026. Catálogo de 205 calculadoras únicas (22 de Urgencias y Terapia Intensiva), según la prueba de registro. NEXUS / Clinical Intelligence incluye diez rutas para adultos no gestantes, 98 hallazgos, atlas corporal interactivo, preguntas adaptativas, exploración por hipótesis y alarmas persistentes. Cincinnati incluye las tres fotografías aportadas por el usuario, selección táctil, alerta ante cualquier criterio positivo incluso con evaluación incompleta y acceso desde Guardia y NEXUS. Se conservan la introducción cinematográfica de 2.95 s, la ubicación de SNNOOP10 en Neurología y la navegación reorganizada. Medicina Legal sigue disponible por categoría y búsqueda, sin tarjeta destacada de inicio.
+
+Versión visible, marcador de actualización, Pharma PRO y Service Worker sincronizados; integridad offline y preferencias locales conservadas. Apoyo educativo: las pruebas de software no equivalen a validación clínica independiente. No se incorporan nuevas recomendaciones clínicas en esta publicación.
+
 # Clinical Intelligence · Adaptive Edition
 
 Diez rutas para adultos no gestantes: explorador de signos y síntomas con asociaciones cualitativas, preguntas sugeridas dinámicamente, causas graves siempre visibles, alerta persistente y esquemas vectoriales originales. No se infiere probabilidad, descarte, diagnóstico definitivo ni tratamiento. Las asociaciones se derivan de los hallazgos descritos en las rutas originales; fuentes clínicas por ruta, revisión clínica independiente pendiente. No se conservan respuestas ni se envían datos.
