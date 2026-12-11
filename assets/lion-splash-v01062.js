@@ -1,4 +1,4 @@
-/* Lion Awakening · short, optional decorative splash on cold app launch.
+/* Cinematic Lion v2 · short, optional decorative splash on cold app launch.
    Never stores entered health data or modifies clinical engine/UI state. */
 (function(){
  'use strict';
@@ -39,5 +39,5 @@
  document.addEventListener('keydown',onKey);
  window.addEventListener('pagehide',finish,{once:true});
  // Fixed upper bound: a slow/failed clinical script cannot trap the screen.
- timer=setTimeout(finish,2850);
+ timer=setTimeout(finish,2150);
 })();
