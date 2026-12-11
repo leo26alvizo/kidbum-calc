@@ -48,7 +48,7 @@ const context={
 vm.runInNewContext(sw+'\nself.__offlineAssets=CORE_ASSETS;',context,{timeout:3000});
 const packed=Array.from(self.__offlineAssets);
 const packedSet=new Set(packed);
-const mustHave=['pediatria-sample.html','assets/pediatria-sample-v01095.js','assets/pediatria-sample-ui-v01095.js','assets/neurologia-algoritmos-portada.webp','algoritmos-oftalmologia.html','assets/oftalmologia-algoritmos-core-v01075.js','assets/oftalmologia-algoritmos-ui-v01075.js','assets/oftalmologia-algoritmos-v01075.css',
+const mustHave=['clinical-intelligence.html','pediatria-sample.html','assets/pediatria-sample-v01095.js','assets/pediatria-sample-ui-v01095.js','assets/neurologia-algoritmos-portada.webp','algoritmos-oftalmologia.html','assets/oftalmologia-algoritmos-core-v01075.js','assets/oftalmologia-algoritmos-ui-v01075.js','assets/oftalmologia-algoritmos-v01075.css',
  'index.html','expansion-20.html','geriatria-escalas.html','hepatologia-indices.html','guardia-pro.html','escalas-cardioembolia.html',
  'capurro.html','wallace-adultos.html','snnoop10.html','pharma-pro.html','pediatria-evaluacion-rapida.html',
  'documentacion.html','historia-pediatria.html','atlas-gallery.html',
@@ -70,7 +70,7 @@ for(const match of external){
  assert.ok(packedSet.has(cover)||fs.existsSync(cover),'Missing image for '+match[1]);
 }
 // Every local script referenced by an alternate tool must be available offline.
-const pages=['index.html','expansion-20.html','geriatria-escalas.html','hepatologia-indices.html','escalas-cardioembolia.html',
+const pages=['clinical-intelligence.html','index.html','expansion-20.html','geriatria-escalas.html','hepatologia-indices.html','escalas-cardioembolia.html',
  'capurro.html','wallace-adultos.html','snnoop10.html','pediatria-evaluacion-rapida.html',
  'documentacion.html','historia-pediatria.html','atlas-gallery.html','ortopedia.html','neurologia.html','algoritmos-neurologia.html','guardia-pro.html','enarm.html','enarm-direct.html','enarm-visual.html','pharma-pro.html','algoritmos-pediatria.html','algoritmos-urgencias.html','algoritmos-oftalmologia.html','algoritmos-ortopedia.html','pediatria-pas.html','pediatria-essential.html','medicina-legal.html'];
 for(const p of pages){
@@ -86,7 +86,9 @@ const otoSize=packed.filter(p=>/\/enarm-clinical\/oto-\d+\.jpg$/.test(p)).reduce
 const eyeSize=fs.statSync('assets/oftalmologia-portada-original.webp').size;
 assert.ok(eyeSize<256*1024,'Original ophthalmology cover size');
 // Compact numeric tables: allow 64 KiB above prior subtotal, retain hard 26 MiB total.
-assert.ok(sourceSize-otoSize-eyeSize<24*1024*1024+128*1024,'Non-otoscopy/non-cover pack exceeds 24 MiB + 128 KiB');
+const ciBytes=fs.statSync('clinical-intelligence.html').size;
+assert.ok(ciBytes<32*1024,'Clinical Intelligence pilot size ceiling');
+assert.ok(sourceSize-otoSize-eyeSize-ciBytes<24*1024*1024+128*1024+4*1024,'Existing non-otoscopy/non-cover budget plus 4 KiB integration');
 assert.ok(otoSize<2*1024*1024,'Otoscopic educational images exceed 2 MiB');
 assert.ok(sourceSize<26*1024*1024,'Expanded offline pack exceeds 26 MiB');
 assert.ok(sourceSize>8*1024*1024,'HD anatomical image was not bundled');
