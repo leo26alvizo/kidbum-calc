@@ -1,4 +1,8 @@
-# Clinical Intelligence · Adaptive Edition
+# LEO MED v0.15.0 · NEXUS y Cincinnati Visual
+
+Publicación consolidada del 11/12/2026. Incluye NEXUS (10 rutas de razonamiento clínico y 98 hallazgos, atlas corporal, hipótesis cualitativas y preguntas adaptativas), Cincinnati CPSS visual (tres fotografías aportadas por el usuario, controles táctiles y alerta positiva inmediata), apertura cinematográfica de 2.95 s, estudio guiado de Pediatría BOARD, SNNOOP10 dentro de Neurología y retiro de la tarjeta destacada de Medicina Legal sin eliminar sus herramientas. Catálogo: 205 calculadoras. Sin cambios adicionales a fórmulas, dosis o contenido clínico en esta consolidación. Las pruebas de software no equivalen a validación clínica independiente. Caché offline y marcador público de versión sincronizados.
+
+## Clinical Intelligence · Adaptive Edition
 
 Diez rutas para adultos no gestantes: explorador de signos y síntomas con asociaciones cualitativas, preguntas sugeridas dinámicamente, causas graves siempre visibles, alerta persistente y esquemas vectoriales originales. No se infiere probabilidad, descarte, diagnóstico definitivo ni tratamiento. Las asociaciones se derivan de los hallazgos descritos en las rutas originales; fuentes clínicas por ruta, revisión clínica independiente pendiente. No se conservan respuestas ni se envían datos.
 
