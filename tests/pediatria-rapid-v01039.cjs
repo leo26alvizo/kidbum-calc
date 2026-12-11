@@ -52,7 +52,7 @@ for(const path of ['pediatria-evaluacion-rapida.html','assets/pediatria-rapid-co
 for(const code of ['pediatrictep','woodferres','kramer'])assert.ok(home.includes("id:'"+code+"'"),code);
 for(const hash of ['#tep','#wood','#kramer'])assert.ok(home.includes("pediatria-evaluacion-rapida.html"+hash));
 assert.match(home,new RegExp("content=\""+currentReleasePattern+"\""));
-assert.match(page,/content="0\.10\.41"/);
+assert.match(page,new RegExp('kidbum-app-version" content="'+require('node:fs').readFileSync('release-check.js','utf8').match(/KidBumPublicRelease\s*=\s*'([0-9.]+)'/)[1].replace(/\./g,'\\.')+'"'));
 assert.match(sw,/pediatria-rapid-v01039/);
 const imageBytes=fs.readFileSync('assets/kramer-bebe-referencia-v01040.jpg');
 assert.equal(imageBytes.length,174636,'Original user image bytes preserved');

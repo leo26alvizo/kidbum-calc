@@ -84,7 +84,7 @@ assert.equal(fresh.KidBumPediatricDrugReferences.find('adrenalina','anafilaxia',
 const js=read(peds[4]),view=read('assets/pediatric-drug-references-ui-v01055.js'),page=read('algoritmos-pediatria.html'),pharmaPage=read('pharma-pro.html'),algUI=read('assets/pediatria-algoritmos-ui-v01051.js'),pharmaUI=read('assets/pharma-pro-ui.js'),css=read('assets/pediatric-drug-references-v01055.css'),sw=read('sw.js');
 assert.doesNotMatch(js,/\bfetch\s*\(|XMLHttpRequest|sessionStorage|localStorage|innerHTML|eval\s*\(/);
 assert.doesNotMatch(view,/\bfetch\s*\(|XMLHttpRequest|sessionStorage|localStorage|innerHTML|eval\s*\(/);
-assert.match(page,/kidbum-app-version" content="0\.10\.55"/);
+assert.match(page,new RegExp('kidbum-app-version" content="'+require('node:fs').readFileSync('release-check.js','utf8').match(/KidBumPublicRelease\s*=\s*'([0-9.]+)'/)[1].replace(/\./g,'\\.')+'"'));
 assert.match(page,/28 rutas \+ 29 fichas/);
 assert.match(page,/pediatric-drug-references-v01055\.js/);
 assert.match(page,/pediatric-drug-references-ui-v01055\.js/);

@@ -131,7 +131,7 @@ assert.match(home,/algoritmos-urgencias\.html/);
 assert.match(home,/const cards=algCard\+emergencyAlgCard/);
 assert.match(home,/data-ped-alg/,'Pediatric specialty tile must remain unaffected');
 assert.match(home,new RegExp("kidbum-app-version\" content=\""+currentReleasePattern+"\""));
-assert.match(page,/kidbum-app-version" content="0\.10\.56"/);
+assert.match(page,new RegExp('kidbum-app-version" content="'+require('node:fs').readFileSync('release-check.js','utf8').match(/KidBumPublicRelease\s*=\s*'([0-9.]+)'/)[1].replace(/\./g,'\\.')+'"'));
 assert.match(page,/40 rutas clínicas/);assert.match(page,/id="tach-reference"/);for(const id of ['paro-adulto','bradicardia-adulto','post-paro'])assert.ok(page.includes('data-acls-reference="'+id+'"'));for(const key of ['biphasic','epi','atropine','dopamine','spo2','map','temp','prognosis'])assert.ok(page.includes('data-acls-value="'+key+'"'));for(const [id,j] of [['af','200 J'],['flutter','200 J'],['narrow','100 J'],['mono','100 J'],['poly','Alta energía']])assert.match(page,new RegExp('data-energy="'+id+'"[^]*?<b>'+j+'</b>'));
 assert.match(page,/data-category="UCI y soporte"/);
 assert.match(page,/data-category="Trauma y toxicología"/);
