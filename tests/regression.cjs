@@ -281,7 +281,7 @@ const cardiologiaTests=[
  ['Original Cardiology image is present',()=>assert.ok(fs.existsSync('assets/cardiologia-portada.jpg'))],
  ['Original Cardiology image available offline',()=>assert.ok(swSource.includes("'./assets/cardiologia-portada.jpg'"))],
  ['Cardiology category has identical full width card dimensions',()=>assert.ok(html.includes("c==='Cardiología'?' atlas-gineco-feature atlas-cardiologia-feature'"))],
- ['Cardiology category uses supplied JPEG',()=>assert.ok(html.includes('src="./assets/cardiologia-portada.jpg"'))],
+ ['Cardiology category uses supplied JPEG',()=>assert.ok(html.includes('src="./assets/cardiologia-portada-usuario.webp"'))],
  ['Cardiology image shares photo class of other cards',()=>assert.ok(html.includes('atlas-gineco-photo atlas-cardiologia-photo'))],
  ['Cardiology preserves no filter and full opacity',()=>assert.match(html,/\.atlas-cardiologia-feature \.atlas-cardiologia-photo\{[\s\S]*?filter:none!important/)],
  ['All previous 52 calculators preserved',()=>assert.equal((legacyCalculatorCount-ctx.KidBumCritical.ids.length-ctx.KidBumCriticalAdvanced.ids.length)-ctx.KidBumCardio.ids.length-ctx.KidBumNeuro.ids.length-ctx.KidBumNeurologyAdvanced.ids.length,52)]
@@ -316,7 +316,7 @@ const anthropometryPhotoTests=[
  ['Anthropometry photograph displays without cropping',()=>assert.match(html,/\.atlas-antropometria-feature \.atlas-antropometria-photo \{[\s\S]*?object-fit:contain/)],
  ['Anthropometry image available offline',()=>assert.ok(swSource.includes("'./assets/antropometria-portada.jpg'"))],
  ['Original 52 clinical tools preserved',()=>assert.equal((legacyCalculatorCount-ctx.KidBumCritical.ids.length-ctx.KidBumCriticalAdvanced.ids.length)-ctx.KidBumCardio.ids.length-ctx.KidBumNeuro.ids.length-ctx.KidBumNeurologyAdvanced.ids.length,52)],
- ['Other category photos retained',()=>assert.ok(html.includes('src="./assets/gastroenterologia-portada.webp"')&&html.includes('src="./assets/cardiologia-portada.jpg"'))]
+ ['Other category photos retained',()=>assert.ok(html.includes('src="./assets/gastroenterologia-portada.webp"')&&html.includes('src="./assets/cardiologia-portada-usuario.webp"'))]
 ];
 t.push(...anthropometryPhotoTests);
 
@@ -539,7 +539,7 @@ const cardiologyTests=[
  ['Existing 58 preserved',()=>assert.equal((legacyCalculatorCount-ctx.KidBumCritical.ids.length-ctx.KidBumCriticalAdvanced.ids.length)-ctx.KidBumCardio.ids.length,58)],
  ['Wells DVT appears in Cardiología without duplication',()=>assert.ok(html.includes("id:'wellsdvt',title:'Wells para TVP',category:'Cardiología'"))],
  ['Wells PE appears in Cardiología without duplication',()=>assert.ok(html.includes("id:'wellspe',title:'Wells para embolia pulmonar',category:'Cardiología'"))],
- ['Original cardiology photograph remains',()=>assert.ok(html.includes('src="./assets/cardiologia-portada.jpg"'))],
+ ['Supplied cardiology artwork on specialty cover',()=>assert.ok(html.includes('src="./assets/cardiologia-portada-usuario.webp"'))],
  ['Selected app icon remains',()=>assert.ok(html.includes('obsidian-lion-192.png'))],
  ['Historical PCE 2013 reference visible',()=>assert.ok(html.includes('https://pmc.ncbi.nlm.nih.gov/articles/PMC4700825/'))],
  ['Current PREVENT 2026 replacement disclosed',()=>assert.ok(html.includes('https://professional.heart.org/en/science-news/2026-guideline-on-the-management-of-dyslipidemia/top-things-to-know'))]
@@ -648,7 +648,7 @@ const phase2=[
  ['SOFA-2 and CAM-ICU accessible in Guardia',()=>assert.ok(html.includes("ids:['pafi','rox','rass','camicu','sofa2','news2']"))],
  ['SOFA-2 JAMA 2025 paper linked',()=>assert.ok(html.includes('https://jamanetwork.com/journals/jama/fullarticle/2840822'))],
  ['CAM-ICU Vanderbilt source linked',()=>assert.ok(html.includes('https://www.vumc.org/cvicu/sites/default/files/2020-02/CAM-ICU-flowsheet.pdf'))],
- ['Original author artwork retained',()=>assert.ok(html.includes('src="./assets/neurologia-portada.jpg"')&&html.includes('src="./assets/cardiologia-portada.jpg"'))]
+ ['Original author artwork retained',()=>assert.ok(html.includes('src="./assets/neurologia-portada.jpg"')&&html.includes('src="./assets/cardiologia-portada-usuario.webp"'))]
 ];
 const so0={adult:'yes',confirm:'yes',brain:'0',resp:'0',cv:'0',liver:'0',kidney:'0',hemo:'0'};
 phase2.push(
@@ -687,7 +687,7 @@ const urgenciasOriginalTests=[
  ['Urgencias original photo displayed fully',()=>assert.ok(html.includes('object-fit:contain;object-position:50% 50%'))],
  ['Urgencias image no visual filters',()=>assert.ok(html.includes('filter:none!important'))],
  ['Original JPG is available offline',()=>assert.ok(swSource.includes("'./assets/urgencias-portada.jpg'"))],
- ['Other clinical feature photos preserved',()=>assert.ok(html.includes('src="./assets/cardiologia-portada.jpg"')&&html.includes('src="./assets/neurologia-portada.jpg"'))],
+ ['Other clinical feature photos preserved',()=>assert.ok(html.includes('src="./assets/cardiologia-portada-usuario.webp"')&&html.includes('src="./assets/neurologia-portada.jpg"'))],
  ['Previous 68 calculators preserved',()=>assert.equal(legacyCalculatorCount,68)],
  ['Modo Guardia retained in desktop sidebar',()=>assert.ok(html.includes("['guard','✚','Modo Guardia']")&&html.includes("if(screen==='guard'){renderGuard();return;}"))],
  ['Selected app icon retained',()=>assert.ok(html.includes('obsidian-lion-192.png'))]
