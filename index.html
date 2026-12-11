@@ -2159,7 +2159,7 @@ function renderHome(full){
  const catBlock=el('#atlas-categories');
  catBlock.hidden=!featured;
  if(featured){
-  const ordered=['Pediatría','Oftalmología','Ortopedia','Urgencias y Terapia Intensiva','Neurología y Raquimedular','Cardiología','Medicina Legal y Forense','Gastroenterología','Geriatría','Ginecología y obstetricia','Química clínica','Escalas clínicas','Función renal','Hemodinámica','Hepatología','Antropometría','Endocrinología y Diabetes'];
+  const ordered=['Pediatría','Oftalmología','Ortopedia','Urgencias y Terapia Intensiva','Neurología y Raquimedular','Cardiología','Gastroenterología','Geriatría','Ginecología y obstetricia','Química clínica','Escalas clínicas','Función renal','Hemodinámica','Hepatología','Antropometría','Endocrinología y Diabetes'];
   catBlock.innerHTML=ordered.map(c=>{
     const count=calculatorCount(c);
     const artId=atlas.categoryMap[c]||'gcs';
