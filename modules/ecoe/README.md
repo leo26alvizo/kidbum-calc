@@ -22,3 +22,6 @@ Adapts LEO MED's `assets/pwa-update-v01060.js`, `release-check.js`, and recovery
 
 ## v0.3.2 — Continuidad de evaluación
 Cada intento nuevo tiene un identificador local estable. Reabrir y guardar una rúbrica actualiza el registro sin duplicarlo; el total torácico permanece separado. Si falla el almacenamiento, la revisión queda abierta. El resumen distingue evaluaciones guardadas, pendientes y con cambios sin guardar; advierte antes de salir. Los registros anteriores se conservan. Sin cambios clínicos ni de ponderación. Pendiente verificación real de navegador y revisión del despliegue.
+
+## v0.3.3 — Segundo caso de Abdomen
+AB02: paciente ficticio Alejandro, 26 años, dolor abdominal de 36 h y apendicitis complicada. Foto proporcionada por propietario, optimizada a WebP 384×288 sin generación ni alteración de la escena; no es evidencia clínica. Selector de casos dentro de Abdomen y circuito de cinco módulos con una variante por módulo. Referencia WSES 2025 publicada en 2026; revisión clínica institucional pendiente. Historial identifica caso; imagen local y precache con SHA-256. No cambia la rúbrica.
