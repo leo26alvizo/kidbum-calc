@@ -34,3 +34,6 @@ AB03: Emmanuel, 24 years old. Original photograph, case findings and assessment 
 
 ## v0.4.4 — LEO MED cover
 Uses the exact original approved LEO MED cover from main: assets/kidbum-portada-emm.png, blob e86293bb78f6377cfe7253ddb87016d2a9075d94 (1536×1024). The ECOE PRO heading is live text below the complete image to avoid overlapping its embedded wording. Offline integrity checked; no changes to cases or main.
+
+## v0.4.6 — Unified ECOE PRO cover
+Original user-supplied school photo (1536 × 1536 WebP, 175520 bytes) preserved byte-for-byte. One responsive 3:2 card with live ECOE PRO heading, navy gradient and author credit; no white frame or second panel. The viewport crops the photo without altering the stored master. Offline integrity and version marker updated. No clinical changes; v0.4.5 assessment review remains separate.
