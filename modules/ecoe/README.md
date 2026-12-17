@@ -16,3 +16,6 @@ Original local SVG scenes (illustrative, not clinical images), six phases, group
 
 ## v0.3 — Clinical Cinema
 Five original AI-generated synthetic patient scenes and one clinic cover, stored locally as SVG-contained WebP. They are contextual artwork, never diagnostic evidence. Compact mobile header, image station cards, six fully visible phase controls, compact urgency/mentor panels and adjusted case-specific visual shortcuts. No clinical data or score changes. No third-party image URLs. Browser/physical skill verification remains pending.
+
+## v0.3.1 — Acerca de y mantenimiento
+Adapts LEO MED's `assets/pwa-update-v01060.js`, `release-check.js`, and recovery UX; reuses `assets/theme-chrome-v01036.js` verbatim as `theme-chrome.js`. Separate marker, version, service worker scope and cache namespace. SHA-256 verifies each offline resource before install succeeds. Retry preserves completed files in the new cache and previous installation. Activation and reload are explicit when user is at home; never reload during active station or review. Version marker stays outside SW cache. Browser PWA update validation pending. No clinical changes and no main changes.
