@@ -7,4 +7,12 @@
  return {domains,earned:all,observed:possible,total:complete?Math.round(all*100)/100:null,complete};
 }
 function evidence(items,log){return items.map(x=>({label:x.label,done:x.keys.every(k=>log.includes(k)),critical:!!x.critical}));}
-const api={rubric,thorax,score,evidence};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOE=api;})(typeof globalThis==='object'?globalThis:this);
+// A station attempt has one stable history record; re-evaluation replaces it.
+function upsertHistory(history,record,limit=100){
+ if(!Array.isArray(history)||!record||typeof record.id!=='string'||!record.id)throw new TypeError('Invalid history record');
+ const existing=history.findIndex(x=>x&&x.id===record.id);
+ const result=history.filter(x=>x&&x.id!==record.id);
+ result.splice(existing<0?0:Math.min(existing,result.length),0,{...record});
+ return result.slice(0,limit);
+}
+const api={rubric,thorax,score,evidence,upsertHistory};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOE=api;})(typeof globalThis==='object'?globalThis:this);
