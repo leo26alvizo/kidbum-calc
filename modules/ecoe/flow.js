@@ -1,0 +1,19 @@
+'use strict';
+(function(root){
+const phases=['Recepción','Anamnesis','Exploración','Estudios','Razonamiento','Conducta'];
+const hints=['Preséntate, explica tu función y comprueba si hay una urgencia.','Caracteriza el síntoma principal, síntomas asociados, antecedentes, fármacos y alergias.','Explica la exploración, pide consentimiento y verbaliza higiene. Explora sistemáticamente sin retrasar la atención urgente.','Solicita pruebas que respondan a una pregunta clínica. No demores intervenciones urgentes por estudios innecesarios.','Sintetiza, jerarquiza, interpreta los hallazgos y fundamenta tus hipótesis.','Prioriza seguridad, tratamiento, reevaluación y destino del paciente.'];
+function groups(c,common,p){
+if(p===0)return [['Profesionalismo',common.slice(0,2)]];
+if(p===1)return [['Padecimiento actual',c.history.slice(0,2)],['Otros datos',c.history.slice(2).filter(a=>a[0]!=='meds')],['Antecedentes y tratamiento',c.history.filter(a=>a[0]==='meds')]].filter(g=>g[1].length);
+if(p===2)return [['Preparación',common.slice(2,4)],['Maniobras',c.exam]];
+if(p===3)return [['Estudios disponibles',c.tests]];
+if(p===5)return [['Conducta clínica',c.decisions]];
+return []}
+const locations={vitals:[82,22],general:[50,13],heart:[53,35],lung:[44,35],percussion:[59,40],abd:[50,52],pelvic:[50,65],ausc:[42,48],perc:[58,49],palp:[51,57],cranial:[50,18],motor:[65,58],nihss:[35,24],hydr:[48,28]};
+function regions(c){return c.exam.filter(a=>locations[a[0]]).map(a=>({action:a,x:locations[a[0]][0],y:locations[a[0]][1]}))}
+function immediate(c){return c.decisions.filter(a=>['urgent','resus','broncho','reperf','swallow','support','ors','delay','asp','sedate','mtx','abx','feeding','review','return'].includes(a[0]))}
+function canPause(mode){return mode==='practice'}
+function canGuide(mode){return mode==='practice'}
+function remaining(deadline,now,pausedAt){return Math.max(0,Math.ceil((deadline-(pausedAt??now))/1000))}
+const api={phases,hints,groups,regions,immediate,canPause,canGuide,remaining};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOEFlow=api;
+})(typeof globalThis==='object'?globalThis:this);

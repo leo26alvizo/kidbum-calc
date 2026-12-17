@@ -10,3 +10,6 @@ Fuente: transcripción de dos páginas entregada por propietario y fotografías 
 
 ## Integración
 Todo bajo modules/ecoe/. No modifica index.html, manifiesto, sw.js ni código de producción. Service worker de alcance ./ y prefijo propio leo-ecoe-; probar coexistencia con el worker padre en ambiente de staging antes de registrar módulo en catálogo. Pendientes: pruebas reales de navegador y offline, revisión clínica de cada caso, recursos visuales y sonoros originales/licenciados, banco ampliado, modo sinodal independiente, mejor evaluación de razonamiento, accesibilidad y actualización PWA. No fusionar hasta aprobación del propietario.
+
+## v0.2 — Encounter experience
+Original local SVG scenes (illustrative, not clinical images), six phases, grouped actions, notebook, response history, generic phase mentor only in practice, practice pause, immediate decision panel available from any phase, action sequence in debriefing. No clinical scoring changes. No external assets from the reference site. No audio or conversational AI yet. Hotspots are an illustrative shortcut to existing actions, not anatomical or physical skill validation. Cases remain five. Browser and clinical validation pending.
