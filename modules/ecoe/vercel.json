@@ -1,0 +1,5 @@
+{
+  "buildCommand": "node prepare-studies.cjs && node test.cjs && node --check ui.js && node --check sw.js",
+  "outputDirectory": ".",
+  "framework": null
+}
