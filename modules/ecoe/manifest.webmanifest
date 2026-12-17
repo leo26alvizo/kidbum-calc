@@ -1,0 +1,19 @@
+{
+  "name": "LEO MED | ECOE PRO",
+  "short_name": "ECOE PRO",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "lang": "es-MX",
+  "theme_color": "#10243b",
+  "background_color": "#f4f7fa",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

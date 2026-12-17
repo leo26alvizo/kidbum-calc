@@ -1,0 +1,21 @@
+name: ECOE isolated tests
+on:
+  pull_request:
+    paths:
+      - 'modules/ecoe/**'
+      - '.github/workflows/ecoe-pilot.yml'
+  push:
+    branches: ['feature/leo-med-ecoe']
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node modules/ecoe/test.cjs
+      - run: node --check modules/ecoe/ui.js
+      - run: node --check modules/ecoe/sw.js
