@@ -34,3 +34,6 @@ AB03: Emmanuel, 24 years old. Original photograph, case findings and assessment 
 
 ## v0.4.4 — LEO MED cover
 Uses the exact original approved LEO MED cover from main: assets/kidbum-portada-emm.png, blob e86293bb78f6377cfe7253ddb87016d2a9075d94 (1536×1024). The ECOE PRO heading is live text below the complete image to avoid overlapping its embedded wording. Offline integrity checked; no changes to cases or main.
+
+## v0.4.5 — Assessment continuity (review branch)
+Restores the v0.3.2 assessment safeguards without replacing v0.4.4 cases, photos, cover, rubric or citations. Each new attempt has a stable ID; repeated saves update the record, storage errors leave the review open, and the circuit distinguishes pending, saved and unsaved changes. Thorax score remains separate for both thorax cases. Legacy history preserved; no free-text persistence. Pending browser/device validation. No production deployment or merge authorized by this commit.
