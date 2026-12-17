@@ -51,3 +51,6 @@ Fixed blueprint: exactly five stations in the order Gineco-obstetricia, Tórax, 
 
 ## v0.5.1 — TX03 coronary emergency (content release before Clinical Dynamics)
 Andrés, 44 years, fictional anterior STEMI case. Original user photo 1536×1152 WebP, exact SHA-256 e6dbdd9031ef9eb8af27a740f2745a930046e1dbffdaf2852237eda29d65c213. Case-specific scripted history, ECG description, early non-elevated troponin, sildenafil contraindication, urgent PCI-capable hospital pathway and unsafe choices. References IMSS-357-21 and 2025 ACC/AHA ACS guideline. Test selection includes a critical unsafe stress-test choice. Automatic score preserves educational caps and prioritizes ECG and reperfusion; troponin is optional for scoring, not a prerequisite for reperfusion. No live physiology, graphical ECG or real prescription yet. 14 patients and exactly five stations, 162 possible combinations. Specialist and on-device validation pending. No changes to main or earlier case assets.
+
+## v0.5.2 — TX03 display name correction
+Patient TX03 is now Ángel. Same image, clinical content, assessment and stable case ID. Clinical Dynamics remains pending.
