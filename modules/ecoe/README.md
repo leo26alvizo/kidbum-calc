@@ -1,0 +1,12 @@
+# LEO MED | ECOE PRO — piloto 0.1.0
+
+Estación virtual educativa, no validada para acreditación ni para atención real. Rama feature/leo-med-ecoe. Ejecutar desde raíz del repo: `python -m http.server 8000`, abrir http://localhost:8000/modules/ecoe/. Pruebas: `node modules/ecoe/test.cjs`. No requiere paquetes externos.
+
+## Alcance
+Cinco estaciones, un caso ficticio por módulo, interrogatorio de selección, exploración verbalizada, estudios, decisiones, razonamiento escrito, debriefing, circuito temporizado, evaluación manual de 33 criterios y rúbrica torácica aparte. No hay IA conversacional, audio clínico ni verificación física. Las acciones generan evidencia didáctica binaria, no calificación institucional. En examen las respuestas clínicas solicitadas son visibles, pero el diagnóstico y debriefing se ocultan hasta cerrar todas las estaciones. El tiempo por defecto de 10 minutos es configurable y no oficial.
+
+## Rúbricas y seguridad
+Fuente: transcripción de dos páginas entregada por propietario y fotografías de rúbrica torácica. Criterio 2.4 incompleto: no se inventa. General 10/30/30/30, niveles 0 a 5; no evaluado distinto de cero; total solo si se evalúan todos. Tórax 15/20/35/20/10, pesos internos iguales como decisión didáctica explícita. No combinar notas. Los casos contienen alertas de omisión y conductas inseguras sin penalización institucional inventada. No se infiere calidad de la exploración ni del texto libre. Sin datos reales, sin red para lógica clínica, historial local resumido, sin guardar texto libre. Referencias enlazadas por caso; revisión clínica mexicana y de especialista pendiente, no hay dosis automáticas.
+
+## Integración
+Todo bajo modules/ecoe/. No modifica index.html, manifiesto, sw.js ni código de producción. Service worker de alcance ./ y prefijo propio leo-ecoe-; probar coexistencia con el worker padre en ambiente de staging antes de registrar módulo en catálogo. Pendientes: pruebas reales de navegador y offline, revisión clínica de cada caso, recursos visuales y sonoros originales/licenciados, banco ampliado, modo sinodal independiente, mejor evaluación de razonamiento, accesibilidad y actualización PWA. No fusionar hasta aprobación del propietario.
