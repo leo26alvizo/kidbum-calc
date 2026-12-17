@@ -17,3 +17,16 @@ body{font-size:15px;line-height:1.48}.top{padding:8px max(12px,calc((100% - 1060
 /* v0.4 multi-patient catalogue, native-resolution local photos. */
 .module-gallery{display:grid;gap:10px;margin-bottom:20px}.module-panel{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--station);border-radius:14px;overflow:hidden}.module-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:13px 15px;cursor:pointer;gap:8px}.module-summary::-webkit-details-marker{display:none}.module-summary div{display:grid;gap:3px}.module-summary .station-number{color:var(--accent);font-size:10px}.module-summary strong{font-size:17px}.module-sub{font-size:12px;color:var(--muted)}.module-chevron{color:var(--accent);font-size:24px}.module-panel[open] .module-chevron{transform:rotate(180deg)}.patient-gallery{padding:0 10px 10px;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.patient-gallery .station-photo{min-height:230px}.patient-gallery .station-number{font-size:9px;letter-spacing:.02em}.ecoe-stage img{object-fit:contain}.ecoe-stage{max-height:none}.patient-gallery .station-photo img{object-fit:cover}@media(max-width:700px){.patient-gallery .station-photo{min-height:172px}.patient-gallery .station-caption strong{font-size:14px}.module-summary{padding:12px}.module-summary strong{font-size:16px}}
 .ecoe-stage.scene-native{aspect-ratio:4/3}.ecoe-stage.scene-native img{object-fit:contain}
+
+/* v0.4.2: full-frame native photos; no CSS stretching, zoom, or image-wide blur. */
+.ecoe-stage{width:100%;max-width:var(--photo-display-width,100%);margin-inline:auto;aspect-ratio:var(--photo-aspect);max-height:none}
+.ecoe-stage img{object-fit:contain;image-rendering:auto;filter:none;transform:none}
+.ecoe-stage:after{background:none}
+.stage-tag,.stage-foot .stage-tag{backdrop-filter:none;-webkit-backdrop-filter:none;background:#071b28ef}
+.patient-gallery{align-items:stretch;justify-items:center}
+.patient-gallery .station-photo{width:100%;max-width:var(--photo-display-width,100%);min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;align-self:stretch;overflow:hidden}
+.patient-gallery .station-photo img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:var(--photo-aspect);object-fit:contain;flex:none;z-index:auto;filter:none;transform:none;transition:none;image-rendering:auto}
+.patient-gallery .station-photo:hover img{transform:none}
+.patient-gallery .station-photo:after{display:none}
+.patient-gallery .station-caption{flex:1;background:#10243b;justify-content:flex-start}
+@media(max-width:420px){.patient-gallery{grid-template-columns:minmax(0,1fr)}}

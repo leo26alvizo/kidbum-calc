@@ -17,5 +17,9 @@ function circuit(cases,random=Math.random){return moduleGroups(cases).map(group=
 function canPause(mode){return mode==='practice'}
 function canGuide(mode){return mode==='practice'}
 function remaining(deadline,now,pausedAt){return Math.max(0,Math.ceil((deadline-(pausedAt??now))/1000))}
-const api={phases,hints,groups,regions,immediate,canPause,canGuide,remaining,moduleGroups,circuit};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOEFlow=api;
+// Actual source dimensions, not interpolated or advertised resolution.
+const PHOTO_SIZES=Object.freeze({"go01":[768,468],"go02":[768,512],"tx01":[768,468],"tx02":[1536,1024],"ab01":[768,468],"ab02":[768,512],"ab03":[1536,1152],"ne01":[768,468],"ne02":[768,512],"pe01":[768,468],"pe02":[768,512]});
+function photoSize(id){const size=PHOTO_SIZES[id];if(!size)throw Error('Missing photo dimensions: '+id);return size.slice()}
+function photoDisplayWidth(id,dpr=1){return Math.floor(photoSize(id)[0]/Math.max(1,Math.min(2,Number(dpr)||1)))}
+const api={phases,hints,groups,regions,immediate,canPause,canGuide,remaining,moduleGroups,circuit,photoSize,photoDisplayWidth};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOEFlow=api;
 })(typeof globalThis==='object'?globalThis:this);

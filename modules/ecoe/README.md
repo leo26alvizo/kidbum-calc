@@ -25,3 +25,6 @@ Ten fictional cases, two per module. Five-station circuit chooses one case per m
 
 ## v0.4.1 — Third abdomen patient
 AB03 Alejandro, 26 years, complicated appendicitis, ported from the independent v0.3.3 branch with its supplied photograph. All ten existing cases retained, five-station circuit unchanged. Clinical validation pending.
+
+## v0.4.2 — Native photo quality
+AB03 restored to supplied original WebP, 1536×1152, byte-for-byte (no new generation, no recompression). TX02 remains 1536×1024. Nine legacy patient sources are 768 pixels wide; no higher resolution masters are currently in this branch. Preserve their exact bytes and proportions; cap rendering at native width, or native/2 on high-density screens, remove thumbnail crop and hover enlargement, move labels below the picture and keep the hotspot layer aligned with the full scene. Tests inspect actual WebP header dimensions, preserve SHA-256, require 1536 px width for new patient assets (legacy exceptions are explicit), and check display sizing. This prevents unnecessary enlargement but cannot reconstruct missing source detail. Replace legacy masters with actual high-resolution originals when available. Device visual validation pending.
