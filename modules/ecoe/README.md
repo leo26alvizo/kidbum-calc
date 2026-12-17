@@ -19,3 +19,6 @@ Five original AI-generated synthetic patient scenes and one clinic cover, stored
 
 ## v0.3.1 — Acerca de y mantenimiento
 Adapts LEO MED's `assets/pwa-update-v01060.js`, `release-check.js`, and recovery UX; reuses `assets/theme-chrome-v01036.js` verbatim as `theme-chrome.js`. Separate marker, version, service worker scope and cache namespace. SHA-256 verifies each offline resource before install succeeds. Retry preserves completed files in the new cache and previous installation. Activation and reload are explicit when user is at home; never reload during active station or review. Version marker stays outside SW cache. Browser PWA update validation pending. No clinical changes and no main changes.
+
+## v0.4.0 — Expanded patients
+Ten fictional cases, two per module. Five-station circuit chooses one case per module at random. Both thorax cases use the supplied thorax rubric. New sources in cases.js; clinical specialist validation pending. Photo tx02 is the user-provided original WebP byte-for-byte; all case details fictional and not linked to real health information. Other photos are synthetic, cropped at native panel pixel resolution, losslessly encoded WebP. No upscaling or lossy recompression. Prior photos replaced with native source panel crops. Offline manifest verifies all files. UI and PWA device testing pending.
