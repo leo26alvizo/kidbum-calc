@@ -31,3 +31,6 @@ AB03 restored to supplied original WebP, 1536×1152, byte-for-byte (no new gener
 
 ## v0.4.3 — Patient identity
 AB03: Emmanuel, 24 years old. Original photograph, case findings and assessment unchanged.
+
+## v0.4.4 — LEO MED cover
+Uses the exact original approved LEO MED cover from main: assets/kidbum-portada-emm.png, blob e86293bb78f6377cfe7253ddb87016d2a9075d94 (1536×1024). The ECOE PRO heading is live text below the complete image to avoid overlapping its embedded wording. Offline integrity checked; no changes to cases or main.
