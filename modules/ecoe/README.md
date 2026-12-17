@@ -40,3 +40,6 @@ Original user-supplied school photo (1536 × 1536 WebP, 175520 bytes) preserved 
 
 ## v0.4.7 — Third Gineco-obstetricia case
 GO03 Lucía, 25 years, fictional stable early-pregnancy bleeding with confirmed left tubal ectopic pregnancy. Distinct from GO01 hemorrhagic shock. Includes diagnostic localization, safety checks, shared specialist treatment and follow-up per NICE NG126 (2026), no automatic prescriptions. Original user-supplied photo preserved byte-for-byte (1536×1024); fictional case details are not associated with the real depicted person's health. Offline hashes and tests updated. Clinical specialist review pending. Twelve cases, five-module circuit. No main changes.
+
+## v0.4.8 — Third Neurología case
+NE03 Jesús, fictional patient aged 26, recurrent migraine with typical visual aura; red flags, neurologic exam, diagnostic stewardship, supervised acute management and follow-up. References NICE CG150, AHS neuroimaging guideline and ICHD-3. Original user-supplied WebP 1536×1152 preserved byte-for-byte; case is fictional, not medical information about the depicted person. 13 cases; five-station circuit unchanged. Offline hashes and tests updated. Specialist validation pending. No main changes.
