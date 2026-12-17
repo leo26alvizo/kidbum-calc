@@ -5,7 +5,7 @@ on:
       - 'modules/ecoe/**'
       - '.github/workflows/ecoe-pilot.yml'
   push:
-    branches: ['feature/leo-med-ecoe']
+    branches: ['feature/leo-med-ecoe', 'feature/leo-med-ecoe-v040']
 permissions:
   contents: read
 jobs:

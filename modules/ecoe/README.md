@@ -22,3 +22,6 @@ Adapts LEO MED's `assets/pwa-update-v01060.js`, `release-check.js`, and recovery
 
 ## v0.4.0 — Expanded patients
 Ten fictional cases, two per module. Five-station circuit chooses one case per module at random. Both thorax cases use the supplied thorax rubric. New sources in cases.js; clinical specialist validation pending. Photo tx02 is the user-provided original WebP byte-for-byte; all case details fictional and not linked to real health information. Other photos are synthetic, cropped at native panel pixel resolution, losslessly encoded WebP. No upscaling or lossy recompression. Prior photos replaced with native source panel crops. Offline manifest verifies all files. UI and PWA device testing pending.
+
+## v0.4.1 — Third abdomen patient
+AB03 Alejandro, 26 years, complicated appendicitis, ported from the independent v0.3.3 branch with its supplied photograph. All ten existing cases retained, five-station circuit unchanged. Clinical validation pending.
