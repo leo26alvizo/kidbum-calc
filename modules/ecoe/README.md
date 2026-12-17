@@ -13,3 +13,6 @@ Todo bajo modules/ecoe/. No modifica index.html, manifiesto, sw.js ni código de
 
 ## v0.2 — Encounter experience
 Original local SVG scenes (illustrative, not clinical images), six phases, grouped actions, notebook, response history, generic phase mentor only in practice, practice pause, immediate decision panel available from any phase, action sequence in debriefing. No clinical scoring changes. No external assets from the reference site. No audio or conversational AI yet. Hotspots are an illustrative shortcut to existing actions, not anatomical or physical skill validation. Cases remain five. Browser and clinical validation pending.
+
+## v0.3 — Clinical Cinema
+Five original AI-generated synthetic patient scenes and one clinic cover, stored locally as SVG-contained WebP. They are contextual artwork, never diagnostic evidence. Compact mobile header, image station cards, six fully visible phase controls, compact urgency/mentor panels and adjusted case-specific visual shortcuts. No clinical data or score changes. No third-party image URLs. Browser/physical skill verification remains pending.
