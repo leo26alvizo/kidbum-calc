@@ -37,3 +37,6 @@ Uses the exact original approved LEO MED cover from main: assets/kidbum-portada-
 
 ## v0.4.6 — Unified ECOE PRO cover
 Original user-supplied school photo (1536 × 1536 WebP, 175520 bytes) preserved byte-for-byte. One responsive 3:2 card with live ECOE PRO heading, navy gradient and author credit; no white frame or second panel. The viewport crops the photo without altering the stored master. Offline integrity and version marker updated. No clinical changes; v0.4.5 assessment review remains separate.
+
+## v0.4.7 — Third Gineco-obstetricia case
+GO03 Lucía, 25 years, fictional stable early-pregnancy bleeding with confirmed left tubal ectopic pregnancy. Distinct from GO01 hemorrhagic shock. Includes diagnostic localization, safety checks, shared specialist treatment and follow-up per NICE NG126 (2026), no automatic prescriptions. Original user-supplied photo preserved byte-for-byte (1536×1024); fictional case details are not associated with the real depicted person's health. Offline hashes and tests updated. Clinical specialist review pending. Twelve cases, five-module circuit. No main changes.
