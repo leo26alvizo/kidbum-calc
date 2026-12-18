@@ -63,8 +63,8 @@ function rows(s){return s?s.split(';').map(x=>x.split('|')):[]}
 // Supplemental values are deliberately sparse for acute physiology and use age-specific pediatric panels.
 const baseline={
 go01:{cbc:'Hemoglobina|9.1|g/dL;Hematocrito|27.5|%;VCM|89|fL',chem:'Glucosa|112|mg/dL;Creatinina|0.92|mg/dL;Sodio|138|mmol/L;Potasio|4.1|mmol/L',gas:'pH|7.32|;PaCO₂|31|mmHg;HCO₃⁻|16|mmol/L;Lactato|4.1|mmol/L',glucose:'Glucosa|112|mg/dL'},
-go02:{cbc:'Hematocrito|36.4|%;VCM|90|fL',chem:'Glucosa|93|mg/dL',coag:'INR|1.0|;TTPa|29|s',urine:'Proteínas|2+|;Nitritos|Negativo|;Leucocitos|0–2|/campo'},
-go03:{cbc:'Hematocrito|37.5|%;VCM|89|fL',chem:'Glucosa|91|mg/dL',liver:'Bilirrubina total|0.6|mg/dL;Lipasa|31|U/L'},
+go02:{cbc:'Hematocrito|36.4|%;VCM|90|fL',chem:'Glucosa|93|mg/dL',glucose:'Glucosa|93|mg/dL',coag:'INR|1.0|;TTPa|29|s',urine:'Proteínas|2+|;Nitritos|Negativo|;Leucocitos|0–2|/campo'},
+go03:{cbc:'Hematocrito|37.5|%;VCM|89|fL',chem:'Glucosa|91|mg/dL',glucose:'Glucosa|91|mg/dL',liver:'Bilirrubina total|0.6|mg/dL;Lipasa|31|U/L'},
 tx01:{cbc:'Hemoglobina|13.2|g/dL;Leucocitos|9800|/µL;Plaquetas|265000|/µL',chem:'Glucosa|108|mg/dL;Creatinina|0.76|mg/dL;Sodio|139|mmol/L;Potasio|3.6|mmol/L',glucose:'Glucosa|108|mg/dL'},
 tx02:{cbc:'Hemoglobina|15.0|g/dL;Hematocrito|45|%;Leucocitos|7200|/µL;Plaquetas|248000|/µL;VCM|89|fL'},
 tx03:{cbc:'Leucocitos|9400|/µL;Hematocrito|45|%;VCM|90|fL',chem:'Glucosa|118|mg/dL;Sodio|139|mmol/L',coag:'TTPa|29|s',glucose:'Glucosa|118|mg/dL'},
