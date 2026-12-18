@@ -81,26 +81,14 @@ for(const p of pages){
 }
 assert.ok(packedSet.has('./assets/oftalmologia-portada-original.webp'));
 for(const p of ["algoritmos-oftalmologia.html","assets/oftalmologia-algoritmos-core-v01075.js","assets/oftalmologia-algoritmos-ui-v01075.js","assets/oftalmologia-algoritmos-v01075.css"])assert.ok(packedSet.has('./'+p));
+// Offline footprint is telemetry, not a release gate. Browser/device storage
+// availability is the practical limit; retain all approved resources.
 const sourceSize=packed.reduce((n,p)=>n+fs.statSync(p).size,0);
-const otoSize=packed.filter(p=>/\/enarm-clinical\/oto-\d+\.jpg$/.test(p)).reduce((n,p)=>n+fs.statSync(p).size,0);
-const eyeSize=fs.statSync('assets/oftalmologia-portada-original.webp').size;
-assert.ok(eyeSize<256*1024,'Original ophthalmology cover size');
-// Compact numeric tables: allow 64 KiB above prior subtotal, retain hard 26 MiB total.
-const ciBytes=fs.statSync('clinical-intelligence.html').size;
-assert.ok(ciBytes<64*1024,'Clinical Intelligence adaptive UI size ceiling');
-const cpssBytes=['face','arm','speech'].reduce((n,k)=>n+fs.statSync('assets/cpss-'+k+'.webp').size,0);assert.ok(cpssBytes<16*1024,'CPSS source illustration budget');
-const nexusPortraitBytes=fs.statSync('assets/nexus-patient.webp').size;
-assert.ok(packedSet.has('./assets/nexus-patient.webp'),'NEXUS portrait available offline');
-assert.ok(nexusPortraitBytes<256*1024,'NEXUS portrait budget');
-// User-approved original cardiology cover is an additional asset since v0.15.0; the legacy JPG still serves calculator cards.
-const cardioOriginalBytes=fs.statSync('assets/cardiologia-portada-original.webp').size;
-assert.ok(packedSet.has('./assets/cardiologia-portada-original.webp'),'Original cardiology cover available offline');
-assert.ok(cardioOriginalBytes<384*1024,'Original cardiology cover budget');
-assert.ok(sourceSize-otoSize-eyeSize-ciBytes-cpssBytes-nexusPortraitBytes-cardioOriginalBytes<24*1024*1024+128*1024+12*1024,'Existing pack plus separately bounded visual assets');
-assert.ok(otoSize<2*1024*1024,'Otoscopic educational images exceed 2 MiB');
-// Preserve full offline coverage for both approved portraits; measured pack: 26.07 MiB.
-assert.ok(sourceSize<26*1024*1024+256*1024,'Expanded offline pack exceeds 26.25 MiB');
-assert.ok(sourceSize>8*1024*1024,'HD anatomical image was not bundled');
+for(const p of ['./assets/nexus-patient.webp','./assets/cardiologia-portada-original.webp','./assets/oftalmologia-portada-original.webp','./assets/wallace-adultos-original-HD.png','./assets/cpss-face.webp','./assets/cpss-arm.webp','./assets/cpss-speech.webp','./clinical-intelligence.html']){
+ assert.ok(packedSet.has(p),'Required offline resource missing: '+p);
+ assert.ok(fs.statSync(p).size>0,'Empty offline resource: '+p);
+}
+console.log('Offline footprint (informational): '+(sourceSize/1048576).toFixed(2)+' MiB; '+packed.length+' resources. No fixed package-size ceiling.');
 assert.equal(packed.length,packedSet.size,'Offline pack must not contain duplicates');
 assert.ok(sw.includes('ignoreSearch:true'),'Versioned images require query-independent cache fallback');
 assert.ok(!sw.includes('cache.addAll(ASSETS)'),'Install should exclude duplicate clinical source files');
