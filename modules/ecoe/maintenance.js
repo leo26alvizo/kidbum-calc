@@ -1,7 +1,7 @@
 /* Adapted from LEO MED assets/pwa-update-v01060.js: independent scope, no forced reload. */
 (function(root){
 'use strict';
-const VERSION='0.8.2';
+const VERSION='0.8.1';
 function parseRelease(text){const hit=/ECOEPublicRelease\s*=\s*['"]([0-9]+(?:\.[0-9]+){2})['"]/.exec(String(text||''));return hit?hit[1]:null}
 function compare(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return Math.sign(x[i]-y[i])}return 0}
 function safeReload(canReload){return typeof canReload==='function'&&canReload()===true}
