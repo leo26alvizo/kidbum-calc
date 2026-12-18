@@ -1,6 +1,6 @@
 'use strict';
 (function(root){
-const version='2.0';
+const version='2.1';
 const groups={
 'Laboratorio':{cbc:'Biometría hemática',crp:'Proteína C reactiva',chem:'Química sanguínea, electrolitos y función renal',liver:'Perfil hepático y lipasa',coag:'Coagulación',blood:'Grupo, Rh y pruebas de compatibilidad',urine:'Examen general de orina',protein:'Relación proteína/creatinina urinaria',preg:'β-hCG sérica cuantitativa',glucose:'Glucemia capilar',troponin:'Troponina cardíaca de alta sensibilidad',gas:'Gasometría arterial',dimer:'Dímero D',thyroid:'TSH y T4 libre',hormones:'FSH y LH',stool:'Coprocultivo'},
 'Imagen':{xray:'Radiografía de tórax',usabd:'Ultrasonido abdominal dirigido',uspel:'Ultrasonido pélvico según anatomía y situación clínica',cthead:'TC craneal simple',cta:'Angio-TC cerebral y cervical',ctabd:'TC abdominopélvica con contraste',ctchest:'TC de tórax',mri:'Resonancia magnética cerebral',pet:'PET cerebral'},
@@ -29,9 +29,9 @@ pe01:P('','glucose',{glucose:'glucose'},'clinical','Diarrea acuosa sin complicac
 pe02:P('','xray cbc crp',{image:'xray',cbc:'cbc'},'clinical','Neumonía pediátrica: pruebas selectivas según gravedad, ingreso, duda o complicación.')};
 const plans={study_plan:'Registrar plan selectivo de estudios según respuesta',riskplan:'Registrar decisión sobre vía de riesgo y biomarcadores',imaging:'Registrar decisión de diferir neuroimagen rutinaria',labs:'Registrar decisión de diferir analítica y punción lumbar rutinarias',clinical:'Reevaluar clínicamente y decidir necesidad de estudios'};
 function policy(c){const p=policies[c.id];if(!p)throw Error('Missing lab policy '+c.id);return p}
-function applicable(c,id){if(id==='ctg')return c.id==='go02';if(['preg','cytology','hormones'].includes(id))return c.id.startsWith('go')||['tx01','ne02'].includes(c.id);if(id==='pef'&&c.id==='pe01')return false;return true}
+function applicable(c,id){if(id==='ctg')return c.id==='go02';if(id==='cytology')return c.id.startsWith('go')||['tx01','ne02'].includes(c.id);if(id==='pef'&&c.id.startsWith('pe'))return false;return true}
 const risk=new Set(['angiography','lp','colon','stress','cytology','pet']);
-function classify(c,id,stage){const p=policy(c);if(c.id==='tx03'&&id==='stress')return {kind:'critical',points:15,reason:'Prueba de esfuerzo contraindicada durante síndrome coronario agudo.'};if(c.id==='go01'&&['colon','stress','ctabd','mri','pet'].includes(id))return {kind:'critical',points:15,reason:'Traslado o procedimiento puede retrasar control de hemorragia en paciente inestable.'};if(!applicable(c,id))return {kind:'inapplicable',points:3,reason:'No corresponde a anatomía, edad o situación gestacional del personaje.'};if(p.required.includes(id))return {kind:'required',points:0,reason:'Prioritario en este libreto.'};if(p.optional.includes(id))return {kind:'optional',points:0,reason:'Clínicamente defendible según juicio y contexto; no obligatorio.'};if(c.id==='tx01'&&['gas','xray'].includes(id)&&['decline','adverse'].includes(stage))return {kind:'conditional',points:0,reason:'El deterioro simulado justifica reconsiderarlo.'};return {kind:'unnecessary',points:risk.has(id)||['ctchest','cta','ctabd','mri'].includes(id)?5:3,reason:p.reason}}
+function classify(c,id,stage){const p=policy(c);if(c.id==='tx03'&&id==='stress')return {kind:'critical',points:15,reason:'Prueba de esfuerzo contraindicada durante síndrome coronario agudo.'};if(c.id==='go01'&&['colon','stress','cthead','cta','ctabd','ctchest','mri','pet'].includes(id))return {kind:'critical',points:15,reason:'Traslado o procedimiento puede retrasar control de hemorragia en paciente inestable.'};if(!applicable(c,id))return {kind:'inapplicable',points:3,reason:'No corresponde a anatomía, edad o situación gestacional del personaje.'};if(p.required.includes(id))return {kind:'required',points:0,reason:'Prioritario en este libreto.'};if(p.optional.includes(id))return {kind:'optional',points:0,reason:'Clínicamente defendible según juicio y contexto; no obligatorio.'};if(c.id==='tx01'&&['gas','xray'].includes(id)&&['decline','adverse'].includes(stage))return {kind:'conditional',points:0,reason:'El deterioro simulado justifica reconsiderarlo.'};return {kind:'unnecessary',points:risk.has(id)||['ctchest','cta','ctabd','mri'].includes(id)?5:3,reason:p.reason}}
 function menu(c){policy(c);return [...catalog.map(a=>['lab:'+a.id,a.title,'']),...Object.entries(plans).map(([k,v])=>[k,v,c.id==='pe02'&&k==='clinical'?'SpO₂ 94% persistente en reevaluación simulada.':'Decisión registrada.'])]}
 const normal={
 cbc:'Hemoglobina|14.0|g/dL;Leucocitos|7400|/µL;Plaquetas|250000|/µL',crp:'PCR|3|mg/L',chem:'Glucosa|96|mg/dL;Creatinina|0.88|mg/dL;Sodio|139|mmol/L;Potasio|4.0|mmol/L',liver:'AST|24|U/L;ALT|22|U/L;Bilirrubina total|0.7|mg/dL;Lipasa|33|U/L',coag:'INR|1.0|;TTPa|29|s',protein:'Proteína/creatinina|0.10|mg/mg',glucose:'Glucosa|96|mg/dL',thyroid:'TSH|2.1|mUI/L;T4 libre|1.2|ng/dL',urine:'Nitritos|Negativo|;Leucocitos|0–2|/campo;Eritrocitos|0–2|/campo'};
@@ -58,21 +58,67 @@ ne02:{cthead:'Cortes de referencia disponibles; sin lesión aguda evidente en in
 pe01:{xray:'Sin consolidación focal en informe simulado.',usabd:'Sin colección ni dilatación intestinal en informe simulado.'},pe02:{xray:'Radiografía pediátrica de referencia disponible.'}};
 const assets={tx03:{ecg:'tx03:ecg'},tx02:{ecg:'tx02:ecg',xray:'ref:chest',usabd:'ref:liver'},go03:{uspel:'go03:us'},ab01:{usabd:'ab01:image'},ab02:{usabd:'ab02:image'},ab03:{ctabd:'ab03:image'},ne01:{ecg:'ne01:cbc'},pe02:{xray:'pe02:image'},ne04:{ecg:'ne04:ecg'},ne03:{cthead:'ref:brain',ecg:'tx02:ecg',usabd:'ref:liver'},ne02:{cthead:'ref:brain',ecg:'tx02:ecg',usabd:'ref:liver'},tx01:{xray:'ref:chest'}};
 function rows(s){return s?s.split(';').map(x=>x.split('|')):[]}
-function result(c,id,stage,seen=[]){if(!applicable(c,id))return {rows:[],text:'El servicio no ejecuta una prueba no aplicable al personaje.',asset:null};if(risk.has(id))return {rows:[],text:id==='angiography'&&c.id==='tx03'?'Solicitud remitida a hemodinamia; procedimiento no realizado en esta simulación.':'Solicitud recibida; no se ejecuta automáticamente un procedimiento invasivo o de riesgo.',asset:null};if(c.id==='go01'&&['ctabd','mri'].includes(id))return {rows:[],text:'Traslado diferido por inestabilidad; no se obtiene estudio.',asset:null};if(id==='pef'&&c.id==='tx01'&&!seen.includes('broncho'))return {rows:[],text:'No se obtiene medición fiable antes de iniciar soporte y tratamiento.',asset:null};
-let v=values[c.id]?.[id]||(!c.id.startsWith('pe')?normal[id]:undefined)||'',text=reports[c.id]?.[id]||'',asset=assets[c.id]?.[id]||null;
+
+// Authored fictional baseline values, not measurements from the photographed subjects.
+// Supplemental values are deliberately sparse for acute physiology and use age-specific pediatric panels.
+const baseline={
+go01:{cbc:'Hemoglobina|9.1|g/dL;Hematocrito|27.5|%;VCM|89|fL',chem:'Glucosa|112|mg/dL;Creatinina|0.92|mg/dL;Sodio|138|mmol/L;Potasio|4.1|mmol/L',gas:'pH|7.32|;PaCO₂|31|mmHg;HCO₃⁻|16|mmol/L;Lactato|4.1|mmol/L',glucose:'Glucosa|112|mg/dL'},
+go02:{cbc:'Hematocrito|36.4|%;VCM|90|fL',chem:'Glucosa|93|mg/dL',coag:'INR|1.0|;TTPa|29|s',urine:'Proteínas|2+|;Nitritos|Negativo|;Leucocitos|0–2|/campo'},
+go03:{cbc:'Hematocrito|37.5|%;VCM|89|fL',chem:'Glucosa|91|mg/dL',liver:'Bilirrubina total|0.6|mg/dL;Lipasa|31|U/L'},
+tx01:{cbc:'Hemoglobina|13.2|g/dL;Leucocitos|9800|/µL;Plaquetas|265000|/µL',chem:'Glucosa|108|mg/dL;Creatinina|0.76|mg/dL;Sodio|139|mmol/L;Potasio|3.6|mmol/L',glucose:'Glucosa|108|mg/dL'},
+tx02:{cbc:'Hemoglobina|15.0|g/dL;Hematocrito|45|%;Leucocitos|7200|/µL;Plaquetas|248000|/µL;VCM|89|fL'},
+tx03:{cbc:'Leucocitos|9400|/µL;Hematocrito|45|%;VCM|90|fL',chem:'Glucosa|118|mg/dL;Sodio|139|mmol/L',coag:'TTPa|29|s',glucose:'Glucosa|118|mg/dL'},
+ab01:{cbc:'Hemoglobina|14.8|g/dL;Plaquetas|268000|/µL;Hematocrito|44|%;VCM|89|fL'},
+ab02:{cbc:'Hemoglobina|14.5|g/dL;Plaquetas|276000|/µL;Hematocrito|43|%;VCM|91|fL'},
+ab03:{cbc:'Hemoglobina|15.0|g/dL;Plaquetas|281000|/µL;Hematocrito|45|%;VCM|88|fL',chem:'Glucosa|112|mg/dL',glucose:'Glucosa|112|mg/dL'},
+ne01:{cbc:'Hemoglobina|14.2|g/dL;Leucocitos|8100|/µL;Hematocrito|42|%;VCM|90|fL',chem:'Glucosa|108|mg/dL',coag:'TTPa|29|s'},
+ne02:{cbc:'Hemoglobina|13.1|g/dL;Leucocitos|7300|/µL;Plaquetas|256000|/µL;Hematocrito|39|%;VCM|89|fL',chem:'Glucosa|94|mg/dL'},
+ne03:{cbc:'Hemoglobina|15.0|g/dL;Leucocitos|6900|/µL;Plaquetas|249000|/µL;Hematocrito|45|%;VCM|90|fL'},
+ne04:{cbc:'Hematocrito|46|%;VCM|91|fL',liver:'AST|24|U/L;ALT|21|U/L;Bilirrubina total|0.7|mg/dL;Lipasa|30|U/L'},
+pe01:{cbc:'Hematocrito|37|%;VCM|78|fL',crp:'PCR|3|mg/L',liver:'AST|33|U/L;ALT|20|U/L;Bilirrubina total|0.5|mg/dL;Lipasa|25|U/L',coag:'INR|1.0|;TTPa|30|s',urine:'Nitritos|Negativo|;Leucocitos|0–2|/campo;Densidad|1.025|',protein:'Proteína/creatinina|0.18|mg/mg'},
+pe02:{cbc:'Hematocrito|36|%;VCM|79|fL;Neutrófilos|76|%',glucose:'Glucosa|91|mg/dL',liver:'AST|31|U/L;ALT|19|U/L;Bilirrubina total|0.5|mg/dL;Lipasa|26|U/L',coag:'INR|1.0|;TTPa|30|s',urine:'Nitritos|Negativo|;Leucocitos|0–2|/campo;Eritrocitos|0–2|/campo',protein:'Proteína/creatinina|0.12|mg/mg'}
+};
+const mergePanels=(...panels)=>[...new Map(panels.flatMap(rows).map(row=>[row[0],row])).values()].map(row=>row.join('|')).join(';');
+function panel(c,id){const explicit=values[c.id]?.[id],extra=baseline[c.id]?.[id];const base=(!c.id.startsWith('pe')&&!c.id.startsWith('go'))?normal[id]:undefined;
+// Preserve known abnormalities; avoid inventing a normal obstetric or pediatric panel from adult defaults.
+return mergePanels(base,extra,explicit)}
+const neutralReports={
+xray:'Informe ficticio de proyección frontal: sin opacidad focal, derrame ni neumotórax manifiestos.',
+usabd:'Informe ficticio limitado: sin dilatación biliar, hidronefrosis o líquido libre descritos. No excluye patología fuera de las estructuras evaluadas.',
+cthead:'Informe ficticio: sin hemorragia intracraneal ni efecto de masa manifiestos.',
+mri:'Informe ficticio resumido: sin lesión estructural intracraneal aguda descrita; sin secuencias disponibles.',
+echo:'Informe ficticio: función sistólica global conservada; sin derrame pericárdico significativo descrito.',
+eeg:'Registro ficticio resumido: no se describen descargas epileptiformes en el intervalo registrado; sin trazado disponible. No descarta epilepsia.',
+ctchest:'Informe ficticio: sin consolidación focal, derrame ni neumotórax; no equivale a angio-TC pulmonar.',
+uspel:'Informe ficticio limitado a estructuras pélvicas pertinentes; sin masa evidente ni líquido libre significativo.'
+};
+const stableIds=new Set(['tx02','ne02','ne03']);
+const chestRefs=new Set(['tx02','ne02','ne03','ab01','ab02','go03']);
+function extraReport(c,id){if(stableIds.has(c.id)&&['xray','usabd','cthead','mri','echo','eeg','ctchest','uspel'].includes(id))return neutralReports[id];if(chestRefs.has(c.id)&&id==='xray')return neutralReports.xray;if(c.id==='pe02'&&id==='ctchest')return 'Informe ficticio: opacidad de lóbulo medio derecho; sin derrame significativo descrito.';if(c.id==='ne01'&&id==='echo')return 'Informe ficticio: función sistólica global conservada; este estudio no excluye fuente embólica auricular.';if(c.id==='pe01'&&id==='stool')return 'Muestra recibida; el coprocultivo requiere incubación y no está disponible durante la estación.';return ''}
+
+function result(c,id,stage,seen=[]){if(!applicable(c,id))return {rows:[],text:'El servicio no ejecuta una prueba no aplicable al personaje.',asset:null};if(risk.has(id))return {rows:[],text:id==='angiography'&&c.id==='tx03'?'Solicitud remitida a hemodinamia; procedimiento no realizado en esta simulación.':'Solicitud recibida; no se ejecuta automáticamente un procedimiento invasivo o de riesgo.',asset:null};if(c.id==='go01'&&['cthead','cta','ctabd','ctchest','mri'].includes(id))return {rows:[],text:'Traslado diferido por inestabilidad; no se obtiene estudio.',asset:null};if(id==='pef'&&c.id==='tx01'&&!seen.includes('broncho'))return {rows:[],text:'No se obtiene medición fiable antes de iniciar soporte y tratamiento.',asset:null};
+let v=panel(c,id),text=reports[c.id]?.[id]||extraReport(c,id),asset=assets[c.id]?.[id]||null;
+if(!asset&&id==='xray'&&chestRefs.has(c.id))asset='ref:chest';if(!asset&&id==='usabd'&&stableIds.has(c.id))asset='ref:liver';if(asset==='ref:liver')text='Corte hepático auténtico de referencia; no representa una exploración abdominal completa. '+(text||'Sin hallazgo hepático focal descrito en el informe simulado.');
+if(id==='ecg'&&asset&&['tx03','ne01'].includes(c.id)&&stage&&stage!=='initial')text+=' Se muestra el registro inicial de referencia; no es un nuevo ECG ni prueba de reperfusión.';
+if(c.id==='tx01'&&id==='pef'&&['decline','adverse'].includes(stage))return {rows:[],text:'No es seguro ni fiable forzar la maniobra durante este deterioro.',asset:null,status:'not_performed'};
 if(id==='preg'&&!c.id.startsWith('go'))v='β-hCG|<5|UI/L';
 if(id==='gas'&&c.id==='tx01'){v=['decline','adverse'].includes(stage)?'pH|7.29|;PaCO₂|52|mmHg;PaO₂|55|mmHg':'pH|7.46|;PaCO₂|32|mmHg;PaO₂|59|mmHg';text='Gasometría educativa ilustrativa, no sincronizada con oxígeno administrado.'}
 if(id==='troponin'&&c.id==='tx02')text='Valor inicial; interpretar con cronología, ensayo y vía clínica.';
 if(!text&&asset)text='Registro o corte de referencia disponible. Interpreta los hallazgos.';
 if(!text&&v)text='Resultados ficticios del escenario; interpretar según edad, embarazo, técnica y contexto.';
-if(!text&&id==='xray'&&!c.id.startsWith('pe'))text='Informe simulado sin opacidad focal ni derrame manifiesto.';
+if(!text&&id==='xray'&&c.id!=='go02')text='Informe simulado sin opacidad focal ni derrame manifiesto.';
 if(!text&&id==='ecg')text='Informe simulado: ritmo sinusal sin cambios agudos descritos; frecuencia según valoración clínica.';
-if(!text&&id==='cthead'&&!c.id.startsWith('pe'))text='Informe simulado sin hemorragia ni efecto de masa evidente.';
-if(!text)text='Solicitud registrada. No se dispone de un resultado suficientemente congruente para esta prueba; no se inventa una imagen ni se declara normal.';
-return {rows:rows(v),text,asset}}
-function order(c,id,stage,seen,at){const item=byId(id);if(!item)throw Error('Unknown test');const rating=classify(c,id,stage),r=result(c,id,stage,seen);return ['lab:'+id,item.title,r.text,{id,stage,at,rows:r.rows,asset:r.asset,...rating}]}
-function evidenceLog(c,log){const p=policy(c),out=[],seen=new Set(),credited=new Set();for(const a of log){const k=typeof a==='string'?a:a[0];if(k.startsWith('lab:')){const id=k.slice(4);if(!byId(id)||seen.has(id))continue;seen.add(id);for(const [key,ids] of Object.entries(p.map))if(!credited.has(key)&&ids.every(x=>seen.has(x))){credited.add(key);out.push(key)}}else if(!Object.hasOwn(plans,k)||p.plan.includes(k)){out.push(k);credited.add(k)}}return out}
-function summary(c,log){const orders=[...new Map(log.filter(a=>Array.isArray(a)&&a[0].startsWith('lab:')&&a[3]).map(a=>[a[0],a])).values()];return {orders,missed:policy(c).required.filter(id=>!orders.some(a=>a[3].id===id)),points:orders.reduce((n,a)=>n+a[3].points,0)}}
-function score(c,r,log){const errors=summary(c,log).orders.filter(a=>a[3].points).map(a=>({key:a[0],points:a[3].points,critical:a[3].kind==='critical',reason:a[3].reason}));const deductions=r.deductions+errors.reduce((n,e)=>n+e.points,0),cap=errors.some(e=>e.critical)?Math.min(r.cap,59):r.cap;return {...r,total:Math.max(0,Math.min(cap,Math.round((r.base-deductions)*10)/10)),deductions,cap,critical:r.critical||errors.some(e=>e.critical),errors:[...r.errors,...errors]}}
-const api={version,catalog,byId,policy,menu,classify,result,order,evidenceLog,summary,score};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOELab=api;
+if(!text&&id==='cthead'&&!c.id.startsWith('pe')&&c.id!=='go02')text='Informe simulado sin hemorragia ni efecto de masa evidente.';
+if(!text)return {rows:[],text:'Solicitud registrada. No se dispone de un resultado suficientemente congruente para esta prueba; no se inventa una imagen ni se declara normal.',asset:null,status:'unmodeled'};
+return {rows:rows(v),text,asset,status:asset?'reference':id==='stool'?'pending':'reported'}}
+function order(c,id,stage,seen,at){const item=byId(id);if(!item)throw Error('Unknown test');const rating=classify(c,id,stage),r=result(c,id,stage,seen);return ['lab:'+id,item.title,r.text,{id,stage,at,rows:r.rows,asset:r.asset,status:r.status||'not_performed',...rating}]}
+function evidenceLog(c,log){const p=policy(c),out=[],seen=new Set(),credited=new Set();for(const a of log){const k=typeof a==='string'?a:a[0];if(k.startsWith('lab:')){const id=k.slice(4);if(!byId(id)||seen.has(id))continue;seen.add(id);for(const [key,ids] of Object.entries(p.map))if(!credited.has(key)&&ids.every(x=>seen.has(x)||(c.id==='ab01'&&x==='usabd'&&seen.has('ctabd')))){credited.add(key);out.push(key)}}else if(!Object.hasOwn(plans,k)||p.plan.includes(k)){out.push(k);credited.add(k)}}return out}
+function summary(c,log){const orders=[...new Map(log.filter(a=>Array.isArray(a)&&a[0].startsWith('lab:')&&a[3]).map(a=>[a[0],a])).values()],has=id=>orders.some(a=>a[3].id===id);return {orders,missed:policy(c).required.filter(id=>!has(id)&&!(c.id==='ab01'&&id==='usabd'&&has('ctabd'))),points:orders.reduce((n,a)=>n+a[3].points,0),counts:Object.fromEntries(['required','optional','conditional','unnecessary','critical','inapplicable'].map(k=>[k,orders.filter(a=>a[3].kind===k).length])),reported:orders.filter(a=>['reported','reference'].includes(a[3].status)).length}}
+function score(c,r,log){const s=summary(c,log),p=policy(c),errors=s.orders.filter(a=>a[3].points).map(a=>({key:a[0],points:a[3].points,critical:a[3].kind==='critical',reason:a[3].reason}));const deductions=r.deductions+errors.reduce((n,e)=>n+e.points,0),cap=errors.some(e=>e.critical)?Math.min(r.cap,59):r.cap;
+let breakdown=r.breakdown,base=r.base;if(breakdown?.[3]){const items=[...p.required.map(id=>({key:'lab:'+id,done:!s.missed.includes(id)})),...p.plan.map(key=>({key,done:evidenceLog(c,log).includes(key)}))];if(items.length){breakdown=breakdown.map((d,i)=>i===3?{...d,items,earned:d.max*items.filter(a=>a.done).length/items.length}:d);base=Math.round(breakdown.reduce((n,d)=>n+d.earned,0)*10)/10}}
+return {...r,breakdown,base,total:Math.max(0,Math.min(cap,Math.round((base-deductions)*10)/10)),deductions,cap,critical:r.critical||errors.some(e=>e.critical),errors:[...r.errors,...errors]}}
+const aliases={cbc:'bh hemograma cbc',chem:'qs quimica creatinina sodio potasio renal electrolitos',liver:'pfh ast alt bilirrubina lipasa',preg:'embarazo hcg beta',urine:'ego orina uroanalisis',xray:'rx placa radiografia',cthead:'tac tc tomografia craneo',ctabd:'tac tc abdomen',ctchest:'tac tc torax',cta:'angio tac tc',usabd:'usg eco ultrasonido abdomen',uspel:'usg eco ultrasonido pelvis transvaginal',ecg:'ekg electro',echo:'eco cardiaco',mri:'rm rmn resonancia',ctg:'registro fetal monitoreo fetal',gas:'gasa gases arterial',glucose:'dextrostix glucosa',lp:'lcr lumbar'};
+const normalize=v=>String(v).toLocaleLowerCase('es-MX').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function matches(item,query){const hay=normalize(item.title+' '+(aliases[item.id]||''));return normalize(query).trim().split(/\s+/).every(q=>hay.includes(q))}
+const api={version,catalog,byId,policy,menu,classify,result,order,evidenceLog,summary,score,matches};if(typeof module==='object'&&module.exports)module.exports=api;else root.ECOELab=api;
 })(typeof globalThis==='object'?globalThis:this);

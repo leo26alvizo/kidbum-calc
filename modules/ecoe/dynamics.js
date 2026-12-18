@@ -1,7 +1,7 @@
 'use strict';
 // Deterministic educational trajectories, not a physiological predictor or clinical clock.
 (function(root){
-const version='1.0';
+const version='1.1';
 function state(hr,bp,rr,spo,temp,rhythm,appearance,findings={}){return {hr,bp,rr,spo,temp,rhythm,appearance,findings}}
 const profiles={
 go01:{threshold:150,required:['urgent','resus'],hazard:[],source:'https://www.nice.org.uk/guidance/ng126',initial:state(128,'84/52',24,97,36.5,'Regular','Palidez, diaforesis y ansiedad.'),decline:state(142,'72/44',30,95,36.5,'Regular','Más pálida, mareada y con respuestas lentas.',{general:'Palidez intensa, sudoración, respuesta lenta, llenado capilar prolongado.'}),supported:state(118,'92/58',24,97,36.5,'Regular','Menos mareada, continúa pálida y con dolor.',{general:'Alerta, pálida, perfusión parcialmente mejorada; persiste riesgo por hemorragia.'}),handoff:'Respuesta de emergencia y reanimación coordinadas; sigue pendiente control definitivo de hemorragia.'},
@@ -21,7 +21,7 @@ const ready=()=>p.required.every(k=>Object.hasOwn(actions,k));
 if(stage==='initial'&&t>=p.threshold&&!ready())change('decline',p.threshold,'Progresión posible sin completar las acciones prioritarias');
 if(key&&!Object.hasOwn(actions,key))actions[key]=t;
 if(key&&p.hazard.includes(key))change('adverse',t,'Consecuencia simulada de una intervención de riesgo');
-if(stage!=='adverse'&&ready()){const readyAt=Math.max(...p.required.map(k=>actions[k]));if(s.id==='tx01'){if(t>=readyAt+30)change('supported',readyAt+30,p.handoff)}else if(s.id==='go01'){if(t>=readyAt+30)change('supported',readyAt+30,p.handoff)}else if(stage==='initial')change('supported',t,p.handoff);else if(stage==='decline'&&!events.some(e=>e.reason===p.handoff))events.push({at:t,stage,reason:p.handoff+' Se mantiene el deterioro observado.'})}
+if(stage!=='adverse'&&ready()){const readyAt=Math.max(...p.required.map(k=>actions[k]));if(s.id==='tx01'){if(t>=readyAt+30)change('supported',readyAt+30,p.handoff)}else if(s.id==='go01'){if(t>=readyAt+30)change('supported',readyAt+30,p.handoff)}else if(stage==='initial')change('supported',t,p.handoff);else if(stage==='decline'&&!events.some(e=>e.reason.startsWith(p.handoff)))events.push({at:t,stage,reason:p.handoff+' Se mantiene el deterioro observado.'})}
 const next={...s,at:t,actions,events,stage};if(key==='vitals'||key==='recheck'||key==='monitor'){next.measurement={at:t,values:{...snapshot(next)}};if(key==='recheck')next.rechecks++;if(key==='monitor')next.monitor=true}if(key==='urgent'&&['tx01','tx03'].includes(s.id)||key==='resus'&&s.id==='go01'){next.monitor=true;next.measurement={at:t,values:{...snapshot(next)}}}
 return next}
 function finding(s,a){if(!s)return a;const v=snapshot(s);if(a[0]==='vitals')return [a[0],a[1],vitals(v)];if(v.findings[a[0]])return [a[0],a[1],v.findings[a[0]]];return a}
