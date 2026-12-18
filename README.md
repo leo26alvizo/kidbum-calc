@@ -1,3 +1,7 @@
+# LEO MED v0.15.1 · NEXUS Realistic Atlas
+
+Publicación del 18/12/2026: personaje femenino original del usuario, cinco marcadores anatómicos interactivos, filtros accesibles y sincronización del identificador público de actualización. Se conserva el motor clínico, 205 calculadoras, diez rutas y 98 hallazgos. Los tamaños offline son informativos; se mantienen comprobaciones de integridad y funcionamiento. Sin nuevas recomendaciones clínicas.
+
 # LEO MED v0.15.0 · NEXUS y Cincinnati Visual
 
 Publicación consolidada del 11/12/2026. Catálogo de 205 calculadoras únicas (22 de Urgencias y Terapia Intensiva), según la prueba de registro. NEXUS / Clinical Intelligence incluye diez rutas para adultos no gestantes, 98 hallazgos, atlas corporal interactivo, preguntas adaptativas, exploración por hipótesis y alarmas persistentes. Cincinnati incluye las tres fotografías aportadas por el usuario, selección táctil, alerta ante cualquier criterio positivo incluso con evaluación incompleta y acceso desde Guardia y NEXUS. Se conservan la introducción cinematográfica de 2.95 s, la ubicación de SNNOOP10 en Neurología y la navegación reorganizada. Medicina Legal sigue disponible por categoría y búsqueda, sin tarjeta destacada de inicio.
