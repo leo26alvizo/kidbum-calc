@@ -64,7 +64,7 @@ assert.ok(jsNames.indexOf('assets/pediatric-drug-references-ui-v01055.js')<jsNam
 
 assert.ok(jsNames.indexOf('assets/pharma-pro-expansion.js')<jsNames.indexOf('assets/pharma-pro-guides-plus.js'));
 assert.ok(jsNames.indexOf('assets/pharma-pro-guides-plus.js')<jsNames.indexOf('assets/pharma-pro-core.js'));
-assert.equal(jsNames.at(-1),'assets/pharma-clinical-edition-v01086.js');
+assert.equal(jsNames.at(-2),'assets/pharma-clinical-edition-v01086.js');assert.equal(jsNames.at(-1),'assets/pharma-mexico-pediatric-v0153.js');
 for(const path of jsNames)assert.ok(sw.includes("'./"+path+"'"),'PWA precache missing '+path);
 assert.match(sw,/pharma-fast-ux-v01032/);
 assert.match(home,new RegExp("<meta name=\"kidbum-app-version\" content=\""+currentReleasePattern+"\""));

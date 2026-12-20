@@ -35,7 +35,7 @@ assert.ok(scripts.indexOf('assets/pharma-pro-core.js')<scripts.indexOf('assets/p
 assert.ok(scripts.indexOf('assets/pediatric-drug-references-v01055.js')<scripts.indexOf('assets/pediatric-drug-references-ui-v01055.js'));
 assert.ok(scripts.indexOf('assets/pediatric-drug-references-ui-v01055.js')<scripts.indexOf('assets/pharma-pro-ui.js'));
 
-assert.ok(scripts.indexOf('assets/pharma-pro-quick-ui.js')<scripts.indexOf('assets/pharma-clinical-edition-v01086.js'));assert.equal(scripts.at(-1),'assets/pharma-clinical-edition-v01086.js');
+assert.ok(scripts.indexOf('assets/pharma-pro-quick-ui.js')<scripts.indexOf('assets/pharma-clinical-edition-v01086.js'));assert.equal(scripts.at(-2),'assets/pharma-clinical-edition-v01086.js');assert.equal(scripts.at(-1),'assets/pharma-mexico-pediatric-v0153.js');
 for(const path of scripts)assert.ok(sw.includes("'./"+path+"'"));
 assert.ok(fs.existsSync('assets/pharma-pro-monographs.js'));
 console.log('Pharma UX 2.0 candidate structure and offline regression PASS');
