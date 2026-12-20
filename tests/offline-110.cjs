@@ -62,7 +62,7 @@ const mustHave=['assets/cpss-face.webp','assets/cpss-arm.webp','assets/cpss-spee
 ];
 for(const p of mustHave)assert.ok(packedSet.has('./'+p),'Not precached: '+p);
 const external=[...home.matchAll(/\{id:'([^']+)',category:'[^']+',href:'([^']+)',image:'([^']+)'\}/g)];
-assert.equal(external.length,83,'All 83 standalone tool links must remain registered');
+assert.equal(external.length,101,'All 101 standalone tool links must remain registered');
 for(const match of external){
  const page=match[2].split('#')[0];
  assert.ok(packedSet.has(page),'Calculator '+match[1]+' not precached: '+page);
@@ -122,5 +122,5 @@ async function navigate(path){
  await navigate('./assets/wallace-adultos.webp?v=20261021-repaired');
  await navigate('./assets/snnoop10-portada.jpg?v=cover');
  assert.equal(networkCalls,0,'Cold airplane-mode app navigation contacted the network');
- console.log('FULL OFFLINE PASS: 83 standalone calculator routes and local pages, scripts, HD anatomy, versioned images; '+packed.length+' files, '+(sourceSize/1048576).toFixed(2)+' MiB');
+ console.log('FULL OFFLINE PASS: 101 standalone calculator routes and local pages, scripts, HD anatomy, versioned images; '+packed.length+' files, '+(sourceSize/1048576).toFixed(2)+' MiB');
 })().catch(e=>{console.error(e);process.exitCode=1;});
