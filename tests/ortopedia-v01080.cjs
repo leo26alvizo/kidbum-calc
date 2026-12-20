@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const c={};c.window=c;vm.runInNewContext(fs.readFileSync('assets/ortopedia-core-v01080.js','utf8'),c);
-const E=c.KidBumOrthopedics;assert.equal(E.bank.length,25);assert.equal(new Set(E.bank.map(x=>x.id)).size,25);
+const E=c.KidBumOrthopedics;assert.equal(E.bank.length,43);assert.equal(new Set(E.bank.map(x=>x.id)).size,43);
 const run=(id,data)=>E.evaluate('ort-'+id,data);
 for(const t of E.bank){assert.ok(t.scope&&t.warning&&t.url.startsWith('https://'));assert.ok(E.evaluate(t.id,{}).error);const sample=Object.fromEntries(t.fields.map(f=>[f.id,String(f.example)]));assert.ok(!E.evaluate(t.id,sample).error,t.id);for(const f of t.fields){const incomplete={...sample};delete incomplete[f.id];assert.ok(E.evaluate(t.id,incomplete).error,t.id+' missing '+f.id);}}
 assert.ok(run('ottawa-tobillo',{eligible:'0',medial:'0',lateral:'0',weight:'0'}).error);
@@ -26,7 +26,7 @@ const home=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8
 for(const t of E.bank)assert.ok(home.includes("href:'./ortopedia.html#"+t.id+"'"),t.id);
 for(const path of ['ortopedia.html','assets/ortopedia-core-v01080.js','assets/ortopedia-portada.webp'])assert.ok(sw.includes("'./"+path+"'"),path);
 assert.ok(page.includes('ortopedia-core-v01080.js'));assert.ok(fs.statSync('assets/ortopedia-portada.webp').size>2000);
-console.log('PASS 25 orthopedic tools, required fields, boundaries, catalog links and offline assets.');
+console.log('PASS 43 orthopedic tools, required fields, boundaries, catalog links and offline assets.');
 
 assert.match(page,/id="example-note"/);
 assert.match(page,/id="kb-ai-mount"/);
@@ -36,3 +36,10 @@ assert.match(page,/ai\?\.setReady\(Boolean\(lastResult\)\)/);
 assert.match(page,/function hideResult\(\)\{lastResult=null;ai\?\.setReady\(false\)/);
 assert.ok(sw.includes("'./assets/chatgpt-analysis.js'"));
 for(const part of page.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/g))if(part[1].trim())new vm.Script(part[1]);
+
+assert.match(run('pci-reimers',{age:'7',aR:'12',bR:'30',aL:'6',bL:'30',abdR:'25',abdL:'45',pain:'0'}).value,/40.0%/);
+assert.ok(run('pci-reimers',{age:'7',aR:'31',bR:'30',aL:'6',bL:'30',abdR:'25',abdL:'45',pain:'0'}).error);
+assert.equal(run('pci-ashworth',{side:'0',muscle:'0',level:'2'}).value,'1+');
+assert.equal(run('pci-tardieu',{side:'0',muscle:'0',r1:'10',r2:'35',reaction:'2'}).value,'25°');
+assert.equal(run('pci-gmfm88',{complete:'1',a:'51',b:'60',c:'42',d:'39',e:'72'}).value,'100.00%');
+assert.equal(run('pci-fms',{age:'8',m5:'6',m50:'6',m500:'0'}).value,'C / N / 1');

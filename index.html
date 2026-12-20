@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#10243b" />
-  <meta name="kidbum-app-version" content="0.15.1" />
+  <meta name="kidbum-app-version" content="0.15.2" />
   <!-- Safari en iOS/iPadOS: launch from Home Screen as a standalone web app. -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1891,7 +1891,27 @@ const pediatricPharma=[{"name":"Paracetamol","type":"Analgésico y antipirético
    No cuenta módulos docentes, documentación ni farmacología en revisión. */
 const neuroProTools=[{"id":"neuro-four","title":"FOUR Score · conciencia","short":"Neurocríticos"},{"id":"neuro-mrs","title":"Rankin modificada · mRS","short":"Vascular"},{"id":"neuro-mfisher","title":"Fisher modificada · HSA","short":"Vascular"},{"id":"neuro-wfns","title":"WFNS · HSA","short":"Vascular"},{"id":"neuro-mrc","title":"MRC Sum Score · fuerza","short":"Neuromuscular"},{"id":"neuro-gbs","title":"Hughes · discapacidad Guillain-Barré","short":"Neuromuscular"},{"id":"neuro-hy","title":"Hoehn y Yahr modificada · Parkinson","short":"Movimiento"},{"id":"neuro-nurick","title":"Nurick · mielopatía cervical","short":"Raquimedular"},{"id":"neuro-mccormick","title":"McCormick · función medular","short":"Raquimedular"},{"id":"neuro-cpp","title":"Presión de perfusión cerebral · PPC","short":"Neurocríticos"},{"id":"neuro-csfratio","title":"Relación glucosa LCR/sangre","short":"Neuroinfecciones"},{"id":"neuro-stess","title":"STESS · estado epiléptico","short":"Neurocríticos"}];
 const orthoTools=[{"id":"ort-ottawa-tobillo","title":"Ottawa · tobillo"},{"id":"ort-ottawa-pie","title":"Ottawa · pie"},{"id":"ort-ottawa-rodilla","title":"Ottawa · rodilla"},{"id":"ort-pittsburgh","title":"Pittsburgh · rodilla"},{"id":"ort-nexus","title":"NEXUS · cervical"},{"id":"ort-canadian-cspine","title":"Canadian C-Spine Rule"},{"id":"ort-tlics","title":"TLICS · toracolumbar"},{"id":"ort-slic","title":"SLIC · cervical subaxial"},{"id":"ort-mirels","title":"Mirels · metástasis ósea"},{"id":"ort-beighton","title":"Beighton · hipermovilidad"},{"id":"ort-gustilo","title":"Gustilo-Anderson"},{"id":"ort-salter-harris","title":"Salter-Harris"},{"id":"ort-garden","title":"Garden · cuello femoral"},{"id":"ort-gartland","title":"Gartland · supracondílea"},{"id":"ort-schatzker","title":"Schatzker · meseta tibial"},{"id":"ort-mason","title":"Mason modificada · cabeza radial"},{"id":"ort-kellgren","title":"Kellgren-Lawrence · rodilla"},{"id":"ort-tscherne","title":"Tscherne · fractura cerrada"},{"id":"ort-lawrence-botte","title":"Lawrence-Botte · quinto metatarsiano"},{"id":"ort-pauwels","title":"Pauwels · cuello femoral"},{"id":"ort-insall-salvati","title":"Insall-Salvati · altura patelar"},{"id":"ort-delta-p","title":"Presión diferencial compartimental"},{"id":"ort-api","title":"Índice de presión arterial · trauma"},{"id":"ort-dismetria","title":"Dismetría de miembros inferiores"},{"id":"ort-arco-movilidad","title":"Arco de movilidad articular"}];
+orthoTools.push(...[{"id":"ort-pci-gmfcs","title":"GMFCS-E&R · Función motora gruesa"},{"id":"ort-pci-reimers","title":"Reimers · Migración femoral"},{"id":"ort-pci-ashworth","title":"MAS · Ashworth modificada"},{"id":"ort-pci-tardieu","title":"MTS · Tardieu modificada"},{"id":"ort-pci-fms","title":"FMS · Movilidad funcional"},{"id":"ort-pci-wgh","title":"WGH · Winters–Gage–Hicks"},{"id":"ort-pci-rodda","title":"Rodda y Graham · Marcha bilateral"},{"id":"ort-pci-cobb","title":"Ángulo de Cobb · Escoliosis"},{"id":"ort-pci-acetabular","title":"Índice acetabular · Displasia"},{"id":"ort-pci-popliteo","title":"Ángulo poplíteo · Isquiotibiales"},{"id":"ort-pci-silfverskiold","title":"Silfverskiöld · Equino"},{"id":"ort-pci-thomas","title":"Thomas · Contractura de cadera"},{"id":"ort-pci-gmfm88","title":"GMFM-88 · Función motora"},{"id":"ort-pci-macs","title":"MACS / Mini-MACS · Habilidad manual"},{"id":"ort-pci-bads","title":"BADS · Distonía de Barry-Albright"},{"id":"ort-pci-gdi","title":"GDI · Índice de desviación de marcha"},{"id":"ort-pci-gps","title":"GPS · Perfil de marcha"},{"id":"ort-pci-evgs","title":"EVGS · Edinburgh Visual Gait Score"}]);
 const externalCalculators=[
+ {id:'ort-pci-gmfcs',category:'Ortopedia',href:'./ortopedia.html#ort-pci-gmfcs',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-reimers',category:'Ortopedia',href:'./ortopedia.html#ort-pci-reimers',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-ashworth',category:'Ortopedia',href:'./ortopedia.html#ort-pci-ashworth',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-tardieu',category:'Ortopedia',href:'./ortopedia.html#ort-pci-tardieu',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-fms',category:'Ortopedia',href:'./ortopedia.html#ort-pci-fms',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-wgh',category:'Ortopedia',href:'./ortopedia.html#ort-pci-wgh',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-rodda',category:'Ortopedia',href:'./ortopedia.html#ort-pci-rodda',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-cobb',category:'Ortopedia',href:'./ortopedia.html#ort-pci-cobb',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-acetabular',category:'Ortopedia',href:'./ortopedia.html#ort-pci-acetabular',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-popliteo',category:'Ortopedia',href:'./ortopedia.html#ort-pci-popliteo',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-silfverskiold',category:'Ortopedia',href:'./ortopedia.html#ort-pci-silfverskiold',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-thomas',category:'Ortopedia',href:'./ortopedia.html#ort-pci-thomas',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-gmfm88',category:'Ortopedia',href:'./ortopedia.html#ort-pci-gmfm88',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-macs',category:'Ortopedia',href:'./ortopedia.html#ort-pci-macs',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-bads',category:'Ortopedia',href:'./ortopedia.html#ort-pci-bads',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-gdi',category:'Ortopedia',href:'./ortopedia.html#ort-pci-gdi',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-gps',category:'Ortopedia',href:'./ortopedia.html#ort-pci-gps',image:'ortopedia-portada.webp'},
+ {id:'ort-pci-evgs',category:'Ortopedia',href:'./ortopedia.html#ort-pci-evgs',image:'ortopedia-portada.webp'},
+
  {id:'neuro-four',category:'Neurología y Raquimedular',href:'./neurologia.html#neuro-four',image:'neurologia-portada.jpg'},
  {id:'neuro-mrs',category:'Neurología y Raquimedular',href:'./neurologia.html#neuro-mrs',image:'neurologia-portada.jpg'},
  {id:'neuro-mfisher',category:'Neurología y Raquimedular',href:'./neurologia.html#neuro-mfisher',image:'neurologia-portada.jpg'},
@@ -1990,6 +2010,25 @@ const diabetesTools=[
    46 illustrated external tools, and 6 diabetes modules. Keep category badges
    in sync with actual cards; the browser catalog test guards future omissions. */
 const integratedCalculators=[
+ {id:'ped-ort-pci-gmfcs',category:'Pediatría'},
+ {id:'ped-ort-pci-reimers',category:'Pediatría'},
+ {id:'ped-ort-pci-ashworth',category:'Pediatría'},
+ {id:'ped-ort-pci-tardieu',category:'Pediatría'},
+ {id:'ped-ort-pci-fms',category:'Pediatría'},
+ {id:'ped-ort-pci-wgh',category:'Pediatría'},
+ {id:'ped-ort-pci-rodda',category:'Pediatría'},
+ {id:'ped-ort-pci-cobb',category:'Pediatría'},
+ {id:'ped-ort-pci-acetabular',category:'Pediatría'},
+ {id:'ped-ort-pci-popliteo',category:'Pediatría'},
+ {id:'ped-ort-pci-silfverskiold',category:'Pediatría'},
+ {id:'ped-ort-pci-thomas',category:'Pediatría'},
+ {id:'ped-ort-pci-gmfm88',category:'Pediatría'},
+ {id:'ped-ort-pci-macs',category:'Pediatría'},
+ {id:'ped-ort-pci-bads',category:'Pediatría'},
+ {id:'ped-ort-pci-gdi',category:'Pediatría'},
+ {id:'ped-ort-pci-gps',category:'Pediatría'},
+ {id:'ped-ort-pci-evgs',category:'Pediatría'},
+
  {id:'pas',category:'Pediatría'},
  {id:'gorelick',category:'Pediatría'},
  {id:'bili-aap',category:'Pediatría'},
@@ -2074,6 +2113,25 @@ function renderHome(full){
  const legalTools=[{"id":"legal-ten","title":"TEN-4-FACESp","short":"Tamizaje de equimosis en menores de 4 años","icon":"TN","calc":true},{"id":"legal-ethanol","title":"Etanol · conversión de concentración","short":"mg/dL, g/L y mmol/L de una misma muestra","icon":"ET","calc":true},{"id":"legal-trauma","title":"Traumograma anatómico","short":"Registro anterior y posterior de lesiones","icon":"TR","calc":false},{"id":"legal-describe","title":"Descriptor de lesiones","short":"Descripción objetiva, dimensiones y localización","icon":"DL","calc":false},{"id":"legal-injury","title":"Certificado de lesiones · borrador","short":"Hallazgos, peligro vital y jurisdicción; sin dictamen automático","icon":"CL","calc":false},{"id":"legal-death","title":"Certificado de defunción · secuencia causal","short":"Parte I, intervalos y condiciones contribuyentes","icon":"CD","calc":false},{"id":"legal-record","title":"Auditoría básica NOM-004","short":"Lista de verificación de nota clínica","icon":"N4","calc":false},{"id":"legal-consent","title":"Consentimiento informado · NOM-004","short":"Requisitos documentales del numeral 10.1.1","icon":"CI","calc":false},{"id":"legal-violence","title":"Violencia familiar y sexual · NOM-046","short":"Lista clínica de atención, privacidad y canalización","icon":"N46","calc":false},{"id":"legal-custody","title":"Cadena de custodia · verificación","short":"Registro de continuidad documental y entrega","icon":"CC","calc":false}];
  const legalCards=screen==='home'&&(category==='Todas'||category==='Medicina Legal y Forense')?legalTools.filter(t=>!search.trim()||(t.title+' '+t.short+' Medicina Legal y Forense').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(search.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase())).map(t=>'<article class="calc-card" data-legal-open="'+t.id+'" '+(t.calc?'':'data-legal-assistant="true" ')+'role="button" tabindex="0" aria-label="Abrir '+enc(t.title)+'"><div class="atlas-card-media cardio-card-media"><img class="atlas-card-illustration" src="./assets/medicina-legal-portada.svg" alt="" loading="lazy"><span class="atlas-card-index">'+t.icon+'</span></div><div><h3>'+enc(t.title)+'</h3><p>'+enc(t.short)+'</p></div><div class="calc-card-bottom"><span>'+ (t.calc?'Medicina Legal · Cálculo / tamizaje':'Medicina Legal · Asistente')+'</span><span class="card-arrow">→</span></div></article>').join(''):'';
  const rapidTools=[
+ {id:'ped-ort-pci-gmfcs',title:'GMFCS-E&R · Función motora gruesa',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-reimers',title:'Reimers · Migración femoral',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-ashworth',title:'MAS · Ashworth modificada',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-tardieu',title:'MTS · Tardieu modificada',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-fms',title:'FMS · Movilidad funcional',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-wgh',title:'WGH · Winters–Gage–Hicks',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-rodda',title:'Rodda y Graham · Marcha bilateral',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-cobb',title:'Ángulo de Cobb · Escoliosis',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-acetabular',title:'Índice acetabular · Displasia',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-popliteo',title:'Ángulo poplíteo · Isquiotibiales',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-silfverskiold',title:'Silfverskiöld · Equino',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-thomas',title:'Thomas · Contractura de cadera',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-gmfm88',title:'GMFM-88 · Función motora',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-macs',title:'MACS / Mini-MACS · Habilidad manual',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-bads',title:'BADS · Distonía de Barry-Albright',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-gdi',title:'GDI · Índice de desviación de marcha',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-gps',title:'GPS · Perfil de marcha',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+ {id:'ped-ort-pci-evgs',title:'EVGS · Edinburgh Visual Gait Score',short:'Parálisis cerebral · Ortopedia neuromuscular',image:'pediatria-portada.webp',icon:'PCI'},
+
  {id:'tep',title:'Triángulo de Evaluación Pediátrica',short:'Apariencia, respiración y perfusión · triángulo interactivo',image:'pediatria-portada.webp',icon:'△'},
  {id:'wood',title:'Wood-Downes-Ferrés · bronquiolitis',short:'Seis dominios táctiles · puntuación 0–14',image:'atlas-lungs.jpg',icon:'WD'},
  {id:'kramer',title:'Zonas de Kramer · ictericia neonatal',short:'Silueta neonatal de 5 zonas · sin bilirrubina inferida',image:'pediatria-portada.webp',icon:'K5'},
@@ -2145,7 +2203,7 @@ function renderHome(full){
  document.querySelectorAll('[data-oph-alg]').forEach(c=>{const open=()=>window.location.assign('./algoritmos-oftalmologia.html');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-urg-alg]').forEach(c=>{const open=()=>window.location.assign('./algoritmos-urgencias.html');c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-legal-open]').forEach(c=>{const open=()=>window.location.assign('./medicina-legal.html#'+c.dataset.legalOpen);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
- document.querySelectorAll('[data-ped-rapid]').forEach(c=>{const open=()=>window.location.assign(c.dataset.pedRapid==='pas'?'./pediatria-pas.html':c.dataset.pedRapid==='gorelick'?'./pediatria-gorelick.html':['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'].includes(c.dataset.pedRapid)?'./pediatria-essential.html#'+c.dataset.pedRapid:'./pediatria-evaluacion-rapida.html#'+c.dataset.pedRapid);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
+ document.querySelectorAll('[data-ped-rapid]').forEach(c=>{const open=()=>window.location.assign(c.dataset.pedRapid.startsWith('ped-ort-pci-')?'./ortopedia.html?from=pediatria#'+c.dataset.pedRapid.slice(4):c.dataset.pedRapid==='pas'?'./pediatria-pas.html':c.dataset.pedRapid==='gorelick'?'./pediatria-gorelick.html':['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'].includes(c.dataset.pedRapid)?'./pediatria-essential.html#'+c.dataset.pedRapid:'./pediatria-evaluacion-rapida.html#'+c.dataset.pedRapid);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
  document.querySelectorAll('[data-expansion]').forEach(c=>{const open=()=>window.location.assign('./expansion-20.html#'+c.dataset.expansion);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};});
  document.querySelectorAll('[data-gasometria-open]').forEach(c=>{const open=()=>{gasometriaOrigin='home';go('gasometria');};c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};});
  document.querySelectorAll('[data-diabetes]').forEach(c=>{const open=()=>go('diabetes',c.dataset.diabetes);c.onclick=open;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};});
@@ -2200,7 +2258,7 @@ function renderHome(full){
    ...cardioTools.map(x=>({key:'url:./escalas-cardioembolia.html#'+x.id,id:x.id,title:x.name,short:x.description,category:'Urgencias y Terapia Intensiva',kind:'Calculadora'})),
    ...guardiaProTools.map(x=>({key:'url:./guardia-pro.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Urgencias y Terapia Intensiva',kind:'Calculadora'})),
    ...legalTools.map(x=>({key:'url:./medicina-legal.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Medicina Legal y Forense',kind:x.calc?'Calculadora':'Asistente'})),
-   ...rapidTools.map(x=>({key:x.id==='pas'?'url:./pediatria-pas.html':x.id==='gorelick'?'url:./pediatria-gorelick.html':['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'].includes(x.id)?'url:./pediatria-essential.html#'+x.id:'url:./pediatria-evaluacion-rapida.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Pediatría',kind:'Calculadora'})),
+   ...rapidTools.map(x=>({key:x.id.startsWith('ped-ort-pci-')?'url:./ortopedia.html?from=pediatria#'+x.id.slice(4):x.id==='pas'?'url:./pediatria-pas.html':x.id==='gorelick'?'url:./pediatria-gorelick.html':['phoenix','flacc','twist','kocher-caird','renal-ped','glasgow-ped','bili-aap','bp-ped','parc','strongkids'].includes(x.id)?'url:./pediatria-essential.html#'+x.id:'url:./pediatria-evaluacion-rapida.html#'+x.id,id:x.id,title:x.title,short:x.short,category:'Pediatría',kind:'Calculadora'})),
    ...diabetesTools.map(x=>({key:'app:diabetes:'+x.id,id:x.id,title:x.title,short:x.short,category:x.category,kind:'Calculadora'})),
    ...externalCalculators.map(x=>({key:'url:'+x.href,id:x.id,title:orthoTools.find(t=>t.id===x.id)?.title||x.id.replace(/-/g,' ').toUpperCase(),category:x.category,kind:'Calculadora'})),
    {key:'app:gasometria',id:'gasometria',title:'Gasometría integrada',category:'Urgencias y Terapia Intensiva',kind:'Calculadora'},
