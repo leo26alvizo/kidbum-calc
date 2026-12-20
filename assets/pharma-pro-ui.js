@@ -15,6 +15,7 @@ const elt=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefi
 const group=$('group');
 for(const name of [...new Set(lib.records.map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'es'))){const o=elt('option',name);o.value=name;group.append(o);}
 $('num-meds').textContent=lib.records.length+' entradas farmacológicas';
+const posCoverage=root.KidBumPharmaExternalLabels?.coverage();const posHost=$('pharma-posology-coverage');if(posCoverage&&posHost)posHost.textContent=posCoverage.partial+' de '+posCoverage.total+' entradas con al menos una referencia posológica local parcial · '+posCoverage.pending+' pendientes. Consulta regulatoria en línea disponible en cada ficha; no implica coincidencia o dosis verificada.';
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(favorites));}catch(e){}
 }
@@ -26,6 +27,8 @@ function pharmaCoverage(med){
  const auditedSafety=window.KidBumPharmaEvidence?.byId[med.id];
  const queued=window.KidBumPharmaEvidence?.priorityIds.includes(med.id);
  const guide=window.KidBumPharmaIndicationsUI?.doseForDrug(med.id);
+ const added=root.KidBumPharmaExternalLabels?.byId?.[med.id];
+ if(added)return {partial:true,label:'Referencia posológica parcial · etiqueta US',detail:'Pauta específica de producto cotejada el 20/12/2026. No valida otras presentaciones ni equivale a autorización mexicana.'};
  return {
   partial:Boolean(hospital||monograph||auditedSafety||guide),
   label:hospital?'Referencia hospitalaria parcial · producto US':monograph?'Referencia posológica parcial · etiqueta US':auditedSafety?'Ficha de seguridad con etiqueta US · SIN dosis':guide?'Intervalo PRONAM México 2026 · solo HTA':queued?'Prioridad editorial · cotejo pendiente':'Ficha índice · dosis sin cotejo',
@@ -67,6 +70,7 @@ function pharmaSummary(med,onFull){
  const antibioticReference=root.KidBumAntibioticsUI?.render(med.id);if(antibioticReference)q.append(antibioticReference);
  const drugIndications=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndications)q.append(drugIndications);
+ const doseReference=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReference)q.append(doseReference);
  const externalLabels=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabels)q.append(externalLabels);
  const warnings=elt('section',undefined,'pharma-ux-alert');
@@ -153,7 +157,7 @@ function showDrug(id){
  const extended=Boolean(window.KidBumPharmaMonographs?.byId[id]);
  const safetyReviewed=Boolean(window.KidBumPharmaEvidence?.byId[id]);
  const notice=elt('div',undefined,'pending');
- notice.textContent=root.KidBumPharmaHospitalReference?.byId[id]?'REFERENCIA HOSPITALARIA POR PRODUCTO US · verificaciones obligatorias; sin validación independiente, sin equivalencia mexicana y sin prescripción automática.':extended?'REFERENCIA COTEJADA CON ETIQUETA US, PERO SIN VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE. Solo indicaciones, vías y preparaciones específicas de la presentación documentada. No es receta ni autorización mexicana.':safetyReviewed?'FICHA DE SEGURIDAD COTEJADA PARCIALMENTE CON UNA ETIQUETA US: SIN DOSIS HABILITADA, SIN REGISTRO MEXICANO VERIFICADO NI VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE.':med.reviewStatus+'. Dosis, máximos, ajustes individualizados y diluciones NO disponibles hasta la revisión clínica/farmacéutica de cada formulación y jurisdicción.';
+ notice.textContent=root.KidBumPharmaExternalLabels?.byId?.[id]?'REFERENCIA POSOLÓGICA POR PRODUCTO US · consultar indicación, población, límites y fuente; sin validación independiente ni equivalencia mexicana.':root.KidBumPharmaHospitalReference?.byId[id]?'REFERENCIA HOSPITALARIA POR PRODUCTO US · verificaciones obligatorias; sin validación independiente, sin equivalencia mexicana y sin prescripción automática.':extended?'REFERENCIA COTEJADA CON ETIQUETA US, PERO SIN VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE. Solo indicaciones, vías y preparaciones específicas de la presentación documentada. No es receta ni autorización mexicana.':safetyReviewed?'FICHA DE SEGURIDAD COTEJADA PARCIALMENTE CON UNA ETIQUETA US: SIN DOSIS HABILITADA, SIN REGISTRO MEXICANO VERIFICADO NI VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE.':med.reviewStatus+'. Dosis, máximos, ajustes individualizados y diluciones NO disponibles hasta la revisión clínica/farmacéutica de cada formulación y jurisdicción.';
  panel.append(notice);
  const cols=elt('div',undefined,'detail-col');
  const left=elt('div');
@@ -170,10 +174,11 @@ function showDrug(id){
  const antibioticFull=root.KidBumAntibioticsUI?.render(med.id);if(antibioticFull)left.append(pharmaFold('🦠 Antibióticos: indicaciones y líneas por enfermedad',antibioticFull,true));
  const drugIndicationsFull=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndicationsFull)left.append(drugIndicationsFull);
+ const doseReferenceFull=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReferenceFull)left.append(pharmaFold('Posología · referencias por indicación',doseReferenceFull,true));
  const externalLabelsFull=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabelsFull)left.append(externalLabelsFull);
  
- if(hospitalReference){/* The product-specific gated reference is above. */}else if(extended&&window.KidBumPharmaMonographUI){left.append(pharmaFold('Referencia posológica · verificaciones obligatorias',window.KidBumPharmaMonographUI.render(id)));}else{ const f3=elt('section',undefined,'fact');f3.append(elt('h3','Dosis, vía y ajuste renal/hepático'),p('Pendiente de validación por indicación, población, presentación y fuente. Consultar etiquetado mexicano y farmacia clínica. Las estimaciones Cockcroft–Gault / CKD-EPI de LEO MED NO definen por sí solas el ajuste de este medicamento.'));left.append(pharmaFold('Dosis, vía y ajuste renal/hepático',f3));}
+ if(hospitalReference||root.KidBumPharmaExternalLabels?.byId?.[id]){/* The product-specific reference is above. */}else if(extended&&window.KidBumPharmaMonographUI){left.append(pharmaFold('Referencia posológica · verificaciones obligatorias',window.KidBumPharmaMonographUI.render(id)));}else{ const f3=elt('section',undefined,'fact');f3.append(elt('h3','Dosis, vía y ajuste renal/hepático'),p('Pendiente de validación por indicación, población, presentación y fuente. Consultar etiquetado mexicano y farmacia clínica. Las estimaciones Cockcroft–Gault / CKD-EPI de LEO MED NO definen por sí solas el ajuste de este medicamento.'));left.append(pharmaFold('Dosis, vía y ajuste renal/hepático',f3));}
  if(!hospitalReference){const f4=elt('section',undefined,'fact');f4.append(elt('h3','Preparación intravenosa y compatibilidades'),p('NO se publica diluyente, concentración final, velocidad, estabilidad ni compatibilidad sin comprobación de formulación y protocolo institucional.'));left.append(pharmaFold('Preparación intravenosa y compatibilidades',f4));}
  const right=elt('aside');
  const safety=elt('section');safety.append(elt('h3','Alertas y documentación'));
@@ -200,7 +205,7 @@ function showDrug(id){
  const quick=pharmaSummary(med,()=>setMode('full'));
  const sectionNav=elt('nav',undefined,'cj-detail-nav');sectionNav.setAttribute('aria-label','Apartados de la ficha completa');
  const jump=(label,target)=>{const b=elt('button',label);b.type='button';b.onclick=()=>{setMode('full');if(target?.tagName==='DETAILS')target.open=true;target?.scrollIntoView({block:'start',behavior:'smooth'});};sectionNav.append(b);};
- jump('Resumen',hdr);const dose=Array.from(left.children).find(x=>x.textContent.startsWith('🏥 Dosis')||x.textContent.startsWith('Referencia posológica')||x.textContent.startsWith('Dosis, vía'));jump('Posología',dose||left);jump('Seguridad',safety);jump('Fuentes',source);
+ jump('Resumen',hdr);const dose=Array.from(left.children).find(x=>x.textContent.startsWith('🏥 Dosis')||x.textContent.startsWith('Referencia posológica')||x.textContent.startsWith('Dosis, vía'));jump('Posología',doseReferenceFull?.parentElement||dose||left);jump('Seguridad',safety);jump('Fuentes',source);
  panel.insertBefore(sectionNav,cols);
  function setMode(mode){
   activeDetailMode=mode;
