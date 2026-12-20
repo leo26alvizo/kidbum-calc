@@ -340,6 +340,8 @@ jobs:
       - name: Pharmacy source-verified limited monographs and safety-gated labeled dose references
         if: ${{ !cancelled() }}
         run: node tests/pharma-monographs.cjs
+      - name: Vademecum 2026 documentary import
+        run: node tests/pharma-vademecum-2026.cjs
       - name: Pharma Pro catalog, safety and adjacent homepage quick link
         if: ${{ !cancelled() }}
         run: node tests/pharma-pro.cjs

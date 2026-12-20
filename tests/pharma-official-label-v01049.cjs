@@ -85,7 +85,7 @@ assert.equal(inputNode.value,'amoxicillin');
  assert.match(fs.readFileSync('assets/pharma-pro-ui.js','utf8'),/KidBumPharmaExternalLabels\?\.render\(med\)/);
  const page=fs.readFileSync('pharma-pro.html','utf8');
  const scriptNames=[...page.matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1]);
- assert.equal(scriptNames.length,30,'All 30 current scripts retained');
+ assert.equal(scriptNames.length,31,'All 31 current scripts retained');
  assert.ok(scriptNames.indexOf('assets/pediatric-drug-references-v01055.js')<scriptNames.indexOf('assets/pharma-pro-ui.js'));
 
  assert.ok(scriptNames.indexOf('assets/pharma-label-lookup-v01049.js')<scriptNames.indexOf('assets/pharma-pro-ui.js'));

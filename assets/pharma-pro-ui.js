@@ -71,6 +71,7 @@ function pharmaSummary(med,onFull){
  const drugIndications=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndications)q.append(drugIndications);
  const doseReference=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReference)q.append(doseReference);
+ const imported=root.KidBumVademecumData?.render(med.id);if(imported)q.append(imported);
  const externalLabels=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabels)q.append(externalLabels);
  const warnings=elt('section',undefined,'pharma-ux-alert');
@@ -108,6 +109,7 @@ function draw(){
     (window.KidBumPharmaDiagnosisCatalog?.related(m.id)||[]).some(d=>norm(d.name).includes(key)));
   data=[...new Map([...data,...related].map(m=>[m.id,m])).values()];
  }
+ if(query.trim()&&root.KidBumVademecumData){const ids=new Set(root.KidBumVademecumData.search(query).flatMap(r=>r.ids));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
  if(pop==='favorites')data=data.filter(d=>favorites.includes(d.id));
  if(pop==='lasa')data=data.filter(d=>d.lasaPairs.length>0);
  $('count').textContent=data.length+' de '+lib.records.length+' entradas · '+(pop==='favorites'?'Favoritos del dispositivo':pop==='high'?'Medicamentos/grupos de alto riesgo':pop==='lasa'?'Parejas LASA con fuente':pop==='all'?'Todas las poblaciones':pop);
@@ -175,6 +177,7 @@ function showDrug(id){
  const drugIndicationsFull=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndicationsFull)left.append(drugIndicationsFull);
  const doseReferenceFull=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReferenceFull)left.append(pharmaFold('Posología · referencias por indicación',doseReferenceFull,true));
+ const importedFull=root.KidBumVademecumData?.render(med.id);if(importedFull)left.append(pharmaFold('Vademécum KidBum 2026 · transcripción documental',importedFull));
  const externalLabelsFull=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabelsFull)left.append(externalLabelsFull);
  

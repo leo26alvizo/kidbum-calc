@@ -84,7 +84,7 @@ assert.match(html,/15 medicamentos con cotejo parcial/,'Scoped source review cov
 assert.match(html,/No todos los nombres cuentan con revisión individual/,'Unreviewed index entries remain explicit');
 assert.match(css,/@media\(max-width:590px\)/);
 const js=[...html.matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1]);
-assert.equal(js.length,30,'All current scripts retained');
+assert.equal(js.length,31,'All current scripts retained');
 assert.ok(js.indexOf('assets/pediatric-drug-references-v01055.js')<js.indexOf('assets/pharma-pro-ui.js'));
 
 assert.ok(js.indexOf('assets/pharma-pro-expansion-index-v01043.js')>js.indexOf('assets/pharma-pro-guides-plus.js'));
