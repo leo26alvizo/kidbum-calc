@@ -15,7 +15,7 @@ const elt=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefi
 const group=$('group');
 for(const name of [...new Set(lib.records.map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'es'))){const o=elt('option',name);o.value=name;group.append(o);}
 $('num-meds').textContent=lib.records.length+' entradas farmacológicas';
-const posCoverage=root.KidBumPharmaExternalLabels?.coverage();const posHost=$('pharma-posology-coverage');if(posCoverage&&posHost)posHost.textContent=posCoverage.partial+' de '+posCoverage.total+' entradas con al menos una referencia posológica local parcial · '+posCoverage.pending+' pendientes. Consulta regulatoria en línea disponible en cada ficha; no implica coincidencia o dosis verificada.';
+const posCoverage=root.KidBumPharmaExternalLabels?.auditCoverage();const posHost=$('pharma-posology-coverage');if(posCoverage&&posHost)posHost.textContent=posCoverage.total+' registros · '+posCoverage.source+' con alguna referencia local cotejada · '+posCoverage.document+' solo documental · '+posCoverage.pending+' sin referencia local identificada. '+posCoverage.diagnosisMapped+' con algún contexto clínico en los módulos auditados. No equivale a validación independiente ni cobertura de todas las indicaciones.';
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(favorites));}catch(e){}
 }
@@ -110,6 +110,8 @@ function draw(){
   data=[...new Map([...data,...related].map(m=>[m.id,m])).values()];
  }
  if(query.trim()&&root.KidBumVademecumData){const ids=new Set(root.KidBumVademecumData.search(query).flatMap(r=>r.ids));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
+ if(query.trim()&&root.KidBumPharmaExternalLabels?.searchDose){const ids=new Set(root.KidBumPharmaExternalLabels.searchDose(query));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
+ const doseFilter=$('pharma-dose-filter')?.value||'all';if(doseFilter!=='all'&&root.KidBumPharmaExternalLabels?.coverageStatus)data=data.filter(m=>root.KidBumPharmaExternalLabels.coverageStatus(m)===doseFilter);
  if(pop==='favorites')data=data.filter(d=>favorites.includes(d.id));
  if(pop==='lasa')data=data.filter(d=>d.lasaPairs.length>0);
  $('count').textContent=data.length+' de '+lib.records.length+' entradas · '+(pop==='favorites'?'Favoritos del dispositivo':pop==='high'?'Medicamentos/grupos de alto riesgo':pop==='lasa'?'Parejas LASA con fuente':pop==='all'?'Todas las poblaciones':pop);
@@ -239,7 +241,7 @@ function closeDrug(){
  }
  backDrugId=null;
 }
-$('search').addEventListener('input',()=>{visibleLimit=24;draw();});group.addEventListener('change',()=>{visibleLimit=24;draw();});
+$('pharma-dose-filter')?.addEventListener('change',()=>{visibleLimit=24;draw();});$('search').addEventListener('input',()=>{visibleLimit=24;draw();});group.addEventListener('change',()=>{visibleLimit=24;draw();});
 $('show-more-drugs')?.addEventListener('click',()=>{visibleLimit+=24;draw();});
 document.querySelectorAll('[data-pop]').forEach(b=>b.onclick=()=>{pop=b.dataset.pop;visibleLimit=24;document.querySelectorAll('[data-pop]').forEach(x=>x.classList.toggle('active',x.dataset.pop===pop));draw();});
 const sourceLink=(id)=>lib.sources[id]||null;

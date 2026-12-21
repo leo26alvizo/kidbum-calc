@@ -342,6 +342,8 @@ jobs:
         run: node tests/pharma-monographs.cjs
       - name: Vademecum 2026 documentary import
         run: node tests/pharma-vademecum-2026.cjs
+      - name: Posology reference coverage and safety
+        run: node tests/pharma-posology-v0154.cjs
       - name: Pharma Pro catalog, safety and adjacent homepage quick link
         if: ${{ !cancelled() }}
         run: node tests/pharma-pro.cjs
