@@ -612,6 +612,9 @@ const phase1=[
 const pf={pao2:80,fio2:40,peep:'yes'};
 phase1.push(
 ['PF200',()=>assert.equal(calc('pafi',pf).value,200)],
+['PF semaphore boundaries',()=>{for(const [p,b] of [[49.9,3],[50,3],[50.1,2],[100,2],[100.1,1],[150,1],[150.1,0]])assert.equal(calc('pafi',{...pf,pao2:p,fio2:50}).pfGuidance.band,b)}],
+['PF alarms override reassuring ratio',()=>{const g=calc('pafi',{...pf,pao2:180,fio2:50,population:'adult',alarm:'yes'}).pfGuidance;assert.equal(g.band,0);assert.ok(g.action.includes('ALERTA CLÍNICA'))}],
+['PF population and support guardrails',()=>{assert.ok(calc('pafi',{...pf,population:'child'}).pfGuidance.device.includes('OI/OSI'));assert.ok(calc('pafi',{...pf,population:'adult',support:'invasive'}).pfGuidance.device.includes('Ya intubado'));assert.ok(calc('pafi',{...pf,population:'adult',cause:'hypercapnia'}).pfGuidance.device.includes('BiPAP'))}],
 ['PF100',()=>assert.equal(calc('pafi',{...pf,pao2:50,fio2:50}).value,100)],
 ['PF no ARDS diagnosis without PEEP',()=>assert.ok(calc('pafi',{...pf,peep:'unknown'}).interpretation.includes('NO clasificación diagnóstica'))],
 ['PF rejects fraction FiO2',()=>assert.ok(calc('pafi',{...pf,fio2:0.4}).error)],

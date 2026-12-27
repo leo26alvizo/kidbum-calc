@@ -1041,6 +1041,33 @@ const rassDescriptions=Object.freeze({
  '-4':'−4 Sedación profunda: no responde a la voz, sí al estímulo físico.',
  '-5':'−5 No despertable: no responde a la voz ni al estímulo físico.'
 });
+
+function pfGuidance(v,d){
+ const band=v<=100?3:v<=200?2:v<=300?1:0;
+ const levels=[
+ ['Verde · P/F >300','Aire ambiente si cumple meta de SpO₂ sin oxígeno; si precisa O₂, puntas nasales o mascarilla según requerimiento.','Valorar causa, síntomas y necesidad real de oxígeno; vigilar tendencia. No descarta insuficiencia ventilatoria.'],
+ ['Amarillo · 200 < P/F ≤300','Oxígeno convencional (puntas nasales o Venturi si se requiere FiO₂ controlada); valorar alto flujo si persiste hipoxemia o aumenta esfuerzo.','Evaluar ABC, SpO₂, frecuencia respiratoria, gases, perfusión y etiología; titular O₂ y reevaluar.'],
+ ['Naranja · 100 < P/F ≤200','En adulto con hipoxemia aguda de novo sin indicación inmediata de intubación, considerar CNAF/HFNC en área monitorizada; mascarilla con reservorio como puente si precisa oxígeno inmediato.','Valoración urgente por cuidados críticos; vigilar respuesta desde el inicio y preparar escalamiento.'],
+ ['Rojo · P/F ≤100','Activar equipo de vía aérea/UCI. Considerar ventilación invasiva si hipoxemia refractaria, agotamiento, alteración de conciencia o inestabilidad. CNAF solo si no precisa intubación inmediata, con capacidad de rescate.','Atención inmediata si deterioro agudo; ABC, monitorización continua, corregir causas reversibles y preparar soporte avanzado.']
+ ];
+ const population=d.population||'unknown',support=d.support||'unknown',alarm=d.alarm||'unknown',cause=d.cause||'unknown';
+ const [label,baseDevice,baseAction]=levels[band];let device=baseDevice,action=baseAction;
+ if(population!=='adult'){
+ device=population==='child'?'Pediatría: seleccionar O₂ convencional, CNAF por peso, CPAP/BiPAP o ventilación invasiva según edad, etiología, esfuerzo y respuesta; valoración por pediatría/UCIP. En ventilación invasiva usar OI/OSI para PARDS (PALICC-2).':population==='neonate'?'Neonatología: metas por edad gestacional y protocolo neonatal; valorar CPAP, soporte no invasivo o invasivo con equipo neonatal. No aplicar bandas adultas de SDRA.':'Selecciona población para orientar dispositivo. No extrapolar las recomendaciones de adultos a niños o neonatos.';
+ action=band===3?'Priorizar valoración inmediata si deterioro agudo y activar equipo apropiado a la edad.':'Valorar ABC, oxigenación, esfuerzo, conciencia y perfusión; escalar según evolución y protocolo de edad.';
+ }
+ if(population==='adult'&&cause==='hypercapnia')device='EPOC con acidosis hipercápnica: considerar BiPAP/VNI si es candidato y no precisa intubación inmediata. Confirmar pH y PaCO₂; titular O₂ habitualmente a SpO₂ 88–92% si riesgo de hipercapnia.';
+ if(population==='adult'&&cause==='edema')device='Edema pulmonar cardiogénico agudo: considerar CPAP o BiPAP/VNI si es candidato, vigilar hemodinamia y tratar causa; evitar si precisa intubación inmediata.';
+ if(support==='invasive')device=population==='adult'?'Ya intubado: comprobar tubo, circuito, secreciones y causas reversibles; si SDRA, ventilación protectora (VT 4–8 mL/kg de peso predicho, presión meseta <30 cmH₂O), PEEP/FiO₂ según protocolo y considerar prono prolongado en SDRA grave.':'Ya intubado: revisar vía aérea, circuito y ventilación con equipo especializado según edad. En niños con PARDS utilizar OI/OSI.';
+ if(alarm==='yes'){
+ action='ALERTA CLÍNICA INDEPENDIENTE DEL P/F: activar equipo de urgencias/vía aérea ahora. Evaluar necesidad de intubación inmediata ante apnea, hipoxemia refractaria, agotamiento, incapacidad de proteger vía aérea o choque.';
+ device=support==='invasive'?'Revisar inmediatamente tubo, circuito, ventilador y causas de deterioro con UCI.':'No retrasar soporte de rescate ni intubación indicada por intentar CNAF o VNI. Oxígeno de rescate y preparación de vía aérea por personal capacitado.';
+ }
+ const monitor='Reevaluar desde los primeros minutos y en serie: SpO₂/FiO₂, frecuencia y esfuerzo respiratorio, conciencia, presión arterial/perfusión, pH y PaCO₂; repetir gasometría según evolución. En adulto con CNAF, ROX complementa la valoración, nunca la sustituye.';
+ const caveat='Semáforo orientativo del P/F sin ajuste de altitud: no es una escala validada de decisión terapéutica. FiO₂ con dispositivos de flujo variable es aproximada; a >1000 m revisar ajuste barométrico para clasificar SDRA. P/F >300 no excluye urgencia.';
+ return {band,label,device,action,monitor,caveat,alarm,population,support};
+}
+
 function calculate(id,data){
  if(!ids.includes(id))return {error:['Calculadora no disponible.']};
  const d=data||{};
@@ -1050,7 +1077,7 @@ function calculate(id,data){
    const fiPercent=number(d.fio2,'FiO₂ expresada en porcentaje',21,100);
    const peep=pick(d.peep,'PEEP/CPAP al menos 5 cmH₂O',['yes','no','unknown']);
    const v=pa/(fiPercent/100);
-   const band=v<=100?'≤100 mmHg (banda de hipoxemia severa en SDRA cuando se cumplen criterios)':v<=200?'101–200 mmHg (banda moderada en SDRA cuando se cumplen criterios)':v<=300?'201–300 mmHg (banda leve en SDRA cuando se cumplen criterios)':' >300 mmHg';
+   const band=v<=100?'≤100 mmHg (banda de hipoxemia severa en SDRA cuando se cumplen criterios)':v<=200?'200 ≥ P/F >100 mmHg (banda moderada en SDRA cuando se cumplen criterios)':v<=300?'300 ≥ P/F >200 mmHg (banda leve en SDRA cuando se cumplen criterios)':' >300 mmHg';
    const notes=[
     'PaO₂ debe proceder de GASOMETRÍA ARTERIAL; FiO₂ de la concentración administrada en el momento del muestreo, introducida como porcentaje (ej. 40, NO 0.40).',
     'La razón PaO₂/FiO₂ NO diagnostica por sí sola síndrome de distrés respiratorio agudo (SDRA): requiere tiempo de evolución, opacidades bilaterales, explicación del edema y criterios de soporte respiratorio.',
@@ -1060,7 +1087,7 @@ function calculate(id,data){
    if(peep!=='yes')notes.push('No consta PEEP/CPAP ≥5 cmH₂O: NO aplicar automáticamente las categorías de gravedad del SDRA de Berlín.');
    if(v<=100)notes.push('Hipoxemia importante por la relación calculada: priorizar evaluación clínica y reevaluación del soporte oxigenatorio.');
    const interpretation='PaO₂/FiO₂ = '+v.toFixed(1)+' mmHg; '+band+'. '+(peep==='yes'?'PEEP/CPAP ≥5 declarada; faltan aún otros criterios para SDRA.':'Sin confirmación de PEEP/CPAP ≥5: descripción exclusivamente numérica, NO clasificación diagnóstica.');
-   return result(v,'mmHg',interpretation,notes,'PaO₂ '+pa+' mmHg ÷ (FiO₂ '+fiPercent+'% / 100) = '+v.toFixed(2)+' mmHg. PEEP/CPAP ≥5: '+peep+'.');
+   return {...result(v,'mmHg',interpretation,notes,'PaO₂ '+pa+' mmHg ÷ (FiO₂ '+fiPercent+'% / 100) = '+v.toFixed(2)+' mmHg. PEEP/CPAP ≥5: '+peep+'.'),pfGuidance:pfGuidance(v,d)};
   }
   if(id==='rox'){
    const spo2=number(d.spo2,'Saturación periférica SpO₂',50,100);
