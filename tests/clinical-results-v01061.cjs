@@ -123,6 +123,69 @@ async function main(){
     }finally{await context.close()}
    });
   }
+  await test('LEO MED library — search and Guardia on first screen, specialty navigation and keyboard',async()=>{
+   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+   try{
+    const page=await context.newPage(),errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+    const search=page.locator('#search-input');
+    const guard=page.locator('#lm-enter-guard');
+    for(const width of [320,390,430,768,1024,1366]){
+     const height=width===320?568:844;
+     await page.setViewportSize({width,height});
+     await noHorizontalOverflow(page,'Library '+width);
+     for(const target of [guard,search]){
+      const bounds=await target.boundingBox();
+      assert.ok(bounds&&bounds.y>=0&&bounds.y+bounds.height<=height-72,'First-screen access at '+width);
+     }
+     const layout=await page.evaluate(()=>({
+      clipped:[...document.querySelectorAll('.lm-launch a,.atlas-category-copy h3,#lm-enter-guard')].filter(n=>n.scrollWidth>n.clientWidth+2||n.scrollHeight>n.clientHeight+2).map(n=>n.textContent.trim()),
+      art:getComputedStyle(document.querySelector('.lm-facade')).backgroundImage,
+      display:getComputedStyle(document.querySelector('#atlas-categories')).gridTemplateColumns.split(' ').length
+     }));
+     assert.deepEqual(layout.clipped,[],'Unclipped library labels at '+width);
+     assert.match(layout.art,/kidbum-portada-emm\.png/);
+     if(width===1366)assert.equal(layout.display,2);
+     if(width<=430)assert.equal(layout.display,1);
+    }
+    await page.keyboard.press('/');
+    assert.ok(await search.evaluate(e=>document.activeElement===e));
+    await search.fill('ceftriaxona');
+    assert.ok(await page.locator('[data-kb-open="url:./pharma-pro.html#ceftriaxona"]').isVisible());
+    assert.ok(await page.locator('#atlas-categories').isHidden());
+    await search.fill('');
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#lm-filters').click();
+    assert.equal(await page.locator('#lm-filters').getAttribute('aria-expanded'),'true');
+    await page.locator('#lm-filters').click();
+    await page.locator('[data-featured="Cardiología"]').click();
+    assert.equal(await page.locator('#lm-catalog-title').textContent(),'Cardiología');
+    assert.equal(await page.locator('[data-cat="Cardiología"]').getAttribute('aria-pressed'),'true');
+    assert.ok(await page.locator('#lm-catalog-title').evaluate(e=>document.activeElement===e));
+    await page.locator('[data-mobile-nav="home"]').click();
+    await guard.click();
+    const filter=page.locator('#lm-guard-search');
+    await filter.fill('diuresis');
+    for(const id of ['urineoutputadult','pediou','pedbalance'])assert.ok(await page.locator('[data-guard-open="'+id+'"]').isVisible());
+    await filter.fill('sincoincidencias');
+    assert.ok(await page.locator('#lm-guard-clear').isVisible());
+    await page.locator('#lm-guard-clear').click();
+    await filter.fill('pafi');
+    assert.equal(await page.locator('[data-guard-open]:visible').count(),1);
+    await page.locator('[data-guard-open="pafi"]').click();
+    await page.locator('#back').click();
+    assert.equal(await filter.inputValue(),'pafi');
+    await page.locator('#theme-btn').click();
+    await noHorizontalOverflow(page,'Guardia dark');
+    await page.locator('[data-mobile-nav="home"]').click();
+    await noHorizontalOverflow(page,'Library dark');
+    await page.locator('[data-mobile-nav="about"]').click();
+    await page.locator('.lm-original .kb-cover-image').evaluate(img=>img.decode());
+    assert.ok(await page.locator('.lm-original .kb-cover-image').isVisible());
+    assert.deepEqual(errors,[]);
+   }finally{await context.close()}
+  });
   await test('P/F — alarms, narrow displays, dark theme and reset',async()=>{
    const context=await browser.newContext({viewport:{width:320,height:800},reducedMotion:'reduce',serviceWorkers:'block'});
    try{
@@ -135,10 +198,15 @@ async function main(){
     const active=guidance.locator('[aria-current="true"]');
     await page.locator('#f-alarm').selectOption('yes');
     assert.ok(await alert.isVisible(),'Show alarm even with incomplete data');
+    assert.ok(await page.locator('#lm-pf-alarm').isVisible());
+    assert.equal(await page.locator('#f-alarm').getAttribute('aria-required'),'false');
+    assert.equal(await page.locator('.lm-completion').evaluate(el=>el.value),0);
     assert.equal(await active.count(),0);
     await page.locator('#example').click();
     assert.match(await page.locator('#result-value').innerText(),/^200/);
     assert.match(await active.innerText(),/100–200/);
+    assert.ok(await page.locator('#lm-pf-alarm').isHidden());
+    assert.equal(await page.locator('.lm-completion').evaluate(el=>el.position),1);
     assert.equal(await alert.count(),0);
     for(const dark of [false,true]){
      if(dark)await page.locator('#theme-btn').click();
@@ -608,6 +676,10 @@ async function main(){
     await context.setOffline(true);
     await page.goto(base+'/pediatria-sample.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('#sample-fields textarea').count(),6);
     await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});assert.ok(await page.locator('[data-cat]').count());
+    await page.waitForFunction(()=>[...document.styleSheets].some(s=>s.href?.includes('library-v0160.css')));
+    await page.locator('#lm-enter-guard').click();
+    await page.locator('#lm-guard-search').fill('diuresis');
+    assert.ok(await page.locator('[data-guard-open="urineoutputadult"]').isVisible());
    }finally{cellularFailure=null;await context.close()}
   });
  }finally{await browser.close();await stop()}
