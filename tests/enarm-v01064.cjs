@@ -45,9 +45,9 @@ assert.match(sw,/enarm-v01064-radar-v01065-cobalt-v01066-ivory-v01067-direct-v01
 for(const file of ['enarm.html','assets/enarm-entry-v01064.css','assets/enarm-v01064.css','assets/enarm-bank-v01064.js','assets/enarm-ui-v01064.js']){
  assert.ok(sw.includes("'./"+file+"'"),'Offline precache must include '+file);
 }
-const pharma='<a href="./pharma-pro.html" class="kb-resource-link">💊 Biblioteca farmacológica · Pharma Pro →</a>';
-const newLink='<a href="./enarm.html" class="kb-resource-link kb-enarm-link">🎓 LEO MED ENARM · Casos clínicos →</a>';
-assert.ok(home.includes(pharma+newLink),'ENARM access immediately below Pharma Pro with same button base class');
+const launchLinks=home.match(/<div class="kb-resource-links"[^>]*>([\s\S]*?)<\/div>/)[1];
+assert.match(launchLinks,/<a href="\.\/pharma-pro\.html" class="kb-resource-link" aria-label="Pharma Pro · Biblioteca farmacológica">[^<]+<\/a>\s*<a href="\.\/enarm\.html" class="kb-resource-link kb-enarm-link" aria-label="LEO MED ENARM · Casos clínicos">[^<]+<\/a>/,
+ 'Accessible ENARM link immediately follows Pharma Pro using the same base class');
 assert.match(entry,/\.kb-resource-links:has\(\.kb-enarm-link\)/);
 assert.match(entry,/grid-template-columns:minmax\(0,1fr\)/);
 assert.match(entry,/width:100%/,'Both buttons should have equal width');
