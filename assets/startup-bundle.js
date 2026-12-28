@@ -1025,6 +1025,10 @@ function pick(value,label,allowed){
  if(!allowed.includes(value))throw Error(label+': elige una opción válida.');
  return value;
 }
+function optionalPick(value,label,allowed){
+ if(value===undefined||value===null||value==='')return 'unknown';
+ return pick(value,label,allowed);
+}
 function result(value,unit,interpretation,notes,detail){
  if(!Number.isFinite(value))throw Error('Cálculo no finito, revisa los valores.');
  return {value,unit,interpretation,notes,detail};
@@ -1043,6 +1047,10 @@ const rassDescriptions=Object.freeze({
 });
 
 function pfGuidance(v,d){
+ const population=optionalPick(d.population,'Población',['adult','child','neonate']);
+ const support=optionalPick(d.support,'Dispositivo actual',['room','conventional','hfnc','niv','invasive']);
+ const cause=optionalPick(d.cause,'Contexto clínico en adulto',['de_novo','hypercapnia','edema','other']);
+ const alarm=optionalPick(d.alarm,'Signos de alarma',['yes','no']);
  const band=v<=100?3:v<=200?2:v<=300?1:0;
  const levels=[
  ['Verde · P/F >300','Aire ambiente si cumple meta de SpO₂ sin oxígeno; si precisa O₂, puntas nasales o mascarilla según requerimiento.','Valorar causa, síntomas y necesidad real de oxígeno; vigilar tendencia. No descarta insuficiencia ventilatoria.'],
@@ -1050,7 +1058,6 @@ function pfGuidance(v,d){
  ['Naranja · 100 < P/F ≤200','En adulto con hipoxemia aguda de novo sin indicación inmediata de intubación, considerar CNAF/HFNC en área monitorizada; mascarilla con reservorio como puente si precisa oxígeno inmediato.','Valoración urgente por cuidados críticos; vigilar respuesta desde el inicio y preparar escalamiento.'],
  ['Rojo · P/F ≤100','Activar equipo de vía aérea/UCI. Considerar ventilación invasiva si hipoxemia refractaria, agotamiento, alteración de conciencia o inestabilidad. CNAF solo si no precisa intubación inmediata, con capacidad de rescate.','Atención inmediata si deterioro agudo; ABC, monitorización continua, corregir causas reversibles y preparar soporte avanzado.']
  ];
- const population=d.population||'unknown',support=d.support||'unknown',alarm=d.alarm||'unknown',cause=d.cause||'unknown';
  const [label,baseDevice,baseAction]=levels[band];let device=baseDevice,action=baseAction;
  if(population!=='adult'){
  device=population==='child'?'Pediatría: seleccionar O₂ convencional, CNAF por peso, CPAP/BiPAP o ventilación invasiva según edad, etiología, esfuerzo y respuesta; valoración por pediatría/UCIP. En ventilación invasiva usar OI/OSI para PARDS (PALICC-2).':population==='neonate'?'Neonatología: metas por edad gestacional y protocolo neonatal; valorar CPAP, soporte no invasivo o invasivo con equipo neonatal. No aplicar bandas adultas de SDRA.':'Selecciona población para orientar dispositivo. No extrapolar las recomendaciones de adultos a niños o neonatos.';
@@ -1087,7 +1094,8 @@ function calculate(id,data){
    if(peep!=='yes')notes.push('No consta PEEP/CPAP ≥5 cmH₂O: NO aplicar automáticamente las categorías de gravedad del SDRA de Berlín.');
    if(v<=100)notes.push('Hipoxemia importante por la relación calculada: priorizar evaluación clínica y reevaluación del soporte oxigenatorio.');
    const interpretation='PaO₂/FiO₂ = '+v.toFixed(1)+' mmHg; '+band+'. '+(peep==='yes'?'PEEP/CPAP ≥5 declarada; faltan aún otros criterios para SDRA.':'Sin confirmación de PEEP/CPAP ≥5: descripción exclusivamente numérica, NO clasificación diagnóstica.');
-   return {...result(v,'mmHg',interpretation,notes,'PaO₂ '+pa+' mmHg ÷ (FiO₂ '+fiPercent+'% / 100) = '+v.toFixed(2)+' mmHg. PEEP/CPAP ≥5: '+peep+'.'),pfGuidance:pfGuidance(v,d)};
+   const peepLabel={yes:'Sí',no:'No',unknown:'Desconocido / no documentado'}[peep];
+   return {...result(v,'mmHg',interpretation,notes,'PaO₂ '+pa+' mmHg ÷ (FiO₂ '+fiPercent+'% / 100) = '+v.toFixed(2)+' mmHg. PEEP/CPAP ≥5 cmH₂O: '+peepLabel+'.'),pfGuidance:pfGuidance(v,d)};
   }
   if(id==='rox'){
    const spo2=number(d.spo2,'Saturación periférica SpO₂',50,100);

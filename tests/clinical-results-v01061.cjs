@@ -123,6 +123,48 @@ async function main(){
     }finally{await context.close()}
    });
   }
+  await test('P/F — alarms, narrow displays, dark theme and reset',async()=>{
+   const context=await browser.newContext({viewport:{width:320,height:800},reducedMotion:'reduce',serviceWorkers:'block'});
+   try{
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(base+'/index.html?herramienta=pafi',{waitUntil:'domcontentloaded'});
+    const guidance=page.locator('#pf-guidance');
+    const alert=guidance.getByRole('alert');
+    const active=guidance.locator('[aria-current="true"]');
+    await page.locator('#f-alarm').selectOption('yes');
+    assert.ok(await alert.isVisible(),'Show alarm even with incomplete data');
+    assert.equal(await active.count(),0);
+    await page.locator('#example').click();
+    assert.match(await page.locator('#result-value').innerText(),/^200/);
+    assert.match(await active.innerText(),/100–200/);
+    assert.equal(await alert.count(),0);
+    for(const dark of [false,true]){
+     if(dark)await page.locator('#theme-btn').click();
+     assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('dark')),dark);
+     for(const width of [320,390,768,1366]){
+      await page.setViewportSize({width,height:800});
+      await noHorizontalOverflow(page,'P/F '+width+'px');
+      const bands=guidance.locator('.pf-segment');
+      assert.equal(await bands.count(),4);
+      assert.ok(await bands.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+1)));
+      if(width===320)assert.equal(await bands.evaluateAll(nodes=>new Set(nodes.map(n=>n.offsetTop)).size),2);
+     }
+    }
+    await page.locator('#f-pao2').fill('160');
+    await page.locator('#f-alarm').selectOption('yes');
+    assert.match(await active.innerText(),/>300/);
+    assert.ok(await alert.isVisible(),'Alarm remains visible alongside highest P/F band');
+    await page.locator('#f-fio2').fill('0.4');
+    assert.equal(await active.count(),0,'Clear stale band on invalid data');
+    assert.ok(await alert.isVisible());
+    await page.locator('#reset').click();
+    assert.ok(await guidance.isHidden());
+    assert.equal(await alert.count(),0);
+    assert.deepEqual(errors,[]);
+   }finally{await context.close()}
+  });
   await test('390px — gasometría and PAS results',async()=>{
    const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block'});
    try{
