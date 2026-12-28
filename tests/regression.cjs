@@ -610,8 +610,35 @@ const phase1=[
 ['Obsidian Lion icon',()=>assert.ok(html.includes('obsidian-lion-192.png'))]
 ];
 const pf={pao2:80,fio2:40,peep:'yes'};
+const pfOptional=actualClinicalDefs.find(d=>d.id==='pafi').fields.filter(f=>f.optional);
+for(const field of pfOptional){
+ phase1.push(['PF accepts form options and rejects invalid '+field.key,()=>{
+  for(const compute of [calc,publishedCritical.calculate]){
+   const withOption=value=>compute('pafi',{...pf,[field.key]:value});
+   for(const [value] of field.options){
+    assert.equal(withOption(value).value,200,field.key+'='+value);
+   }
+   const omitted=compute('pafi',pf).pfGuidance;
+   for(const value of [undefined,null,'']){
+    assert.deepEqual(withOption(value).pfGuidance,omitted);
+   }
+   for(const value of ['__INVALID_OPTION__',' ',false,0,[],{}]){
+    const invalid=withOption(value);
+    assert.ok(invalid.error?.length,'Invalid '+field.key+' must be rejected');
+    assert.equal(invalid.value,undefined);
+    assert.equal(invalid.pfGuidance,undefined);
+   }
+  }
+ }]);
+}
 phase1.push(
 ['PF200',()=>assert.equal(calc('pafi',pf).value,200)],
+['PF renders the selected PEEP label',()=>{
+ const peep=actualClinicalDefs.find(d=>d.id==='pafi').fields.find(f=>f.key==='peep');
+ for(const [value,label] of peep.options){
+  if(value)assert.ok(calc('pafi',{...pf,peep:value}).detail.endsWith(label+'.'));
+ }
+}],
 ['PF semaphore boundaries',()=>{for(const [p,b] of [[49.9,3],[50,3],[50.1,2],[100,2],[100.1,1],[150,1],[150.1,0]])assert.equal(calc('pafi',{...pf,pao2:p,fio2:50}).pfGuidance.band,b)}],
 ['PF alarms override reassuring ratio',()=>{const g=calc('pafi',{...pf,pao2:180,fio2:50,population:'adult',alarm:'yes'}).pfGuidance;assert.equal(g.band,0);assert.ok(g.action.includes('ALERTA CLÍNICA'))}],
 ['PF population and support guardrails',()=>{assert.ok(calc('pafi',{...pf,population:'child'}).pfGuidance.device.includes('OI/OSI'));assert.ok(calc('pafi',{...pf,population:'adult',support:'invasive'}).pfGuidance.device.includes('Ya intubado'));assert.ok(calc('pafi',{...pf,population:'adult',cause:'hypercapnia'}).pfGuidance.device.includes('BiPAP'))}],
