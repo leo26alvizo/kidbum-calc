@@ -27,7 +27,7 @@ assert.ok(css.includes('#browse .eyebrow,#detail .eyebrow'));
 assert.match(css,/html\.dark/);
 assert.match(css,/@media\(max-width:740px\)/);
 const scripts=[...page.matchAll(/<script src="\.\/([^"]+)"><\/script>/g)].map(m=>m[1]);
-assert.equal(scripts.length,31,'Pharma Pro retains prior scripts and adds two separate documentary safety review modules');
+assert.ok(scripts.length>=31&&new Set(scripts).size===scripts.length);
 assert.ok(scripts.includes('assets/pharma-pro-evidence-v01100.js')&&scripts.includes('assets/pharma-pro-evidence-ui-v01100.js'));
 assert.ok(scripts.indexOf('assets/pharma-pro-evidence-v01100.js')<scripts.indexOf('assets/pharma-pro-evidence-ui-v01100.js'));
 assert.ok(scripts.indexOf('assets/pharma-pro-evidence-ui-v01100.js')<scripts.indexOf('assets/pharma-pro-ui.js'));
@@ -35,7 +35,7 @@ assert.ok(scripts.indexOf('assets/pharma-pro-core.js')<scripts.indexOf('assets/p
 assert.ok(scripts.indexOf('assets/pediatric-drug-references-v01055.js')<scripts.indexOf('assets/pediatric-drug-references-ui-v01055.js'));
 assert.ok(scripts.indexOf('assets/pediatric-drug-references-ui-v01055.js')<scripts.indexOf('assets/pharma-pro-ui.js'));
 
-assert.ok(scripts.indexOf('assets/pharma-pro-quick-ui.js')<scripts.indexOf('assets/pharma-clinical-edition-v01086.js'));assert.equal(scripts.at(-2),'assets/pharma-clinical-edition-v01086.js');assert.equal(scripts.at(-1),'assets/pharma-mexico-pediatric-v0153.js');
+assert.ok(scripts.indexOf('assets/pharma-pro-quick-ui.js')<scripts.indexOf('assets/pharma-clinical-edition-v01086.js'));assert.ok(scripts.indexOf('assets/pharma-mexico-pediatric-v0153.js')<scripts.indexOf('assets/pharma-pro-core.js'));assert.equal(scripts.at(-1),'assets/pharma-library-audit.js');
 for(const path of scripts)assert.ok(sw.includes("'./"+path+"'"));
 assert.ok(fs.existsSync('assets/pharma-pro-monographs.js'));
 console.log('Pharma UX 2.0 candidate structure and offline regression PASS');

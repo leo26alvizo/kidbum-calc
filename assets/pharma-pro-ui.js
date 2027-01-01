@@ -28,7 +28,9 @@ function pharmaCoverage(med){
  const queued=window.KidBumPharmaEvidence?.priorityIds.includes(med.id);
  const guide=window.KidBumPharmaIndicationsUI?.doseForDrug(med.id);
  const added=root.KidBumPharmaExternalLabels?.byId?.[med.id];
- if(added)return {partial:true,label:'Referencia posológica parcial · etiqueta US',detail:'Pauta específica de producto cotejada el 20/12/2026. No valida otras presentaciones ni equivale a autorización mexicana.'};
+ if(added)return {partial:true,label:'Referencia posológica parcial · etiqueta US',detail:'Etiqueta versión '+added.version+' · '+added.effective+'. '+(added.reviewedAt?'Revisión '+added.reviewedAt+'. ':'')+'No valida otras presentaciones ni equivale a autorización mexicana.'};
+ const pediatric=window.KidBumPediatricDrugReferences?.records?.[med.id];
+ if(!hospital&&!monograph&&!guide&&pediatric?.regimens?.length)return {partial:true,label:'Referencia posológica pediátrica parcial',detail:'Consultar indicación, edad, vía, formulación y límites; no acredita cobertura adulta.'};
  return {
   partial:Boolean(hospital||monograph||auditedSafety||guide),
   label:hospital?'Referencia hospitalaria parcial · producto US':monograph?'Referencia posológica parcial · etiqueta US':auditedSafety?'Ficha de seguridad con etiqueta US · SIN dosis':guide?'Intervalo PRONAM México 2026 · solo HTA':queued?'Prioridad editorial · cotejo pendiente':'Ficha índice · dosis sin cotejo',
@@ -63,7 +65,7 @@ function pharmaSummary(med,onFull){
   const mini=elt('section',undefined,'pharma-ux-alert');
   mini.append(elt('h3','⚠ Advertencias documentales · '+safetyEvidence.formulation));
   for(const warning of safetyEvidence.cautions.slice(0,2))mini.append(p(warning,'small'));
-  mini.append(p('SIN pauta posológica habilitada; consultar ficha completa y etiqueta US.','small muted'));
+  mini.append(p('Esta revisión de seguridad no aporta dosis por sí misma. Consultar las referencias posológicas de otros apartados, si existen.','small muted'));
   q.append(mini);
  }
  const pediatricCatalog=root.KidBumPediatricDrugReferences?.records[med.id];
@@ -89,7 +91,7 @@ function pharmaSummary(med,onFull){
  if(med.evidence?.highlights?.length){
   for(const highlight of med.evidence.highlights)warnings.append(p(highlight,'pharma-ux-warning'));
   warnings.append(p('Estos avisos proceden de una fuente específica y no validan toda la monografía ni una presentación mexicana.','small muted'));
- }else warnings.append(p('Sin advertencias individuales cotejadas en esta ficha; NO significa que no existan contraindicaciones, interacciones ni reacciones adversas.','small muted'));
+ }else if(safetyEvidence||root.KidBumPharmaExternalLabels?.byId?.[med.id]||root.KidBumPharmaMonographs?.byId?.[med.id])warnings.append(p('Hay advertencias de fuentes específicas en otros apartados. Revisarlas antes de administrar.','small muted'));else warnings.append(p('Sin advertencias individuales cotejadas en este apartado; NO significa que no existan contraindicaciones, interacciones ni reacciones adversas.','small muted'));
  q.insertBefore(warnings,evidence.nextSibling);
  if(root.KidBumPharmaHospitalReference?.byId[med.id]){const h=elt('button','Consultar dosis y preparación documentadas →','button');h.type='button';h.onclick=onFull;q.append(h);}
  const use=elt('section',undefined,'pharma-ux-section');
@@ -169,6 +171,7 @@ function showDrug(id){
  const safetyReviewed=Boolean(window.KidBumPharmaEvidence?.byId[id]);
  const notice=elt('div',undefined,'pending');
  notice.textContent=root.KidBumPharmaExternalLabels?.byId?.[id]?'REFERENCIA POSOLÓGICA POR PRODUCTO US · consultar indicación, población, límites y fuente; sin validación independiente ni equivalencia mexicana.':root.KidBumPharmaHospitalReference?.byId[id]?'REFERENCIA HOSPITALARIA POR PRODUCTO US · verificaciones obligatorias; sin validación independiente, sin equivalencia mexicana y sin prescripción automática.':extended?'REFERENCIA COTEJADA CON ETIQUETA US, PERO SIN VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE. Solo indicaciones, vías y preparaciones específicas de la presentación documentada. No es receta ni autorización mexicana.':safetyReviewed?'FICHA DE SEGURIDAD COTEJADA PARCIALMENTE CON UNA ETIQUETA US: SIN DOSIS HABILITADA, SIN REGISTRO MEXICANO VERIFICADO NI VALIDACIÓN CLÍNICA/FARMACÉUTICA INDEPENDIENTE.':med.reviewStatus+'. Dosis, máximos, ajustes individualizados y diluciones NO disponibles hasta la revisión clínica/farmacéutica de cada formulación y jurisdicción.';
+ if(root.KidBumPharmaExternalLabels?.localStatus(med)==='partial'&&!root.KidBumPharmaExternalLabels?.byId?.[id]&&!extended&&!root.KidBumPharmaHospitalReference?.byId[id])notice.textContent='REFERENCIA POSOLÓGICA PARCIAL EN OTRO APARTADO · consultar indicación y población; no extrapolar ni prescribir automáticamente.';
  panel.append(notice);
  const cols=elt('div',undefined,'detail-col');
  const left=elt('div');

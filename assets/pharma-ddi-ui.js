@@ -15,7 +15,7 @@ function findField(label,initial,change){
 }
 function detail(r,host){
  const panel=e('div',undefined,'ddi-result');panel.dataset.level=r.level;
- panel.append(pill(r.level,r.status==='duplicate'?'Duplicidad exacta':D.names[r.level]),e('p',r.message||'Selecciona medicamentos válidos.','small'));
+ panel.append(pill(r.level,r.status==='duplicate'?'Duplicidad exacta':r.status==='overlap'?'Componente compartido':D.names[r.level]),e('p',r.message||'Selecciona medicamentos válidos.','small'));
  for(const f of r.findings||[]){const a=e('article',undefined,'ddi-finding');a.append(e('strong',f.effect),e('p','Mecanismo: '+f.mechanism),e('p','Conducta: '+f.action),e('p','Vigilancia: '+f.monitor),e('p',f.scope,'small muted'),link(f.source.url,f.source.label));panel.append(a)}
  host.append(panel);
 }

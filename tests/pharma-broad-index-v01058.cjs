@@ -50,6 +50,6 @@ assert.match(sw,/safe-update-v01060-r1/,'Current cache revision prevents mixed p
 assert.ok(html.indexOf('src="./assets/pharma-broad-index-v01058.js"')>html.indexOf('src="./assets/pharma-pro-expansion-index-v01043.js"'));
 assert.ok(html.indexOf('src="./assets/pharma-broad-index-v01058.js"')<html.indexOf('src="./assets/pharma-pro-core.js"'));
 assert.doesNotMatch(html,/Los 643 medicamentos están asociados/,'Do not claim every expanded entry has clinical linkage');
-assert.match(html,/no reciben diagnósticos atribuidos automáticamente/);
+assert.match(html,/No son prescripciones ni validación independiente/);
 assert.match(read('assets/pharma-pro-reconciliation-v01042.js'),/ficha índice sin verificación de riesgos/);
 console.log('PASS v0.10.58: 923 new entries, 1,566 unique names and live links, 29 specialty groups, new populations unverified, diagnosis coverage transparently partial, zero auto-doses, offline cache and privacy.');

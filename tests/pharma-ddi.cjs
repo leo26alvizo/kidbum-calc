@@ -9,3 +9,7 @@ assert.equal(D.compare('paracetamol','paracetamol').status,'duplicate');assert.e
 for(const m of L.records)assert.ok(Array.isArray(D.related(m.id)));
 const page=fs.readFileSync('pharma-pro.html','utf8');assert.ok(page.indexOf('pharma-ddi.js')<page.indexOf('pharma-pro-reconciliation-v01042.js'));assert.ok(page.indexOf('pharma-ddi-ui.js')<page.indexOf('pharma-pro-ui.js'));
 console.log('PASS interaction engine',JSON.stringify(C));
+for(const [a,b,t] of [['tadalafil','nitroglicerina','red'],['sacubitrilo-valsartan','enalapril','red'],['sacubitrilo-valsartan','kb84-amlodipino-benazepril','red'],['rivaroxaban','rifampicina','orange']]){assert.equal(D.compare(a,b).level,t);assert.equal(D.compare(b,a).level,t)}
+for(const [a,b] of [['paracetamol','naproxeno-paracetamol'],['insulina-glargina','kb84-insulina-glargina-u-300'],['litio','kb58-litio-carbonato']]){assert.equal(D.compare(a,b).status,'overlap');assert.ok(D.compare(a,b).shared.length);assert.equal(D.compare(a,b).safe,false)}
+assert.equal(D.compare('constructor','paracetamol').status,'invalid');
+assert.equal(D.coverage().pairs,251);assert.equal(D.coverage().linked,120);

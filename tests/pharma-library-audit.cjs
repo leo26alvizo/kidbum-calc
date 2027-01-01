@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');const w={},ctx=vm.createContext({window:w,document:undefined});
+const files=['pharma-pro-expansion.js','pharma-pro-guides-plus.js','pharma-pro-expansion-index-v01043.js','pharma-broad-index-v01058.js','pharma-expansion-v01084.js','pharma-vademecum-2026.js','pharma-mexico-pediatric-v0153.js','pharma-unified-v01511.js','pharma-pro-core.js','pediatric-drug-references-v01055.js','pharma-drug-diagnoses-v01050.js','pharma-pro-monographs.js','pharma-pro-evidence-v01100.js','pharma-hospital-reference-v01085.js','pharma-antibioticos-v01088.js','pharma-therapeutic-lines-v01089.js','pharma-label-lookup-v01049.js','pharma-packshots.js','pharma-ddi.js','pharma-library-audit.js'];
+for(const f of files)vm.runInContext(fs.readFileSync('assets/'+f,'utf8'),ctx,{filename:f});
+ctx.document={getElementById:()=>({})};vm.runInContext(fs.readFileSync('assets/pharma-pro-indications-ui.js','utf8'),ctx);
+const A=w.KidBumPharmaLibraryAudit.report(),c=A.counts,L=w.KidBumPharmaCore;
+assert.equal(c.total,1762);assert.equal(c.images,c.total);assert.equal(c.source+c.document+c.pending,c.total);assert.equal(c.linked,780);assert.equal(c.interaction,120);assert.equal(A.pairs,251);
+assert.equal(A.problems.length,0,JSON.stringify(A.problems));assert.equal(new Set(A.rows.map(x=>x.id)).size,c.total);
+for(const r of A.rows)assert.ok(L.byId[r.id]&&['source','document','pending'].includes(r.dosing));
+assert.equal(A.rows.find(x=>x.id==='cefazolina').dosing,'source');assert.equal(A.rows.find(x=>x.id==='sacubitrilo-valsartan').dosing,'source');
+console.log('PASS full library structural audit',JSON.stringify(c));

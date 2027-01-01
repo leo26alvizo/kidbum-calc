@@ -67,6 +67,7 @@
    const a=unique[i],b=unique[j],aRec=lib.byId[a],bRec=lib.byId[b];
    const ddi=root.KidBumPharmaDDI?.compare(a,b);
    const result=lib.interaction(a,b);
+   if(ddi?.shared?.length)duplicates.push(ddi.message);
    if(ddi?.status==='documented'){
     reviewedPairs++;for(const f of ddi.findings)pairs.push({a,b,level:f.level,message:aRec.name+' + '+bRec.name+' · '+root.KidBumPharmaDDI.names[f.level]+': '+f.effect+' | Conducta: '+f.action+' | Vigilancia: '+f.monitor+' | '+f.scope,source:f.source.url});
    }else if(result.supported&&result.level==='warning'){
