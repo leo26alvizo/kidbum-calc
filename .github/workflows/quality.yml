@@ -28,6 +28,8 @@ jobs:
         run: node tests/ortopedia-v01080.cjs
       - name: Psiquiatría PRO — clinical bands, safety overrides, therapy and catalog
         run: node tests/psiquiatria-pro.cjs
+      - name: Psiquiatría Clinical Studio — mobile and desktop interaction
+        run: node tests/psiquiatria-studio-browser.cjs
       - name: Neurología PRO 12 tools, fixtures and validation
         run: node tests/neurologia-pro-v01092.cjs
       - name: Neurología clinical pathways and graph safety
