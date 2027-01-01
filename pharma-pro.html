@@ -90,6 +90,11 @@ html.dark .pharma-reg-search button,html.dark .pharma-reg-candidate button{color
 #detail .pharma-packshot-tile.photo-ready{background:#fff}
 #detail .pharma-packshot-tile.photo-ready img{display:block}
 #detail .pharma-packshot-tile.photo-ready svg{visibility:hidden}
+#detail .pharma-packshot-tile{background:#fff}
+#detail .pharma-packshot-tile img.pharma-packshot-recreated{display:block;width:300%!important;height:300%!important;z-index:0}
+#detail .pharma-packshot-tile img.pharma-packshot-recreated[hidden]{display:none!important}
+#detail .pharma-packshot-tile img.pharma-packshot-external{width:100%!important;height:100%!important;left:0;top:0;object-fit:contain!important}
+#detail .pharma-packshot-tile img:not(.pharma-packshot-recreated):not(.is-loaded){display:none!important}
 #detail .pharma-packshot-caption{display:flex;flex-direction:column;gap:2px;align-items:center;font-size:9px;line-height:1.25;color:var(--muted);overflow-wrap:anywhere;margin-top:4px}
 #detail .pharma-packshot-brand{font-weight:750;color:var(--ink);font-size:10px}
 #detail .pharma-packshot-source{font-size:9px;color:var(--accent);text-decoration:underline;text-underline-offset:2px}

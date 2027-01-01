@@ -25,9 +25,19 @@ const entries=[
 ];
 // Do not attach photos of combinations to single-ingredient records, of a different insulin formulation, or of a different route.
 const byId=Object.freeze(Object.fromEntries(entries.map(([id,cell,brand,page,form])=>[id,Object.freeze({cell,brand,page,form})])));
+const generatedAtlas='./assets/pharma-recreated-atlas.png';
+const online=Object.freeze({
+ cefazolina:{brand:'Cefazolina Normon',form:'1 g · vial para uso IV, España',image:'https://botplusweb.farmaceuticos.com/Documentos/AEMPS/Fotos/111860/full/64849_materialas.jpg',source:'https://www.normon.com/producto/cefazolina-normon/',credit:'Normon / BOT PLUS'},
+ amoxicilina:{brand:'Amoxil',form:'250 mg/5 mL · suspensión oral',image:'https://i5-mx.walmartimages.com/samsmx/images/product-images/img_large/000042594-1l.jpg',source:'https://www.medicamentosplm.com/Home/productos/amoxil_suspension/64/101/6284/194',credit:'Amoxil · foto de catálogo'},
+ ibuprofeno:{brand:'Motrin Infantil',form:'Suspensión oral · ejemplo comercial',image:'https://i5.walmartimages.com/asr/e66a3881-c5d8-4780-86c7-61f51b82ead4.83f74266f258f95f43493e32fe68f219.jpeg',source:'https://i5.walmartimages.com/asr/e66a3881-c5d8-4780-86c7-61f51b82ead4.83f74266f258f95f43493e32fe68f219.jpeg',credit:'Motrin · foto de catálogo'},
+ paracetamol:{brand:'Tempra Infantil',form:'Jarabe oral · ejemplo comercial',image:'https://resources.claroshop.com/medios-plazavip/s2/12248/1613651/5f3751d0a9720-9b2baec9-0608-471a-85fb-e0dce74c2675-1600x1600.jpg',source:'https://resources.claroshop.com/medios-plazavip/s2/12248/1613651/5f3751d0a9720-9b2baec9-0608-471a-85fb-e0dce74c2675-1600x1600.jpg',credit:'Tempra · foto de catálogo'}
+});
+const recreatedCells=Object.freeze({package:0,blister:1,bottle:2,vial:3,drops:4,tube:5,inhaler:6,patch:7,suppository:8});
 const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function formFor(med){
- const n=normalize(med.name),mx=root.KidBumPharmaUnified?.presentations(med.id)||[],s=normalize(mx.map(x=>x.presentation).join(' '));
+ const n=normalize(med.name),mx=root.KidBumPharmaUnified?.presentations(med.id)||[],docs=(root.KidBumPharmaUnified?.related(med.id)||[]).filter(r=>r.ids.length===1),s=normalize(mx.map(x=>x.presentation).join(' ')),d=normalize(docs.map(x=>x.name+' '+x.dose+' '+x.cautions).join(' '));
+ if(med.id==='cefazolina')return 'vial';
+ if(med.id==='paracetamol'||med.id==='ibuprofeno'||med.id==='amoxicilina')return 'bottle';
  if(/oftalm|otico|colirio|gotas/.test(n))return 'drops';
  if(/inhalad|nebuliz|nasal|aerosol/.test(n))return 'inhaler';
  if(/topica|topico|crema|unguento|gel|pomada/.test(n))return 'tube';
@@ -39,31 +49,23 @@ function formFor(med){
  if(/tableta|comprimido|capsula/.test(s))return 'blister';
  if(/gota|gotero/.test(s))return 'drops';
  if(/crema|unguento|gel/.test(s))return 'tube';
+ if(/(?:\btabletas?\b|\bcapsulas?\b|\bcomprimidos?\b)/.test(d))return 'blister';
  return 'package';
 }
-function descriptor(med){const photo=byId[med.id];return photo?{kind:'photo',...photo}:{kind:'illustration',form:formFor(med)}}
-const shapes={
- package:'M18 25 47 13 77 25 47 38Z M18 25v42l29 14 30-14V25 M47 38v43 M27 41l11 5v9l-11-5Z M56 50l13-6 M56 56l13-6',
- blister:'M20 18h54a6 6 0 0 1 6 6v49a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z M30 27a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M60 27a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M30 54a8 8 0 1 0 0 16 8 8 0 1 0 0-16 M60 54a8 8 0 1 0 0 16 8 8 0 1 0 0-16',
- bottle:'M34 15h28v14H34Z M36 29v8l-9 12v30a6 6 0 0 0 6 6h30a6 6 0 0 0 6-6V49l-9-12v-8 M27 56h42 M27 73h42 M43 64h10 M48 59v10',
- vial:'M35 15h26v12H35Z M39 27v10l-9 9v31a6 6 0 0 0 6 6h24a6 6 0 0 0 6-6V46l-9-9V27 M30 54h36 M30 72h36 M43 63h10 M48 58v10',
- drops:'M43 14h10l5 19H38Z M38 33h20v12l10 10v24a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5V55l10-10Z M28 62h40 M48 66c-4 6-6 8-6 11a6 6 0 0 0 12 0c0-3-2-5-6-11Z',
- tube:'M24 15h48l-8 57H32Z M32 72h32v12H32Z M28 29h40 M40 43h16 M48 35v16',
- inhaler:'M32 14h26v33h19v30H31a8 8 0 0 1-8-8V47h9Z M32 26h26 M58 57h19 M40 53v11 M34 59h12',
- patch:'M20 20h56a7 7 0 0 1 7 7v49H27a7 7 0 0 1-7-7Z M62 76V55h21 M33 48h25 M45.5 35.5v25',
- suppository:'M48 14c12 8 21 27 21 42v13a21 21 0 0 1-42 0V56c0-15 9-34 21-42Z M27 63h42'
-};
-const NS='http://www.w3.org/2000/svg';
-function glyph(form){const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 96 96');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(NS,'path');path.setAttribute('d',shapes[form]||shapes.package);svg.append(path);return svg}
+function descriptor(med){const photo=byId[med.id],external=online[med.id];return photo?{kind:'photo',...photo}:external?{kind:'online-photo',...external,fallback:formFor(med)}:{kind:'recreation',form:formFor(med),cell:recreatedCells[formFor(med)]}}
 const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
-function render(med){const data=descriptor(med),fig=el('figure',undefined,'pharma-packshot'),tile=el('div',undefined,'pharma-packshot-tile');tile.setAttribute('role','img');tile.setAttribute('aria-label','Ilustración genérica; no identifica el producto');tile.append(glyph(formFor(med)));const caption=el('figcaption','Ilustración genérica','pharma-packshot-caption');fig.dataset.packKind=data.kind;fig.append(tile,caption);
- if(data.kind==='photo'){
-  const img=el('img');img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';img.style.left=(-100*(data.cell%8))+'%';img.style.top=(-100*Math.floor(data.cell/8))+'%';
-  const load=()=>{tile.classList.add('photo-ready');tile.setAttribute('aria-label',data.brand+' · '+data.form+' · ejemplo histórico de PiSA');caption.replaceChildren(el('span',data.brand,'pharma-packshot-brand'));const a=el('a','PiSA 2020','pharma-packshot-source');a.href=catalogUrl+'#page='+data.page;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Fuente de la fotografía: PiSA 2020, página '+data.page);caption.append(a);fig.title=data.form+' · Ejemplo histórico, no confirma disponibilidad, concentración ni equivalencia.';};
-  img.addEventListener('load',load,{once:true});img.addEventListener('error',()=>{img.remove();fig.dataset.packKind='illustration';},{once:true});tile.append(img);img.src=atlas;
-  if(img.complete&&img.naturalWidth)load();
- }else fig.title='Ilustración orientativa, no es foto del medicamento ni confirma su forma o presentación.';
+function render(med){
+ const data=descriptor(med),fig=el('figure',undefined,'pharma-packshot'),tile=el('div',undefined,'pharma-packshot-tile'),caption=el('figcaption','Recreación IA','pharma-packshot-caption');
+ const form=formFor(med),cell=recreatedCells[form]??0,base=el('img',undefined,'pharma-packshot-recreated');
+ fig.dataset.packKind='recreation';tile.setAttribute('role','img');tile.setAttribute('aria-label','Recreación digital de envase; no identifica el medicamento');fig.title='Imagen creada por IA, compartida por tipo de presentación. No es una fotografía de '+med.name+' ni confirma su forma, marca, concentración o disponibilidad.';
+ base.alt='';base.setAttribute('aria-hidden','true');base.decoding='async';base.style.left=(-100*(cell%3))+'%';base.style.top=(-100*Math.floor(cell/3))+'%';base.src=generatedAtlas;tile.append(base);fig.append(tile,caption);
+ const markPhoto=(label,detail,credit,url,kind)=>{tile.setAttribute('aria-label',label+' · '+detail+' · foto de referencia');fig.dataset.packKind=kind;caption.replaceChildren(el('span',label,'pharma-packshot-brand'));const a=el('a',credit,'pharma-packshot-source');a.href=url;a.target='_blank';a.rel='noopener noreferrer';caption.append(a);fig.title=detail+' · Ejemplo comercial. No confirma disponibilidad, equivalencia ni dosis. Verificar el envase real.';};
+ if(data.kind==='photo'||data.kind==='online-photo'){
+  const external=data.kind==='online-photo',img=el('img',undefined,external?'pharma-packshot-external':'pharma-packshot-original');img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';if(external)img.referrerPolicy='no-referrer';else{img.style.left=(-100*(data.cell%8))+'%';img.style.top=(-100*Math.floor(data.cell/8))+'%';}
+  const load=()=>{tile.classList.add('photo-ready');img.classList.add('is-loaded');base.hidden=true;markPhoto(data.brand,data.form,external?data.credit:'PiSA 2020',external?data.source:catalogUrl+'#page='+data.page,data.kind);};
+  img.addEventListener('load',load,{once:true});img.addEventListener('error',()=>{img.remove();},{once:true});tile.append(img);img.src=external?data.image:atlas;if(img.complete&&img.naturalWidth)load();
+ }
  return fig;
 }
-root.KidBumPharmaPackshots=Object.freeze({byId,descriptor,formFor,render,atlas,catalogUrl});
+root.KidBumPharmaPackshots=Object.freeze({byId,online,descriptor,formFor,render,atlas,generatedAtlas,catalogUrl,recreatedCells});
 })(typeof window!=='undefined'?window:globalThis);

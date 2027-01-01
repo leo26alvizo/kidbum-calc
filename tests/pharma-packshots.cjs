@@ -7,12 +7,13 @@ const raw=fs.readFileSync('assets/pharma-pisa-atlas.jpg');
 assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'91a9442ad721d8317c9a1749d5f4243280062c1f');
 assert.equal(L.records.length,1762);
 for(const [id,p] of Object.entries(P.byId)){assert.ok(L.byId[id],'Unmatched photo '+id);assert.ok(Number.isInteger(p.cell)&&p.cell>=0&&p.cell<77);assert.ok(p.brand&&p.page>=10&&p.page<=48&&p.form);}
-let photos=0,illustrations=0;for(const m of L.records){const p=P.descriptor(m);if(p.kind==='photo')photos++;else{assert.equal(p.kind,'illustration');assert.ok(p.form);illustrations++;}}
-assert.equal(photos,58);assert.equal(photos+illustrations,L.records.length);
-assert.equal(P.descriptor(L.byId.amoxicilina).kind,'illustration');
-assert.equal(P.descriptor(L.byId.amoxicilina).form,'bottle');
+const recreated=fs.readFileSync('assets/pharma-recreated-atlas.png');
+assert.equal(crypto.createHash('sha1').update('blob '+recreated.length+'\0').update(recreated).digest('hex'),'624c69cf65fb2edc1c097f02809958f647ce4b47');
+const counts={photo:0,'online-photo':0,recreation:0};for(const m of L.records){const p=P.descriptor(m);assert.ok(Object.hasOwn(counts,p.kind));counts[p.kind]++;if(p.kind==='recreation')assert.ok(Number.isInteger(p.cell)&&p.cell>=0&&p.cell<9);}
+assert.equal(counts.photo,58);assert.equal(counts['online-photo'],4);assert.equal(counts.recreation,1700);
+assert.equal(P.descriptor(L.byId.amoxicilina).brand,'Amoxil');
+assert.equal(P.formFor(L.byId.cefazolina),'vial');
+assert.equal(P.descriptor(L.byId.cefazolina).kind,'online-photo');
 assert.equal(P.descriptor(L.byId['amoxicilina-clavulanato']).brand,'Amoxiclav');
-assert.equal(P.descriptor(L.byId['kb84-insulina-glargina-u-300']).kind,'illustration');
-assert.equal(P.descriptor(L.byId['mometasona-topica']).kind,'illustration');
-assert.equal(P.descriptor(L.byId['ciprofloxacino-oftalmico']).kind,'illustration');
-console.log('PASS '+photos+' photo-matched records, '+illustrations+' illustrative fallbacks; all '+L.records.length+' covered');
+for(const id of ['kb84-insulina-glargina-u-300','mometasona-topica','ciprofloxacino-oftalmico'])assert.equal(P.descriptor(L.byId[id]).kind,'recreation');
+console.log('PASS visual coverage',JSON.stringify(counts));
