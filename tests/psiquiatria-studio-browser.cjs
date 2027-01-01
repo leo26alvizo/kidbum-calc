@@ -11,9 +11,9 @@ const injected='<script>('+function(){
  const choose=(i,v)=>$('[data-choice-field="'+i+'"][data-choice-value="'+v+'"]').click();
  const fit=()=>document.documentElement.scrollWidth<=window.innerWidth+1;
  window.addEventListener('load',()=>{
-  check('57 catalog resources and domain art',()=>all('#tiles .tile').length===57&&all('#tiles .studio-icon svg').length===57&&fit());
+  check('Original catalog: 57 resources, no redesigned cards, detail style disabled',()=>all('#tiles .tile').length===57&&all('#tiles .studio-icon svg').length===0&&$('#studio-detail-style').media==='not all'&&fit());
   open('phq9');
-  check('nine unanswered accessible fields',()=>all('#fields fieldset').length===9&&$('#answered').textContent.startsWith('0 de 9')&&$('#progress-percent').textContent==='0%'&&$('#f0').hidden&&fit());
+  check('nine unanswered accessible fields',()=>$('#studio-detail-style').media==='all'&&document.body.classList.contains('studio-detail')&&all('#fields fieldset').length===9&&$('#answered').textContent.startsWith('0 de 9')&&$('#progress-percent').textContent==='0%'&&$('#f0').hidden&&fit());
   choose(8,1);
   check('early safety alert and progress',()=>!$('#live-alert').hidden&&$('#progress-percent').textContent==='11%'&&$('[data-choice-field="8"][data-choice-value="1"]').getAttribute('aria-pressed')==='true');
   for(let i=0;i<8;i++)choose(i,1);
@@ -35,6 +35,8 @@ const injected='<script>('+function(){
   check('documentary resource has no false calculator',()=>$('#form').hidden&&$('#studio-steps').hidden&&!$('#reference-panel').hidden);
   open('phq9');$('#theme').click();
   check('theme toggle works',()=>localStorage.getItem('kidbum-theme')===(document.documentElement.classList.contains('dark')?'dark':'light')&&fit());
+  location.hash='';window.dispatchEvent(new HashChangeEvent('hashchange'));
+  check('Return restores original catalog',()=>!$('#catalog').hidden&&$('#detail').hidden&&$('#studio-detail-style').media==='not all'&&!document.body.classList.contains('studio-detail')&&all('#tiles .tile').length===57&&fit());
   const o=document.createElement('output');o.id='psych-studio-qa';o.dataset.report=encodeURIComponent(JSON.stringify(results));document.body.append(o)
  })
 }.toString()+')();</script>';
