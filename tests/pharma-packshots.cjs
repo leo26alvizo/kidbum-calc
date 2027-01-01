@@ -10,7 +10,7 @@ for(const [id,p] of Object.entries(P.byId)){assert.ok(L.byId[id],'Unmatched phot
 const recreated=fs.readFileSync('assets/pharma-recreated-atlas.png');
 assert.equal(crypto.createHash('sha1').update('blob '+recreated.length+'\0').update(recreated).digest('hex'),'624c69cf65fb2edc1c097f02809958f647ce4b47');
 const counts={photo:0,'online-photo':0,recreation:0};for(const m of L.records){const p=P.descriptor(m);assert.ok(Object.hasOwn(counts,p.kind));counts[p.kind]++;if(p.kind==='recreation')assert.ok(Number.isInteger(p.cell)&&p.cell>=0&&p.cell<9);}
-assert.equal(counts.photo,58);assert.equal(counts['online-photo'],4);assert.equal(counts.recreation,1700);
+assert.equal(counts.photo,58);assert.equal(counts['online-photo'],23);assert.equal(counts.recreation,1681);for(const [id,x] of Object.entries(P.online)){assert.ok(L.byId[id],id);assert.ok(x.image.startsWith('https://'));assert.ok(x.source.startsWith('https://'));}
 assert.equal(P.descriptor(L.byId.amoxicilina).brand,'Amoxil');
 assert.equal(P.formFor(L.byId.cefazolina),'vial');
 assert.equal(P.descriptor(L.byId.cefazolina).kind,'online-photo');
