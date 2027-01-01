@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const ctx={};vm.runInNewContext(read('assets/psiquiatria-pro.js'),ctx);
 const {tools,evaluate}=ctx.KidBumPsychiatry;
-assert.equal(tools.length,57);assert.equal(tools.filter(t=>t.evaluate).length,23);assert.equal(new Set(tools.map(t=>t.id)).size,57);
+assert.equal(tools.length,57);assert.equal(tools.filter(t=>t.evaluate).length,56);assert.equal(new Set(tools.map(t=>t.id)).size,57);
 assert.equal(evaluate('phq9',[...Array(8).fill(''),1]).level,'alert');
 assert.equal(evaluate('phq9',[...Array(8).fill(0),1]).level,'alert');
 assert.match(evaluate('phq9',Array(9).fill(3)).text,/27 \/ 27/);
@@ -11,7 +11,7 @@ assert.match(evaluate('gad7',Array(7).fill('')).text,/Completa/);
 assert.match(evaluate('4at',[4,2,2,4]).text,/12 \/ 12/);
 assert.equal(evaluate('ciwa',[...Array(10).fill(0),1,0]).level,'alert');
 assert.equal(evaluate('ciwa',[...Array(10).fill(''),1,'']).level,'alert');
-assert.equal(evaluate('asq',[0,1]).level,'alert');
+assert.equal(evaluate('asq',[0,0,1,0,1,0]).level,'alert');
 assert.match(evaluate('audit',Array(10).fill(4)).text,/40 \/ 40/);
 assert.match(evaluate('audit',[...Array(8).fill(0),1,0]).text,/fuera/);
 assert.match(evaluate('pcl5',[...Array(20).fill(4),1]).text,/80 \/ 80/);
@@ -22,3 +22,24 @@ assert.match(read('sw.js'),/\.\/assets\/psiquiatria-pro\.js/);
 assert.match(read('sw.js'),/\.\/psiquiatria\.html/);
 const page=read('psiquiatria.html'),neuro=read('neurologia.html');assert.ok(page.includes(neuro.match(/<style>([\s\S]*?)<\/style>/)[1]));assert.match(page,/kidbum-theme/);assert.match(page,/01 · Datos necesarios/);assert.match(page,/02 · Resultado/);assert.match(page,/03 · Referencia y contexto/);assert.match(page,/Cargar ejemplo ficticio/);assert.match(read('index.html'),/data-psych-open/);assert.match(read('index.html'),/data-psych-reference/);
 console.log('Psiquiatría PRO: scoring, alarms, catalog, navigation and offline references passed');
+
+const {planBy}=ctx.KidBumPsychiatry;
+for(const t of tools){const p=planBy[t.id];assert.ok(p&&p.action&&p.rx&&p.monitor&&p.red&&p.src.length,t.id+' missing clinical context');if(t.evaluate){const input=t.fields.map(f=>f.type==='textarea'?'':f.type==='select'?f.options[0][0]:f.min);const r=evaluate(t.id,input);assert.ok(r.clinical&&r.clinical.label&&r.clinical.rx,t.id+' missing result');}}
+for(const [v,color] of [[0,'green'],[5,'yellow'],[10,'orange'],[15,'orange'],[20,'red']]){const a=Array(9).fill(0);let k=v;for(let i=0;i<8&&k;i++){a[i]=Math.min(3,k);k-=a[i]}assert.equal(evaluate('phq9',a).clinical.level,color);}
+assert.equal(evaluate('asq',[0,0,0,0,3,0]).clinical.level,'neutral');
+assert.equal(evaluate('asq',['','','','',1,'']).level,'alert');
+assert.equal(evaluate('cssrs',[0,1,'','']).level,'alert');
+assert.equal(evaluate('4at',[4,'','','']).level,'alert');
+assert.equal(evaluate('4at',[0,0,0,-1]).clinical.selected,null);
+assert.equal(evaluate('edps',['',1]).level,'alert');
+assert.equal(evaluate('cows',[...Array(11).fill(''),1]).level,'alert');
+assert.match(evaluate('cows',[4,4,5,5,4,4,5,4,4,4,5,0]).text,/48 \/ 48/);
+assert.equal(evaluate('gds15',[1,0,0,0,1,0,1,0,0,0,1,0,1,0,0]).clinical.score,0);
+assert.equal(evaluate('assist',[0,11,0]).clinical.level,'yellow');
+assert.equal(evaluate('assist',[8,27,0]).clinical.level,'red');
+assert.match(evaluate('vanderbilt',[0,6,6,1,0,0,0]).text,/combinado/);
+assert.match(evaluate('panss',[49,49,112]).text,/210 \/ 210/);
+assert.match(evaluate('madrs',Array(10).fill(6)).text,/60 \/ 60/);
+assert.ok(evaluate('gad7',Array(7).fill('')).clinical.invalid);
+assert.match(page,/id="live-alert"/);assert.match(page,/id="clinical-output"/);assert.match(page,/id="answered-progress"/);
+console.log('PASS extended psychiatry score bands, partial safety alerts, and management coverage');
