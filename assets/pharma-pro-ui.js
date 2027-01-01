@@ -40,14 +40,20 @@ function pharmaCoverage(med){
    'La entrada no cuenta con pauta posológica cotejada. No calcular ni indicar dosis desde esta ficha.'
  };
 }
+function pharmaIdentity(med,quickMode,star){
+ const head=elt('div',undefined,'pharma-detail-identity '+(quickMode?'pharma-ux-lead':'detail-header cj-detail-header'));
+ const copy=elt('div',undefined,'pharma-detail-identity-copy');copy.append(elt('div',med.group,'eyebrow'),elt('h2',med.name));
+ copy.append(p('Poblaciones del índice','pharma-identity-pop'));const pops=elt('div',undefined,'pharma-identity-pops');
+ for(const population of med.populations)pops.append(elt('span',population));copy.append(pops);
+ if(quickMode)copy.append(p('La población en el índice no garantiza pauta habilitada para ella.','pharma-identity-pop-note'));
+ const right=elt('div',undefined,'pharma-identity-right');const shot=root.KidBumPharmaPackshots?.render(med);if(shot)right.append(shot);if(star)right.append(star);
+ head.append(copy,right);return head;
+}
 function pharmaSummary(med,onFull){
  const cov=pharmaCoverage(med);
  const q=elt('section',undefined,'panel pharma-ux-quick');q.id='pharma-ux-quick';
  q.setAttribute('aria-label','Consulta rápida de '+med.name);
- const title=elt('div',undefined,'pharma-ux-lead');
- title.append(elt('div',med.group,'eyebrow'),elt('h2',med.name),p('Poblaciones del índice: '+med.populations.join(' · '),'small muted'));
- title.append(p('La población en el índice no garantiza pauta habilitada para ella.','small muted'));
- q.append(title);
+ q.append(pharmaIdentity(med,true));
  const evidence=elt('section',undefined,'pharma-ux-evidence');
  evidence.append(elt('h3','Cobertura documental'),p(cov.label,'pharma-ux-coverage'),p(cov.detail,'small'));
  q.append(evidence);
@@ -156,9 +162,8 @@ function showDrug(id){
  const back=elt('button','← Volver a biblioteca','back');back.type='button';back.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);closeDrug();};
  d.append(back);
  const panel=elt('div',undefined,'panel pharma-ux-full');panel.id='pharma-ux-full';
- const hdr=elt('div',undefined,'detail-header cj-detail-header'),titleBox=elt('div');titleBox.append(elt('div',med.group,'eyebrow'),elt('h2',med.name),p(med.populations.join(' · '),'muted small'));
  const star=elt('button',favorites.includes(id)?'★ Favorito':'☆ Guardar','back');star.type='button';star.onclick=()=>fav(id);
- hdr.append(titleBox,star);panel.append(hdr);const flags=elt('div',undefined,'cj-med-tags');if(med.highRisk)flags.append(elt('span','⚠ Alto riesgo · ISMP','pill cj-high-risk'));if(med.lasaPairs.length)flags.append(elt('span','LASA · nombre confuso','pill lasa'));if(med.indexPendingSafety)flags.append(elt('span','Cotejo integral pendiente','pill cj-pending'));panel.append(flags);
+ const hdr=pharmaIdentity(med,false,star);panel.append(hdr);const flags=elt('div',undefined,'cj-med-tags');if(med.highRisk)flags.append(elt('span','⚠ Alto riesgo · ISMP','pill cj-high-risk'));if(med.lasaPairs.length)flags.append(elt('span','LASA · nombre confuso','pill lasa'));if(med.indexPendingSafety)flags.append(elt('span','Cotejo integral pendiente','pill cj-pending'));panel.append(flags);
  const extended=Boolean(window.KidBumPharmaMonographs?.byId[id]);
  const safetyReviewed=Boolean(window.KidBumPharmaEvidence?.byId[id]);
  const notice=elt('div',undefined,'pending');

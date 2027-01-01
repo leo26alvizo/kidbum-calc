@@ -58,7 +58,7 @@ function openItem(item){
  else if(item.kind==='editorial'){
   quick.value=item.label;state.history.diseases=item.label;
   dispatch('disease-search',item.label);
-  $('pharma-dx-catalog')?.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!root.KidBumPharmaDiagnosisIndexUI?.open(item.id))$('pharma-dx-catalog')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
  else if(root.KidBumPharmaIndicationsUI?.openCondition)root.KidBumPharmaIndicationsUI.openCondition(item.id);
 }

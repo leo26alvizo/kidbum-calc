@@ -348,6 +348,8 @@ jobs:
         run: node tests/pharma-vademecum-2026.cjs
       - name: Unified Pharma catalogue, source mapping and bidirectional therapeutic graph
         run: node tests/pharma-unified-v01511.cjs
+      - name: Pharma detail packshot coverage, exact IDs and historical source bytes
+        run: node tests/pharma-packshots.cjs
       - name: Posology reference coverage and safety
         run: node tests/pharma-posology-v0154.cjs
       - name: Pharma Pro catalog, safety and adjacent homepage quick link

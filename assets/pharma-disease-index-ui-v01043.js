@@ -91,7 +91,10 @@ if(dxBox&&drugMap){
  const U=root.KidBumPharmaUnified;if(!U)return drawLegacyDiagnosisMap();const G=U.build(),matches=U.diseaseSearch(hiddenSearch.value),pop=selectPopulation?.value||'adult';
  dxStatus.textContent=G.coverage.linked+' de '+G.coverage.total+' medicamentos con relación clínica/documental · '+matches.length+' temas coincidentes · '+G.coverage.withGuide+' escenarios con alguna referencia de guía o etiqueta. '+G.coverage.unlinked+' medicamentos pendientes de vincular.';
  dxResults.replaceChildren();
- for(const entry of matches.slice(0,dxLimit)){const item=create('article',undefined,'pharma-dx-entry'),ranked=entry.links.filter(e=>e.source),count=entry.medicineIds.length;item.append(create('strong',entry.title),create('p',count+' medicamentos · '+(ranked.length?'Referencias clínicas disponibles':'Sin clasificación de líneas cotejada'),'small muted'));const open=create('button',expanded===entry.key?'Ocultar opciones':'Ver medicamentos y líneas terapéuticas');open.type='button';open.setAttribute('aria-expanded',String(expanded===entry.key));open.onclick=()=>{expanded=expanded===entry.key?null:entry.key;drawDiagnosisMap()};item.append(open);
+ for(const entry of matches.slice(0,dxLimit)){const item=create('article',undefined,'pharma-dx-entry'),ranked=entry.links.filter(e=>e.source),count=entry.medicineIds.length;const isOpen=expanded===entry.key;item.dataset.expanded=String(isOpen);item.dataset.diseaseKey=entry.key;
+ if(isOpen){const head=create('div',undefined,'pharma-disease-identity'),meta=create('div',undefined,'pharma-disease-meta');head.append(create('div','Enfermedad / contexto clínico','eyebrow'),create('h2',entry.title));meta.append(create('span',count+' medicamento(s) relacionado(s)'),create('span',pop==='adult'?'Adultos no embarazados':pop==='pediatric'?'Pediatría · consultar contexto':pop==='neonate'?'Neonatología · consultar contexto':'Embarazo · consultar contexto'),create('span',ranked.length?'Referencias disponibles':'Líneas pendientes de cotejo'));head.append(meta);item.append(head);}
+ else item.append(create('strong',entry.title),create('p',count+' medicamentos · '+(ranked.length?'Referencias clínicas disponibles':'Sin clasificación de líneas cotejada'),'small muted'));
+ const open=create('button',isOpen?'Ocultar opciones':'Ver medicamentos y líneas terapéuticas');open.type='button';open.setAttribute('aria-expanded',String(isOpen));open.onclick=()=>{expanded=isOpen?null:entry.key;drawDiagnosisMap();if(!isOpen)scrollExpanded(entry.key);};item.append(open);
  if(expanded===entry.key){const meds=create('div',undefined,'pharma-dx-meds');meds.style.display='block';meds.append(create('p','No combinar todas las opciones. Cada papel depende de la fuente, población, gravedad, formulación y diagnóstico preciso.','small muted'));
  if(pop!=='adult')meds.append(create('p','Población especial seleccionada: se muestran asociaciones de consulta sin jerarquía terapéutica; no extrapolar pautas de adultos.','notice'));
  const by=new Map();for(const e of entry.links){if(!by.has(e.id))by.set(e.id,[]);by.get(e.id).push(e)}
@@ -108,7 +111,9 @@ if(dxBox&&drugMap){
  selectPopulation?.addEventListener('change',drawDiagnosisMap);
  dxMore.addEventListener('click',()=>{dxLimit+=18;drawDiagnosisMap();});
  drawDiagnosisMap();
- root.KidBumPharmaDiagnosisIndexUI=Object.freeze({render:drawDiagnosisMap});
+ function scrollExpanded(key){const card=[...dxResults.children].find(x=>x.dataset.diseaseKey===key);card?.scrollIntoView({block:'start',behavior:'smooth'});}
+ function openUnifiedDisease(key){const U=root.KidBumPharmaUnified,entry=U?.build().byKey.get(key);if(!entry)return false;if(hiddenSearch.value!==entry.title){hiddenSearch.value=entry.title;hiddenSearch.dispatchEvent(new Event('input',{bubbles:true}));}const matches=U.diseaseSearch(hiddenSearch.value);const pos=matches.findIndex(x=>x.key===key);if(pos<0)return false;dxLimit=Math.max(dxLimit,pos+1);expanded=key;drawDiagnosisMap();scrollExpanded(key);return true;}
+ root.KidBumPharmaDiagnosisIndexUI=Object.freeze({render:drawDiagnosisMap,open:openUnifiedDisease});
 }
 
 hiddenSearch.addEventListener('input',()=>{limit=24;selected.id=null;render();});
