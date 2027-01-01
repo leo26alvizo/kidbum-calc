@@ -15,7 +15,7 @@ const elt=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefi
 const group=$('group');
 for(const name of [...new Set(lib.records.map(x=>x.group))].sort((a,b)=>a.localeCompare(b,'es'))){const o=elt('option',name);o.value=name;group.append(o);}
 $('num-meds').textContent=lib.records.length+' entradas farmacológicas';
-const posCoverage=root.KidBumPharmaExternalLabels?.auditCoverage();const posHost=$('pharma-posology-coverage');if(posCoverage&&posHost)posHost.textContent=posCoverage.total+' registros · '+posCoverage.source+' con alguna referencia local cotejada · '+posCoverage.document+' solo documental · '+posCoverage.pending+' sin referencia local identificada. '+posCoverage.diagnosisMapped+' con algún contexto clínico en los módulos auditados. No equivale a validación independiente ni cobertura de todas las indicaciones.';
+const posCoverage=root.KidBumPharmaExternalLabels?.auditCoverage();const posHost=$('pharma-posology-coverage');if(posCoverage&&posHost)posHost.textContent=posCoverage.total+' registros · '+posCoverage.source+' con alguna referencia local cotejada · '+posCoverage.document+' solo documental · '+posCoverage.pending+' sin referencia local identificada. '+(root.KidBumPharmaUnified?.build().coverage.linked||posCoverage.diagnosisMapped)+' con algún vínculo clínico o documental. No equivale a validación independiente ni cobertura de todas las indicaciones.';
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(favorites));}catch(e){}
 }
@@ -71,7 +71,7 @@ function pharmaSummary(med,onFull){
  const drugIndications=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndications)q.append(drugIndications);
  const doseReference=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReference)q.append(doseReference);
- const imported=root.KidBumVademecumData?.render(med.id);if(imported)q.append(imported);
+ const imported=root.KidBumPharmaUnified?.renderDrug(med.id)||root.KidBumVademecumData?.render(med.id);if(imported)q.append(imported);
  const externalLabels=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabels)q.append(externalLabels);
  const warnings=elt('section',undefined,'pharma-ux-alert');
@@ -109,6 +109,7 @@ function draw(){
     (window.KidBumPharmaDiagnosisCatalog?.related(m.id)||[]).some(d=>norm(d.name).includes(key)));
   data=[...new Map([...data,...related].map(m=>[m.id,m])).values()];
  }
+ if(query.trim()&&root.KidBumPharmaUnified){const ids=new Set(root.KidBumPharmaUnified.searchDrugs(query));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
  if(query.trim()&&root.KidBumVademecumData){const ids=new Set(root.KidBumVademecumData.search(query).flatMap(r=>r.ids));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
  if(query.trim()&&root.KidBumPharmaExternalLabels?.searchDose){const ids=new Set(root.KidBumPharmaExternalLabels.searchDose(query));const extra=lib.search('',group.value,['Adultos','Pediatría','Neonatología'].includes(pop)?pop:'all',pop==='high').filter(m=>ids.has(m.id));data=[...new Map([...data,...extra].map(m=>[m.id,m])).values()];}
  const doseFilter=$('pharma-dose-filter')?.value||'all';if(doseFilter!=='all'&&root.KidBumPharmaExternalLabels?.coverageStatus)data=data.filter(m=>root.KidBumPharmaExternalLabels.coverageStatus(m)===doseFilter);
@@ -179,7 +180,7 @@ function showDrug(id){
  const drugIndicationsFull=window.KidBumPharmaIndicationsUI?.renderForDrug(med.id);
  if(drugIndicationsFull)left.append(drugIndicationsFull);
  const doseReferenceFull=root.KidBumPharmaExternalLabels?.renderDose(med);if(doseReferenceFull)left.append(pharmaFold('Posología · referencias por indicación',doseReferenceFull,true));
- const importedFull=root.KidBumVademecumData?.render(med.id);if(importedFull)left.append(pharmaFold('Vademécum KidBum 2026 · transcripción documental',importedFull));
+ const importedFull=root.KidBumPharmaUnified?.renderDrug(med.id)||root.KidBumVademecumData?.render(med.id);if(importedFull)left.append(pharmaFold('Indicaciones, posología y presentaciones integradas',importedFull,true));
  const externalLabelsFull=window.KidBumPharmaExternalLabels?.render(med);
  if(externalLabelsFull)left.append(externalLabelsFull);
  

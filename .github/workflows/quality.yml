@@ -346,6 +346,8 @@ jobs:
         run: node tests/pharma-monographs.cjs
       - name: Vademecum 2026 documentary import
         run: node tests/pharma-vademecum-2026.cjs
+      - name: Unified Pharma catalogue, source mapping and bidirectional therapeutic graph
+        run: node tests/pharma-unified-v01511.cjs
       - name: Posology reference coverage and safety
         run: node tests/pharma-posology-v0154.cjs
       - name: Pharma Pro catalog, safety and adjacent homepage quick link

@@ -33,12 +33,14 @@ function currentItems(){
  if(state.view==='drugs'){
   const matches=[...lib.search(q,'all','all',false)];const directIds=new Set(matches.map(x=>x.id));
   for(const id of [...(root.KidBumAntibiotics?.search(q)||[]),...(root.KidBumTherapeuticLines?.search(q)||[])]){if(!matches.some(x=>x.id===id))matches.push(lib.byId[id]);}
+  for(const id of root.KidBumPharmaUnified?.searchDrugs(q)||[]){if(lib.byId[id]&&!matches.some(x=>x.id===id))matches.push(lib.byId[id]);}
   for(const med of root.KidBumPharmaDiagnosisCatalog?.search(q)||[]){
    if(!matches.some(x=>x.id===med.id))matches.push(med);
   }
   return matches.slice(0,7).map(x=>({id:x.id,label:x.name,info:x.group+(x.highRisk?' · ⚠ Alto riesgo':'')+(x.lasaPairs.length?' · LASA':'')+(directIds.has(x.id)?'':' · diagnóstico orientativo'),kind:'drug'}));
  }
  if(state.view==='diseases'){
+  if(root.KidBumPharmaUnified)return root.KidBumPharmaUnified.diseaseSearch(q).sort((a,b)=>Number(b.links.some(e=>e.source))-Number(a.links.some(e=>e.source))||b.medicineIds.length-a.medicineIds.length).slice(0,7).map(x=>({id:x.key,label:x.title,info:x.medicineIds.length+' medicamentos relacionados · '+(x.links.some(e=>e.source)?'con referencias clínicas':'cotejo terapéutico pendiente'),kind:'editorial'}));
   const routes=lib.searchConditions(q).slice(0,4).map(x=>({id:x.id,label:x.name,info:'Ruta terapéutica documentada · adultos',kind:'disease'}));
   const topics=(root.KidBumPharmaExpansionIndex?.searchDiseases(q)||[]).slice(0,7-routes.length).map(x=>({id:x.id,label:x.name,info:'Índice clínico · SIN tratamiento cotejado',kind:'topic'}));
   const editorial=(root.KidBumPharmaDiagnosisCatalog?.searchDiagnoses(q)||[])

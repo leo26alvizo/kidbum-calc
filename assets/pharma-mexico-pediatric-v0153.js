@@ -3,11 +3,12 @@ const rows=Object.freeze([{"row":10,"id":"paracetamol","brands":"Tempra Gotas, T
 const labels=Object.freeze({"naproxeno-paracetamol":"Naproxeno / paracetamol","clorfeniramina":"Clorfenamina / clorfeniramina","ambroxol":"Ambroxol","hedera-helix":"Hedera helix (extracto)","trimebutina":"Trimebutina","butilhioscina":"Butilhioscina (butilbromuro de hioscina)","racecadotrilo":"Racecadotrilo","glucosa-10":"Glucosa 10%","cristaloides":"Cristaloides isotónicos"});
 const aliases=Object.freeze({'clorfeniramina':['clorfenamina','clorfeniramina'],'butilhioscina':['butilbromuro-hioscina','hioscina','butilbromuro-de-hioscina'],'glucosa-10':['dextrosa-10','dextrosa'],'cristaloides':['solucion-salina','ringer-lactato','salina-09']});
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const core=root.KidBumPharmaCore;
-function resolve(r){const ids=[r.id,...(aliases[r.id]||[])];return ids.map(id=>core?.byId[id]).find(Boolean)||null;}
+
+function resolve(r){const ids=[r.id,...(aliases[r.id]||[])];return ids.map(id=>root.KidBumPharmaCore?.byId[id]).find(Boolean)||null;}
 function title(r){return resolve(r)?.name||labels[r.id]||r.id;}
 function search(q=''){const term=norm(q);return rows.filter(r=>norm(title(r)+' '+r.id+' '+r.brands+' '+r.presentation).includes(term));}
 root.KidBumPharmaMexicoPediatric=Object.freeze({rows,search,resolve,title,source:'Calculadora_Pediatrica_AnetteB.xlsx · hoja Calculadora México, filas 10–94 (solo datos de identificación); no verificación regulatoria individual.',status:'Referencias documentales pendientes de cotejo; NO dosis, NO cálculo clínico.'});
+if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),mount=$('mx-ped-results');if(!mount)return;
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e;};
 function draw(){const list=search($('mx-ped-search').value);mount.replaceChildren();$('mx-ped-count').textContent=list.length+' de '+rows.length+' presentaciones documentales · '+new Set(rows.map(r=>r.id)).size+' grupos';for(const r of list){const card=el('article',undefined,'panel');const m=resolve(r);card.append(el('strong',title(r)),el('p',r.brands,'small'),el('p',r.presentation),el('p','Excel, fila '+r.row+' · pendiente cotejo de marca y concentración','small muted'));if(m){const b=el('button','Abrir ficha existente →');b.type='button';b.onclick=()=>{$('mx-ped').open=false;root.KidBumPharmaUI?.openDrug(m.id);};card.append(b);}else card.append(el('p','Candidato de biblioteca · sin ficha clínica verificada.','small muted'));mount.append(card);}if(!list.length)mount.append(el('p','Sin coincidencias.'));}

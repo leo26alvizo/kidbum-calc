@@ -57,7 +57,7 @@ if(dxBox&&drugMap){
  const dxMore=document.getElementById('pharma-dx-more');
  const selectPopulation=document.getElementById('disease-pop');
  let dxLimit=18,expanded=null;
- function drawDiagnosisMap(){
+ function drawLegacyDiagnosisMap(){
   const matches=drugMap.searchDiagnoses(hiddenSearch.value);
   const pop=selectPopulation?.value||'adult';
   dxStatus.textContent=drugMap.coverage.mapped+' de '+drugMap.coverage.total+' medicamentos con ≥1 motivo clínico orientativo · '+matches.length+' diagnósticos/motivos coincidentes de '+drugMap.diagnoses.length+'. '+(pop==='adult'?'Sin validación individual ni dosis.':'La consulta NO valida indicaciones en pediatría, neonatología o embarazo.');
@@ -86,6 +86,23 @@ if(dxBox&&drugMap){
   if(!matches.length)dxResults.append(create('p','No hay vínculo editorial con ese término. Prueba un diagnóstico o enfermedad más amplio; no se infiere tratamiento.','small muted'));
   dxMore.hidden=matches.length<=dxLimit;
   dxMore.textContent='Mostrar más diagnósticos ('+Math.max(0,matches.length-dxLimit)+' restantes)';
+ }
+ function drawDiagnosisMap(){
+ const U=root.KidBumPharmaUnified;if(!U)return drawLegacyDiagnosisMap();const G=U.build(),matches=U.diseaseSearch(hiddenSearch.value),pop=selectPopulation?.value||'adult';
+ dxStatus.textContent=G.coverage.linked+' de '+G.coverage.total+' medicamentos con relación clínica/documental · '+matches.length+' temas coincidentes · '+G.coverage.withGuide+' escenarios con alguna referencia de guía o etiqueta. '+G.coverage.unlinked+' medicamentos pendientes de vincular.';
+ dxResults.replaceChildren();
+ for(const entry of matches.slice(0,dxLimit)){const item=create('article',undefined,'pharma-dx-entry'),ranked=entry.links.filter(e=>e.source),count=entry.medicineIds.length;item.append(create('strong',entry.title),create('p',count+' medicamentos · '+(ranked.length?'Referencias clínicas disponibles':'Sin clasificación de líneas cotejada'),'small muted'));const open=create('button',expanded===entry.key?'Ocultar opciones':'Ver medicamentos y líneas terapéuticas');open.type='button';open.setAttribute('aria-expanded',String(expanded===entry.key));open.onclick=()=>{expanded=expanded===entry.key?null:entry.key;drawDiagnosisMap()};item.append(open);
+ if(expanded===entry.key){const meds=create('div',undefined,'pharma-dx-meds');meds.style.display='block';meds.append(create('p','No combinar todas las opciones. Cada papel depende de la fuente, población, gravedad, formulación y diagnóstico preciso.','small muted'));
+ if(pop!=='adult')meds.append(create('p','Población especial seleccionada: se muestran asociaciones de consulta sin jerarquía terapéutica; no extrapolar pautas de adultos.','notice'));
+ const by=new Map();for(const e of entry.links){if(!by.has(e.id))by.set(e.id,[]);by.get(e.id).push(e)}
+ if(!by.size)meds.append(create('p','Sin fármacos vinculados todavía. No se asignan tratamientos por similitud de nombres.','small muted'));
+ for(const [id,entries] of by){const med=lib.byId[id];if(!med)continue;const line=create('article',undefined,'unified-drug-line');line.append(create('strong',med.name));const supported=entries.filter(e=>e.source);
+ if(pop==='adult'&&supported.length){for(const e of supported){const block=create('div');const badge=create('span',e.label,'unified-role');badge.dataset.role=e.role;block.append(badge,create('p',e.note),create('p',e.scope,'small muted'));if(e.context)block.append(create('p',e.context,'small'));if(e.source[1]){const a=create('a',e.source[0]+' ↗','unified-scenario-source');a.href=e.source[1];a.target='_blank';a.rel='noopener noreferrer';block.append(a)}line.append(block)}}
+ else line.append(create('p',pop!=='adult'?'Consulta documental · revisar población específica.':'Sin línea terapéutica cotejada.','small muted'));
+ const documentary=entries.filter(e=>!e.source);if(documentary.length){const detail=create('details');detail.append(create('summary','Relaciones documentales/editoriales ('+documentary.length+')'));for(const e of documentary){detail.append(create('p',e.note),create('p',e.scope,'small muted'));if(e.context)detail.append(create('p',e.context,'small muted'))}line.append(detail)}
+ const b=create('button','Abrir ficha de '+med.name+' →');b.type='button';b.onclick=()=>root.KidBumPharmaUI?.openDrug(id);line.append(b);meds.append(line)}item.append(meds)}
+ dxResults.append(item)}
+ if(!matches.length)dxResults.append(create('p','Sin coincidencias. No se infieren indicaciones ni tratamientos.','small muted'));dxMore.hidden=matches.length<=dxLimit;dxMore.textContent='Mostrar más temas ('+Math.max(0,matches.length-dxLimit)+' restantes)';
  }
  hiddenSearch.addEventListener('input',()=>{dxLimit=18;expanded=null;drawDiagnosisMap();});
  selectPopulation?.addEventListener('change',drawDiagnosisMap);
