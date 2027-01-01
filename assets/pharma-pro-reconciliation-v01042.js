@@ -65,8 +65,11 @@
   // Pairwise coverage is never interpreted as a blanket safety clearance.
   for(let i=0;i<unique.length;i++)for(let j=i+1;j<unique.length;j++){
    const a=unique[i],b=unique[j],aRec=lib.byId[a],bRec=lib.byId[b];
+   const ddi=root.KidBumPharmaDDI?.compare(a,b);
    const result=lib.interaction(a,b);
-   if(result.supported&&result.level==='warning'){
+   if(ddi?.status==='documented'){
+    reviewedPairs++;for(const f of ddi.findings)pairs.push({a,b,level:f.level,message:aRec.name+' + '+bRec.name+' · '+root.KidBumPharmaDDI.names[f.level]+': '+f.effect+' | Conducta: '+f.action+' | Vigilancia: '+f.monitor+' | '+f.scope,source:f.source.url});
+   }else if(result.supported&&result.level==='warning'){
     reviewedPairs++;pairs.push({a,b,level:'documented',message:result.message,source:result.source?.url||''});
    }else{
     notReviewedPairs++;

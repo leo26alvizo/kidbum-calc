@@ -54,6 +54,7 @@ function pharmaSummary(med,onFull){
  const q=elt('section',undefined,'panel pharma-ux-quick');q.id='pharma-ux-quick';
  q.setAttribute('aria-label','Consulta rápida de '+med.name);
  q.append(pharmaIdentity(med,true));
+ if(root.KidBumPharmaDDIUI)q.append(root.KidBumPharmaDDIUI.render(med.id));
  const evidence=elt('section',undefined,'pharma-ux-evidence');
  evidence.append(elt('h3','Cobertura documental'),p(cov.label,'pharma-ux-coverage'),p(cov.detail,'small'));
  q.append(evidence);
@@ -163,7 +164,7 @@ function showDrug(id){
  d.append(back);
  const panel=elt('div',undefined,'panel pharma-ux-full');panel.id='pharma-ux-full';
  const star=elt('button',favorites.includes(id)?'★ Favorito':'☆ Guardar','back');star.type='button';star.onclick=()=>fav(id);
- const hdr=pharmaIdentity(med,false,star);panel.append(hdr);const flags=elt('div',undefined,'cj-med-tags');if(med.highRisk)flags.append(elt('span','⚠ Alto riesgo · ISMP','pill cj-high-risk'));if(med.lasaPairs.length)flags.append(elt('span','LASA · nombre confuso','pill lasa'));if(med.indexPendingSafety)flags.append(elt('span','Cotejo integral pendiente','pill cj-pending'));panel.append(flags);
+ const hdr=pharmaIdentity(med,false,star);panel.append(hdr);if(root.KidBumPharmaDDIUI)panel.append(root.KidBumPharmaDDIUI.render(med.id));const flags=elt('div',undefined,'cj-med-tags');if(med.highRisk)flags.append(elt('span','⚠ Alto riesgo · ISMP','pill cj-high-risk'));if(med.lasaPairs.length)flags.append(elt('span','LASA · nombre confuso','pill lasa'));if(med.indexPendingSafety)flags.append(elt('span','Cotejo integral pendiente','pill cj-pending'));panel.append(flags);
  const extended=Boolean(window.KidBumPharmaMonographs?.byId[id]);
  const safetyReviewed=Boolean(window.KidBumPharmaEvidence?.byId[id]);
  const notice=elt('div',undefined,'pending');
@@ -279,6 +280,7 @@ function drawAudit(){
 }
 function drawInteractions(){
  const panel=$('tool-panel');panel.replaceChildren();
+ if(root.KidBumPharmaDDIUI){panel.append(root.KidBumPharmaDDIUI.render());return;}
  panel.append(p('Cobertura muy limitada: únicamente combinaciones de etiquetado ya cargadas. No es un detector exhaustivo de interacciones y nunca emite confirmación de seguridad.','tool-instruction'));
  const form=elt('form'),grid=elt('div',undefined,'form-grid');
  const a1=commonDrugField(grid,'int-a'),a2=commonDrugField(grid,'int-b');grid.querySelector('label[for="int-a"]').textContent='Medicamento 1';grid.querySelector('label[for="int-b"]').textContent='Medicamento 2';

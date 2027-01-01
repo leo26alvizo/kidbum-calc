@@ -350,6 +350,8 @@ jobs:
         run: node tests/pharma-unified-v01511.cjs
       - name: Pharma detail packshot coverage, exact IDs and historical source bytes
         run: node tests/pharma-packshots.cjs
+      - name: Pharma PRO · interaction coverage and fail-closed checks
+        run: node tests/pharma-ddi.cjs
       - name: Posology reference coverage and safety
         run: node tests/pharma-posology-v0154.cjs
       - name: Pharma Pro catalog, safety and adjacent homepage quick link

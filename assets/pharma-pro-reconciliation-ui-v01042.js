@@ -44,7 +44,7 @@
   result.append(mk('h4',title));
   const ul=mk('ul',undefined,cls||'');
   for(const item of items){
-   const li=mk('li',typeof item==='string'?item:item.message||item.name);
+   const li=mk('li',typeof item==='string'?item:item.message||item.name);if(typeof item==='object'&&['red','orange','yellow'].includes(item.level)){li.dataset.level=item.level;li.classList.add('ddi-result');}
    if(typeof item==='object'&&item.source){
     const a=mk('a','Ver etiqueta cotejada ↗');a.href=item.source;a.target='_blank';a.rel='noopener noreferrer';
     li.append(document.createTextNode(' '),a);
